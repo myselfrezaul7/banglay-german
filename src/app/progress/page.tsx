@@ -40,7 +40,7 @@ export default function ProgressPage() {
                     <div className="inline-flex items-center gap-2 mb-4 px-4 py-1.5 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-full text-sm font-bold tracking-widest uppercase border border-orange-200 dark:border-orange-800/50 shadow-sm">
                         <span>📈</span> Live Tracking
                     </div>
-                    <h1 className="text-4xl md:text-5xl font-extrabold mb-4 font-poppins tracking-tight text-slate-900 dark:text-white drop-shadow-sm">
+                    <h1 className="text-4xl md:text-5xl font-extrabold mb-4 font-display tracking-tight text-slate-900 dark:text-white drop-shadow-sm">
                         Progress
                     </h1>
                     <p className="text-xl text-slate-600 dark:text-slate-400 mb-2 leading-relaxed max-w-xl mx-auto">

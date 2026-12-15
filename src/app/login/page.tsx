@@ -93,7 +93,7 @@ function LoginForm() {
             <div className="text-center mb-6 sm:mb-10">
                 <Link href="/" className="inline-flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-6 group">
                     <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform duration-300">বG</div>
-                    <h1 className="text-2xl sm:text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 font-poppins tracking-tight">Banglay German</h1>
+                    <h1 className="text-2xl sm:text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 font-display tracking-tight">Banglay German</h1>
                 </Link>
 
                 <AnimatePresence mode="wait">

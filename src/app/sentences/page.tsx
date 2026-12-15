@@ -45,7 +45,7 @@ export default function SentencesPage() {
                     <div className="inline-flex items-center gap-2 mb-3 sm:mb-4 px-3.5 py-1.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase border border-blue-200 dark:border-blue-800/50 shadow-sm">
                         <span>💬</span> Daily Phrases
                     </div>
-                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 sm:mb-4 font-poppins tracking-tight text-slate-900 dark:text-white drop-shadow-sm">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 sm:mb-4 font-display tracking-tight text-slate-900 dark:text-white drop-shadow-sm">
                         Sentences
                     </h1>
                     <p className="text-base sm:text-xl text-slate-600 dark:text-slate-400 mb-1.5 sm:mb-2 leading-relaxed max-w-xl mx-auto">

@@ -57,7 +57,7 @@ export default function HomePage() {
               <Globe className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span>ফ্রিতে জার্মান শিখুন • Free German Course</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white mb-4 sm:mb-6 leading-[1.15] sm:leading-[1.1] tracking-tight font-poppins drop-shadow-sm">
+            <h1 className="text-3xl sm:text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white mb-4 sm:mb-6 leading-[1.15] sm:leading-[1.1] tracking-tight font-display drop-shadow-sm">
               <TextReveal text="Master German" /> <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-400">
                 <TextReveal text="Effortlessly." delay={0.4} />
@@ -326,7 +326,7 @@ export default function HomePage() {
       {/* CTA Footer */}
       <section className="py-24 bg-gradient-to-b from-transparent to-slate-100 dark:to-slate-900/50 text-center relative overflow-hidden">
         <div className="max-w-4xl mx-auto px-6 relative z-10">
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-8 font-poppins text-slate-900 dark:text-white drop-shadow-sm">Ready to start your journey?</h2>
+          <h2 className="text-4xl md:text-5xl font-extrabold mb-8 font-display text-slate-900 dark:text-white drop-shadow-sm">Ready to start your journey?</h2>
           <p className="text-xl text-slate-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">Join thousands of learners mastering German with our simplified, dual-language approach. No hidden fees, ever.</p>
           <Link href="/login" className="group relative inline-flex items-center justify-center px-10 py-5 bg-blue-600 text-white rounded-2xl font-bold text-xl overflow-hidden shadow-2xl shadow-blue-600/30 hover:scale-105 active:scale-95 transition-all">
             <span className="relative z-10">Create Free Account</span>

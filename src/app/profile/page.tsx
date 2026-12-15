@@ -45,7 +45,7 @@ export default function ProfilePage() {
                         <div className="w-24 h-24 bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-900/40 dark:to-indigo-900/40 mx-auto rounded-[2rem] flex items-center justify-center mb-8 border-4 border-white dark:border-slate-800 shadow-xl transform rotate-3 hover:rotate-12 transition-transform">
                             <Crown className="w-12 h-12 text-blue-600 dark:text-blue-400" />
                         </div>
-                        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white font-poppins mb-4 tracking-tight drop-shadow-sm">
+                        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white font-display mb-4 tracking-tight drop-shadow-sm">
                             Your Learning Hub
                         </h1>
                         <p className="text-lg text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
@@ -120,7 +120,7 @@ export default function ProfilePage() {
                             </div>
 
                             <div className="text-center md:text-left flex-1 min-w-0">
-                                <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white font-poppins tracking-tight mb-1 sm:mb-2 truncate">
+                                <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white font-display tracking-tight mb-1 sm:mb-2 truncate">
                                     {user.name || 'Learner'}
                                 </h1>
                                 <p className="text-sm sm:text-lg text-slate-500 dark:text-slate-400 mb-4 sm:mb-6 truncate">{user.email}</p>

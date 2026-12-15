@@ -265,7 +265,7 @@ export default function PracticePage() {
                     <div className="inline-flex items-center gap-2 mb-3 sm:mb-4 px-3.5 py-1.5 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase border border-orange-200 dark:border-orange-800/50 shadow-sm">
                         <Zap className="w-4 h-4" /> Speed Quiz
                     </div>
-                    <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-3 sm:mb-4 text-slate-900 dark:text-white font-poppins tracking-tight drop-shadow-sm">Practice Arena</h1>
+                    <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-3 sm:mb-4 text-slate-900 dark:text-white font-display tracking-tight drop-shadow-sm">Practice Arena</h1>
                     <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
                         Test your speed, accuracy, and vocabulary recall under pressure. <br />
                         <span className="font-bengali text-slate-500 font-medium mt-1 inline-block leading-relaxed">আপনার জার্মান শব্দ জ্ঞান যাচাই করুন</span>

@@ -140,7 +140,7 @@ export default function SentenceBuilderPage() {
                 <div className="inline-flex items-center gap-2 mb-3 sm:mb-4 px-3.5 py-1.5 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase border border-indigo-200 dark:border-indigo-800/50 shadow-sm">
                     <span>🧩</span> Interactive Practice
                 </div>
-                <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-3 sm:mb-4 text-slate-900 dark:text-white font-poppins tracking-tight drop-shadow-sm">Sentence Builder</h1>
+                <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-3 sm:mb-4 text-slate-900 dark:text-white font-display tracking-tight drop-shadow-sm">Sentence Builder</h1>
                 <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
                     Arrange the tactile blocks to form correct German sentences. <br />
                     <span className="font-bengali text-slate-500 font-medium mt-1 inline-block leading-relaxed">শব্দগুলো সাজিয়ে সঠিক জার্মান বাক্য তৈরি করুন</span>

@@ -89,7 +89,7 @@ export default function VocabularyLevelPage() {
                             <span>/</span>
                             <span className={info.textColor}>Level {level.toUpperCase()}</span>
                         </div>
-                        <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white font-poppins flex items-center gap-2 sm:gap-4">
+                        <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white font-display flex items-center gap-2 sm:gap-4">
                             <span className={`text-transparent bg-clip-text bg-gradient-to-br ${info.colorFrom} ${info.colorTo}`}>
                                 {level.toUpperCase()}
                             </span>

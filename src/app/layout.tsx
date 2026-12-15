@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Poppins, Noto_Sans_Bengali } from 'next/font/google';
+import { Inter, Poppins, Noto_Sans_Bengali, Bricolage_Grotesque } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -19,6 +19,12 @@ const notoSansBengali = Noto_Sans_Bengali({
   weight: ['400', '500', '600', '700'],
   subsets: ['bengali'],
   variable: '--font-bengali'
+});
+const bricolage = Bricolage_Grotesque({
+  weight: ['600', '700', '800'],
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-display',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -90,7 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="manifest" href="/manifest.json" />
       </head>
-      <body className={`${inter.variable} ${poppins.variable} ${notoSansBengali.variable} font-sans antialiased`}>
+      <body className={`${inter.variable} ${poppins.variable} ${notoSansBengali.variable} ${bricolage.variable} font-sans antialiased`}>
         <MotionConfig reducedMotion="user">
         <AuthProvider>
           <JsonLd type="Organization" />

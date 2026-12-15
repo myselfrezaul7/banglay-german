@@ -34,7 +34,7 @@ export default function VocabularyPage() {
                     </div>
                 </ScrollReveal>
                 <ScrollReveal direction="up" delay={0.1}>
-                    <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-3 sm:mb-4 text-slate-900 dark:text-white font-poppins tracking-tight">
+                    <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-3 sm:mb-4 text-slate-900 dark:text-white font-display tracking-tight">
                         Master Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">Vocabulary.</span>
                     </h1>
                 </ScrollReveal>

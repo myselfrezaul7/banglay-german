@@ -39,6 +39,7 @@
 ## SVG Progress Rings & Bengali Typography
 - Inline circular SVG rings (`src/app/profile/page.tsx`, `src/app/progress/page.tsx`) must include an explicit `viewBox` (e.g., `viewBox="0 0 160 160"` or `viewBox="0 0 96 96"`) so responsive Tailwind `w-* h-*` classes scale smoothly without clipping.
 - Text using `.font-bengali` (`Noto Sans Bengali`) **must never** use `tracking-widest` or `uppercase` (breaks conjunct ligatures). Always pair `.font-bengali` with `leading-relaxed`, `tracking-normal`, and at least `py-1` inside badges so top/bottom vowel matras are not clipped.
+- Big headlines use `.font-display` (`Bricolage Grotesque` via `--font-display`, latin + latin-ext for German umlauts, weights 600–800, `display: swap`): all page `<h1>`s and the home footer `<h2>`. Bengali glyphs fall back per-glyph to `Noto Sans Bengali` in the stack. Poppins remains the default for h2–h6/UI headings — do not apply `font-display` to small text or Bengali-first strings.
 
 ## Web Speech API & Microphones
 - `WordCard.tsx`, `src/app/grammar/page.tsx`, `src/app/sentence-builder/page.tsx`, and `src/components/shared/PronunciationCoach.tsx` use `window.speechSynthesis` with `lang = 'de-DE'`. Call `cancel()` before `speak()` and store the `SpeechSynthesisUtterance` in a `useRef` during playback so Chrome does not GC it mid-utterance.

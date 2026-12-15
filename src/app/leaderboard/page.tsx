@@ -75,7 +75,7 @@ export default function LeaderboardPage() {
                     <div className="inline-flex items-center justify-center w-14 h-14 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 shadow-xl shadow-amber-500/20 mb-3 sm:mb-6 transform rotate-3">
                         <Trophy className="w-7 h-7 sm:w-10 sm:h-10 text-white" />
                     </div>
-                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 dark:text-white font-poppins tracking-tight mb-2 sm:mb-4">Global Leaderboard</h1>
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white font-display tracking-tight mb-2 sm:mb-4">Global Leaderboard</h1>
                     <p className="text-sm sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
                         See how you stack up against the top German learners around the world.
                     </p>

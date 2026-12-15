@@ -226,7 +226,7 @@ export default function GrammarPage() {
                     <BookOpen className="w-4 h-4" />
                     Interactive Guide
                 </div>
-                <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white font-poppins mb-3 sm:mb-6">
+                <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white font-display mb-3 sm:mb-6">
                     Master German <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">Grammar</span>
                 </h1>
                 <p className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-1.5 sm:mb-2 leading-relaxed">
