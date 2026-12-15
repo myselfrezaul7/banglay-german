@@ -69,15 +69,15 @@ export default function Header() {
     return (
         <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out pt-[calc(0.5rem+env(safe-area-inset-top,0px))] ${isScrolled ? 'pb-2 md:pb-3' : 'pb-3 md:pb-5'} ${isHeaderVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'}`}>
             <div className="max-w-7xl mx-auto px-3 sm:px-6">
-                <div data-glass-host="" className={`flex items-center justify-between transition-all duration-300 rounded-2xl sm:rounded-[2rem] px-3.5 sm:px-6 h-14 sm:h-16 md:h-20 ${isScrolled
+                <div data-glass-host="" className={`flex items-center justify-between transition-all duration-300 rounded-2xl sm:rounded-[2rem] px-3.5 sm:px-6 h-14 sm:h-16 lg:h-20 ${isScrolled
                     ? 'bg-white/80 dark:bg-slate-900/80 backdrop-blur-[20px] shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] border border-white/60 dark:border-slate-800/60'
-                    : 'bg-white/90 dark:bg-slate-900/90 backdrop-blur-md md:bg-transparent md:dark:bg-transparent md:backdrop-blur-none border border-slate-200/50 dark:border-slate-800/50 md:border-transparent md:dark:border-transparent shadow-sm md:shadow-none'
+                    : 'bg-white/90 dark:bg-slate-900/90 backdrop-blur-md lg:bg-transparent lg:dark:bg-transparent lg:backdrop-blur-none border border-slate-200/50 dark:border-slate-800/50 lg:border-transparent lg:dark:border-transparent shadow-sm lg:shadow-none'
                     }`}>
                     <GlassChromeLayer />
 
                     {/* Logo Area */}
                     <Link href="/" className="flex items-center gap-2 sm:gap-3 relative group shrink-0">
-                        <div className="relative w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-lg sm:rounded-2xl overflow-hidden shadow-sm group-hover:scale-105 transition-transform duration-300">
+                        <div className="relative w-11 h-11 lg:w-12 lg:h-12 rounded-lg sm:rounded-2xl overflow-hidden shadow-sm group-hover:scale-105 transition-transform duration-300">
                             <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-indigo-50 dark:from-blue-900/40 dark:to-indigo-900/20 z-0"></div>
                             <Image
                                 src="/logo.png"
@@ -88,20 +88,20 @@ export default function Header() {
                                 className="object-cover relative z-10"
                             />
                         </div>
-                        <span className="text-base sm:text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white font-poppins tracking-tight flex items-center">
+                        <span className="text-base sm:text-xl lg:text-2xl font-extrabold text-slate-900 dark:text-white font-poppins tracking-tight flex items-center">
                             Banglay<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500">German</span>
                         </span>
                     </Link>
 
                     {/* Central Navigation (Desktop) */}
-                    <nav className="hidden md:flex items-center gap-1.5 bg-slate-100/50 dark:bg-slate-800/50 p-1.5 rounded-2xl backdrop-blur-sm border border-slate-200/50 dark:border-slate-700/50 shadow-inner">
+                    <nav className="hidden lg:flex items-center gap-1.5 bg-slate-100/50 dark:bg-slate-800/50 p-1.5 rounded-2xl backdrop-blur-sm border border-slate-200/50 dark:border-slate-700/50 shadow-inner">
                         {navLinks.map(link => {
                             const isActive = pathname?.startsWith(link.href);
                             return (
                                 <Link
                                     key={link.href}
                                     href={link.href}
-                                    className={`relative px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 font-poppins overflow-hidden ${isActive
+                                    className={`relative inline-flex items-center min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 font-poppins overflow-hidden ${isActive
                                         ? 'text-blue-700 dark:text-blue-300 bg-white dark:bg-slate-700 shadow-sm'
                                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-700/50'
                                         }`}
@@ -117,7 +117,7 @@ export default function Header() {
                         {/* Theme Toggle */}
                         <button
                             onClick={toggleTheme}
-                            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition-all text-slate-600 dark:text-slate-400 border border-slate-200/50 dark:border-slate-700/50 shadow-sm"
+                            className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition-all text-slate-600 dark:text-slate-400 border border-slate-200/50 dark:border-slate-700/50 shadow-sm touch-manipulation"
                             aria-label="Toggle theme"
                         >
                             {theme === 'dark' ? <Sun className="w-4 h-4 sm:w-5 sm:h-5" /> : <Moon className="w-4 h-4 sm:w-5 sm:h-5" />}
@@ -127,7 +127,7 @@ export default function Header() {
                         {user ? (
                             <>
                                 {/* Mobile User Streak Badge */}
-                                <Link href="/profile" className="flex lg:hidden items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 shadow-sm active:scale-95 transition-all">
+                                <Link href="/profile" className="flex lg:hidden items-center min-h-[44px] gap-1.5 pl-2.5 pr-1.5 py-1 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 shadow-sm active:scale-95 transition-all touch-manipulation">
                                     <div className="flex items-center gap-1 text-xs font-bold text-orange-500">
                                         <Flame className="w-3.5 h-3.5" />
                                         <span>{user.streak}</span>
@@ -158,7 +158,7 @@ export default function Header() {
                                 </Link>
                             </>
                         ) : (
-                            <Link href="/login" className="px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold active:scale-95 transition-all shadow-md font-poppins">
+                            <Link href="/login" className="inline-flex items-center min-h-[44px] px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold active:scale-95 transition-all shadow-md font-poppins touch-manipulation">
                                 Log in
                             </Link>
                         )}

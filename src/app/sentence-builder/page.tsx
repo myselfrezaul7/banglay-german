@@ -250,10 +250,10 @@ export default function SentenceBuilderPage() {
                             )}
                         </div>
                         <div className="flex gap-1.5 sm:gap-2 ml-3 shrink-0">
-                            <button onClick={resetCurrent} disabled={selectedTokens.length === 0 || isCorrect !== null} className="p-2.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed min-w-[40px] min-h-[40px] flex items-center justify-center touch-manipulation" title="Reset Blocks" aria-label="Reset blocks">
+                            <button onClick={resetCurrent} disabled={selectedTokens.length === 0 || isCorrect !== null} className="p-2.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" title="Reset Blocks" aria-label="Reset blocks">
                                 <RefreshCcw className="w-4 h-4 sm:w-5 sm:h-5" />
                             </button>
-                            <button onClick={() => setShowHint(true)} disabled={showHint || isCorrect !== null} className="p-2.5 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed min-w-[40px] min-h-[40px] flex items-center justify-center touch-manipulation" title="Show Hint" aria-label="Show hint">
+                            <button onClick={() => setShowHint(true)} disabled={showHint || isCorrect !== null} className="p-2.5 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" title="Show Hint" aria-label="Show hint">
                                 <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5" />
                             </button>
                         </div>

@@ -33,14 +33,14 @@ interface GlassSegmentedControlProps<T extends string> {
     highlightClassName?: string;
 }
 
-/** Raise the upstream 40px `lg` items to the 44px touch-target floor. */
-const ITEM_BUMP = '[&>button]:h-11 [&>button]:touch-manipulation';
+/** Raise the upstream 40px `lg` items to the 44px touch-target floor (both axes). */
+const ITEM_BUMP = '[&>button]:h-11 [&>button]:min-w-11 [&>button]:touch-manipulation';
 
 const TRACK =
     'relative isolate inline-flex items-center gap-1 rounded-full bg-black/[0.05] p-1 dark:bg-white/[0.08]';
 
 const ITEM =
-    'relative inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none touch-manipulation focus-visible:ring-2 focus-visible:ring-[#3291FF] [&_svg]:size-4 [&_svg]:shrink-0';
+    'relative inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none touch-manipulation focus-visible:ring-2 focus-visible:ring-[#3291FF] [&_svg]:size-4 [&_svg]:shrink-0';
 
 export default function GlassSegmentedControl<T extends string>({
     options,

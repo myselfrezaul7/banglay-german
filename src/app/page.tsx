@@ -166,7 +166,7 @@ export default function HomePage() {
                         <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400 rounded-full text-xs font-bold font-bengali border border-rose-100 dark:border-rose-900/30">
                           আজকের শব্দ
                         </div>
-                        <button onClick={() => setIsWordFlipped(true)} className="p-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-full transition-colors text-slate-600 dark:text-slate-400 active:scale-90" aria-label="Flip card">
+                        <button onClick={() => setIsWordFlipped(true)} className="w-11 h-11 grid place-items-center bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-full transition-colors text-slate-600 dark:text-slate-400 active:scale-90 touch-manipulation" aria-label="Flip card">
                           <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5" />
                         </button>
                       </div>

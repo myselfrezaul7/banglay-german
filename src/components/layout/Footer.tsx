@@ -25,29 +25,29 @@ export default function Footer() {
                     <div>
                         <h3 className="font-bold mb-6 text-slate-900 dark:text-white uppercase tracking-wider text-sm font-poppins">Learn</h3>
                         <ul className="space-y-4 text-sm font-medium">
-                            <li><Link href="/vocabulary" className="group text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-block"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">Vocabulary</span></Link></li>
-                            <li><Link href="/grammar" className="group text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-block"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">Grammar</span></Link></li>
-                            <li><Link href="/sentences" className="group text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-block"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">Sentences</span></Link></li>
-                            <li><Link href="/sentence-builder" className="group text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-block"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">Sentence Builder</span></Link></li>
+                            <li><Link href="/vocabulary" className="group text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-flex items-center min-h-[44px]"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">Vocabulary</span></Link></li>
+                            <li><Link href="/grammar" className="group text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-flex items-center min-h-[44px]"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">Grammar</span></Link></li>
+                            <li><Link href="/sentences" className="group text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-flex items-center min-h-[44px]"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">Sentences</span></Link></li>
+                            <li><Link href="/sentence-builder" className="group text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-flex items-center min-h-[44px]"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">Sentence Builder</span></Link></li>
                         </ul>
                     </div>
 
                     <div>
                         <h3 className="font-bold mb-6 text-slate-900 dark:text-white uppercase tracking-wider text-sm font-poppins">Practice</h3>
                         <ul className="space-y-4 text-sm font-medium">
-                            <li><Link href="/practice" className="group text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-block"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">Speed Quiz</span></Link></li>
-                            <li><Link href="/progress" className="group text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-block"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">Progress</span></Link></li>
-                            <li><Link href="/profile" className="group text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-block"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">Profile</span></Link></li>
+                            <li><Link href="/practice" className="group text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-flex items-center min-h-[44px]"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">Speed Quiz</span></Link></li>
+                            <li><Link href="/progress" className="group text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-flex items-center min-h-[44px]"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">Progress</span></Link></li>
+                            <li><Link href="/profile" className="group text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-flex items-center min-h-[44px]"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">Profile</span></Link></li>
                         </ul>
                     </div>
 
                     <div>
                         <h3 className="font-bold mb-6 text-slate-900 dark:text-white uppercase tracking-wider text-sm font-poppins">Levels</h3>
                         <ul className="space-y-4 text-sm font-medium">
-                            <li><Link href="/vocabulary/a1" className="group text-emerald-600/80 dark:text-emerald-500/80 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors inline-block"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">A1 - Beginner</span></Link></li>
-                            <li><Link href="/vocabulary/a2" className="group text-blue-600/80 dark:text-blue-500/80 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-block"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">A2 - Elementary</span></Link></li>
-                            <li><Link href="/vocabulary/b1" className="group text-orange-600/80 dark:text-orange-500/80 hover:text-orange-600 dark:hover:text-orange-400 transition-colors inline-block"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">B1 - Intermediate</span></Link></li>
-                            <li><Link href="/vocabulary/b2" className="group text-pink-600/80 dark:text-pink-500/80 hover:text-pink-600 dark:hover:text-pink-400 transition-colors inline-block"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">B2 - Upper Int.</span></Link></li>
+                            <li><Link href="/vocabulary/a1" className="group text-emerald-600/80 dark:text-emerald-500/80 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors inline-flex items-center min-h-[44px]"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">A1 - Beginner</span></Link></li>
+                            <li><Link href="/vocabulary/a2" className="group text-blue-600/80 dark:text-blue-500/80 hover:text-blue-600 dark:hover:text-blue-400 transition-colors inline-flex items-center min-h-[44px]"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">A2 - Elementary</span></Link></li>
+                            <li><Link href="/vocabulary/b1" className="group text-orange-600/80 dark:text-orange-500/80 hover:text-orange-600 dark:hover:text-orange-400 transition-colors inline-flex items-center min-h-[44px]"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">B1 - Intermediate</span></Link></li>
+                            <li><Link href="/vocabulary/b2" className="group text-pink-600/80 dark:text-pink-500/80 hover:text-pink-600 dark:hover:text-pink-400 transition-colors inline-flex items-center min-h-[44px]"><span className="inline-block transition-transform duration-300 group-hover:translate-x-1">B2 - Upper Int.</span></Link></li>
                         </ul>
                     </div>
                 </div>

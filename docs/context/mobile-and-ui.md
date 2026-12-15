@@ -5,8 +5,9 @@
 
 ## Viewport, Safe Areas & Navigation Shell
 - `src/app/globals.css` locks horizontal overflow (`overflow-x: hidden; width: 100%;` on `html` and `body`), suppresses mobile tap flash (`-webkit-tap-highlight-color: transparent`), and defines `@utility scrollbar-hide`, `@utility pb-safe`, `@utility pt-safe`.
-- `src/app/layout.tsx` configures `viewportFit: 'cover'` and reserves header/nav space on `<main>`: `pt-20 md:pt-24 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-0`. Pages must not duplicate bottom nav voids.
-- `src/components/layout/BottomNav.tsx` uses a floating Dynamic Island pill anchored at `bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))]` (`md:hidden`) with 5 flex tabs (`flex-1 min-w-0 max-w-[64px]`) so labels fit cleanly down to 320px/375px.
+- `src/app/layout.tsx` configures `viewportFit: 'cover'` and reserves header/nav space on `<main>`: `pt-20 md:pt-24 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0`. Pages must not duplicate bottom nav voids.
+- **Breakpoint contract (Phase 7):** the full desktop header nav (`hidden lg:flex` in `Header.tsx`) and `<Footer />` (`hidden lg:block`) switch on at `lg` (1024px); below that — phones *and* tablets — the compact header pill + `BottomNav` pill (`lg:hidden`) are the chrome. The old `md` switch-on crowded/clipped the header at 768–1023px (measured at 938px: nav pill touching the logo with actions pushed off-edge). Do not reintroduce `md:` desktop chrome.
+- `src/components/layout/BottomNav.tsx` uses a floating Dynamic Island pill anchored at `bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))]` (`lg:hidden`) with 5 flex tabs (`flex-1 min-w-0 max-w-[64px]`) so labels fit cleanly down to 320px/375px.
 - `src/components/layout/Header.tsx` clamps iOS negative bounce scroll (`Math.max(0, window.scrollY)`) before toggling visibility on scroll.
 
 ## Sticky Positioning vs. Framer Motion

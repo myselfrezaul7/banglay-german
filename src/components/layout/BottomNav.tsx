@@ -19,7 +19,7 @@ export default function BottomNav() {
     ];
 
     return (
-        <div className="fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 w-[calc(100vw-1.5rem)] max-w-[390px] z-50 md:hidden pointer-events-none will-change-transform">
+        <div className="fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 w-[calc(100vw-1.5rem)] max-w-[390px] z-50 lg:hidden pointer-events-none will-change-transform">
             <div data-glass-host="" className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/60 dark:border-slate-700/60 rounded-full shadow-2xl shadow-blue-900/15 pointer-events-auto px-1.5 py-1.5 w-full">
                 <GlassChromeLayer />
                 <div className="flex justify-between items-center h-13 gap-0.5">

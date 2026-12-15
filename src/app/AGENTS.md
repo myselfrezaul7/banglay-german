@@ -8,9 +8,9 @@ Deep references: `docs/context/architecture.md`, `docs/context/mobile-and-ui.md`
 - Dynamic SSG route `src/app/vocabulary/[level]/layout.tsx` exports `generateStaticParams()` for `a1`–`b2`; Next.js 16 passes `params` as a `Promise<{ level: string }>` (must `await params`).
 
 ## Layout Shell & Safe Areas
-- `src/app/layout.tsx` owns global `<main>` spacing: `pt-20 md:pt-24 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-0`.
+- `src/app/layout.tsx` owns global `<main>` spacing: `pt-20 md:pt-24 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0`.
 - Do NOT add redundant `pb-24` or `pb-32` bottom padding voids to individual pages.
-- Root viewport sets `viewportFit: 'cover'` and `<Footer />` renders only at `md:` and above (`BottomNav` handles mobile).
+- Root viewport sets `viewportFit: 'cover'` and `<Footer />` renders only at `lg:` and above (`BottomNav` handles below `lg`, including tablets).
 
 ## Security Headers & CSP Synchronization
 - CSP and security headers are configured in BOTH `next.config.ts` (`headers()`) and `src/middleware.ts`.

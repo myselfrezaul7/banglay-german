@@ -85,7 +85,7 @@ export default function VocabularyLevelPage() {
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
                     <div>
                         <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-widest mb-2 sm:mb-4">
-                            <Link href="/vocabulary" className="hover:text-slate-600 dark:hover:text-slate-300 transition-colors">Library</Link>
+                            <Link href="/vocabulary" className="inline-flex items-center min-h-[44px] hover:text-slate-600 dark:hover:text-slate-300 transition-colors touch-manipulation">Library</Link>
                             <span>/</span>
                             <span className={info.textColor}>Level {level.toUpperCase()}</span>
                         </div>
