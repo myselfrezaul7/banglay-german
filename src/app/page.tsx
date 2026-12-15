@@ -6,6 +6,7 @@ import { motion, AnimatePresence, useMotionValue, useMotionTemplate } from 'fram
 import { allWords, a1Words, a2Words, b1Words, b2Words } from '@/data/vocabulary';
 import { Word } from '@/types';
 import ScrollReveal from '@/components/animations/ScrollReveal';
+import GlassFrame from '@/components/ui/GlassFrame';
 import TextReveal from '@/components/animations/TextReveal';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -45,8 +46,8 @@ export default function HomePage() {
 
       {/* Hero Section: Split Layout with Dynamic Aesthetics */}
       <section className="relative px-4 sm:px-6 pt-6 sm:pt-16 md:pt-28 pb-12 sm:pb-16 md:pb-28 max-w-7xl mx-auto">
-        <div className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-blue-500/20 rounded-full blur-[100px] pointer-events-none"></div>
-        <div className="absolute top-40 left-0 -ml-20 w-72 h-72 bg-emerald-500/20 rounded-full blur-[100px] pointer-events-none"></div>
+        <div aria-hidden className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.20)_0%,rgba(59,130,246,0)_70%)] pointer-events-none"></div>
+        <div aria-hidden className="absolute top-40 left-0 -ml-20 w-72 h-72 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.20)_0%,rgba(16,185,129,0)_70%)] pointer-events-none"></div>
 
         <div className="max-w-4xl mx-auto relative z-10 text-center">
           {/* Central Text Content */}
@@ -145,7 +146,7 @@ export default function HomePage() {
 
           {/* Interactive Word of the Day (Left Large) */}
           <div className="lg:col-span-5 relative group">
-            <div className="relative w-full min-h-[340px] sm:min-h-[360px] md:h-[420px]">
+            <GlassFrame className="relative w-full min-h-[340px] sm:min-h-[360px] md:h-[420px] rounded-3xl sm:rounded-[2.5rem] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl">
               <AnimatePresence mode="wait">
                 {!isWordFlipped ? (
                   <motion.div
@@ -155,7 +156,7 @@ export default function HomePage() {
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.3 }}
                     onClick={() => setIsWordFlipped(true)}
-                    className="absolute inset-0 bg-white dark:bg-slate-900 rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col justify-between cursor-pointer"
+                    className="absolute inset-[6px] bg-white dark:bg-slate-900 rounded-[18px] sm:rounded-[34px] p-5 sm:p-8 border border-slate-200 dark:border-slate-800 flex flex-col justify-between cursor-pointer"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-4 sm:mb-6">
@@ -218,7 +219,7 @@ export default function HomePage() {
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.3 }}
                     onClick={() => setIsWordFlipped(false)}
-                    className="absolute inset-0 bg-gradient-to-br from-blue-600 to-teal-500 rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-8 shadow-2xl flex flex-col items-center justify-center text-center text-white cursor-pointer"
+                    className="absolute inset-[6px] bg-gradient-to-br from-blue-600 to-teal-500 rounded-[18px] sm:rounded-[34px] p-5 sm:p-8 flex flex-col items-center justify-center text-center text-white cursor-pointer"
                   >
                     <div className="bg-white/20 p-3 sm:p-4 rounded-full mb-4 sm:mb-6 backdrop-blur-sm">
                       <PlayCircle className="w-10 h-10 sm:w-12 sm:h-12 text-white" />
@@ -237,7 +238,7 @@ export default function HomePage() {
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
+            </GlassFrame>
           </div>
 
           {/* Quick Links Grid & Levels (Right Large) */}

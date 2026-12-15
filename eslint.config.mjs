@@ -12,6 +12,15 @@ const eslintConfig = defineConfig([
       "@typescript-eslint/no-unused-vars": "warn"
     }
   },
+  {
+    // Vendored third-party source (MIT): https://github.com/bilalgursen/liquid-glass
+    // Copied verbatim and re-copied on upstream fixes, so it is never hand-edited to
+    // satisfy our style rules. See src/components/liquid-glass/README.md.
+    files: ["src/components/liquid-glass/**"],
+    rules: {
+      "prefer-const": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

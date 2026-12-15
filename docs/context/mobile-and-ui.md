@@ -1,4 +1,4 @@
-<!-- tracked-sources: src/app/globals.css, src/app/layout.tsx, src/components/layout/BottomNav.tsx, src/components/layout/Header.tsx, src/components/ui/WordCard.tsx, src/components/ui/LevelUpModal.tsx, src/components/shared/PronunciationCoach.tsx, src/components/animations/ScrollReveal.tsx -->
+<!-- tracked-sources: src/app/globals.css, src/app/layout.tsx, src/components/layout/BottomNav.tsx, src/components/layout/Header.tsx, src/components/ui/WordCard.tsx, src/components/ui/LevelUpModal.tsx, src/components/ui/GlassFrame.tsx, src/lib/glass-preference.ts, src/components/shared/PronunciationCoach.tsx, src/components/animations/ScrollReveal.tsx -->
 # Mobile & UI Guidelines Reference
 
 **Primary audience is mobile users (`375px`–`428px` viewports).** Build mobile layouts first, then scale up with `sm:`, `md:`, and `lg:` breakpoints.
@@ -12,6 +12,11 @@
 ## Sticky Positioning vs. Framer Motion
 - CSS `transform` creates a new containing block that disables `position: sticky` inside descendants.
 - `src/components/animations/ScrollReveal.tsx` transforms elements into view, so **never** wrap sticky filter/search bars (`src/app/vocabulary/[level]/page.tsx`, `src/app/grammar/page.tsx`) or sticky status headers inside `<ScrollReveal>`.
+
+## Liquid Glass (WebGL2)
+- Real WebGL2 glass mounts only via `src/components/ui/GlassFrame.tsx` (vendored verbatim MIT source in `src/components/liquid-glass/`; see its `README.md`) on **static** surfaces: `material="tinted"` with a solid host background (a gradient host background is unpaintable upstream). Current surfaces: home Word of the Day shell (behind the opaque flip faces) and the `LevelUpModal` panel.
+- Never mount it on fixed/sticky chrome (`Header`, `BottomNav`, sticky filter bars), inside `<ScrollReveal>`, or per item in lists (`WordCard`) — those need per-frame snapshots or one canvas each and stay on CSS `.glass-*` classes.
+- `GlassFrame` paints the CSS look first, then swaps in the WebGL layer on idle, and only when `useGlassAllowed()` (`src/lib/glass-preference.ts`) passes: reduced-motion, low-end hardware (`deviceMemory`/`hardwareConcurrency` ≤ 2), Save-Data, or missing WebGL2 all keep CSS glass permanently.
 
 ## Touch Ergonomics & Modals
 - Enforce minimum **44×44px** touch hitboxes (`min-w-[44px] min-h-[44px]`) and add `touch-manipulation` to interactive buttons/chips to eliminate tap delay.

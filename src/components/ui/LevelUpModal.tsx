@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
+import GlassFrame from '@/components/ui/GlassFrame';
 import { Trophy, ChevronRight } from 'lucide-react';
 import { useEffect } from 'react';
 
@@ -78,9 +79,10 @@ export default function LevelUpModal({ isOpen, level, onClose }: LevelUpModalPro
                         animate={{ scale: 1, opacity: 1, y: 0 }}
                         exit={{ scale: 0.8, opacity: 0, y: 30 }}
                         transition={{ type: "spring", bounce: 0.4, duration: 0.5 }}
-                        className="relative w-full max-w-sm max-h-[90dvh] overflow-y-auto bg-white dark:bg-slate-900 rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-8 text-center shadow-2xl border border-amber-200 dark:border-amber-900/50 my-auto"
+                        className="relative w-full max-w-sm max-h-[90dvh] overflow-y-auto shadow-2xl my-auto"
                     >
-                        <div className="absolute inset-0 bg-gradient-to-b from-amber-400/20 to-transparent pointer-events-none" />
+                      <GlassFrame className="relative rounded-3xl sm:rounded-[2.5rem] bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/50 p-5 sm:p-8 text-center">
+                        <div className="absolute inset-0 rounded-[inherit] bg-gradient-to-b from-amber-400/20 to-transparent pointer-events-none" />
                         
                         <motion.div 
                             initial={{ rotate: -180, scale: 0 }}
@@ -109,6 +111,7 @@ export default function LevelUpModal({ isOpen, level, onClose }: LevelUpModalPro
                                 Continue <ChevronRight className="w-5 h-5" />
                             </button>
                         </motion.div>
+                      </GlassFrame>
                     </motion.div>
                 </div>
             )}
