@@ -35,7 +35,7 @@ npm run docs:sync
 | `/vocabulary` | `src/app/vocabulary/page.tsx` | Yes (`layout.tsx`) |
 | `/vocabulary/[level]` | `src/app/vocabulary/[level]/page.tsx` | Yes (`layout.tsx`) |
 
-## Components (20 files)
+## Components (21 files)
 - `src/components/animations/PageTransition.tsx`
 - `src/components/animations/ScrollReveal.tsx`
 - `src/components/animations/TextReveal.tsx`
@@ -52,6 +52,7 @@ npm run docs:sync
 - `src/components/seo/JsonLd.tsx`
 - `src/components/shared/PronunciationCoach.tsx`
 - `src/components/ui/GlassButtonLink.tsx`
+- `src/components/ui/GlassChromeLayer.tsx`
 - `src/components/ui/GlassFrame.tsx`
 - `src/components/ui/GlassSegmentedControl.tsx`
 - `src/components/ui/LevelUpModal.tsx`

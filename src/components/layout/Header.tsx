@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { Sun, Moon, Flame, Zap, User } from 'lucide-react';
+import GlassChromeLayer from '@/components/ui/GlassChromeLayer';
 
 const navLinks = [
     { href: '/vocabulary', label: 'Vocabulary' },
@@ -68,10 +69,11 @@ export default function Header() {
     return (
         <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out pt-[calc(0.5rem+env(safe-area-inset-top,0px))] ${isScrolled ? 'pb-2 md:pb-3' : 'pb-3 md:pb-5'} ${isHeaderVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'}`}>
             <div className="max-w-7xl mx-auto px-3 sm:px-6">
-                <div className={`flex items-center justify-between transition-all duration-300 rounded-2xl sm:rounded-[2rem] px-3.5 sm:px-6 h-14 sm:h-16 md:h-20 ${isScrolled
+                <div data-glass-host="" className={`flex items-center justify-between transition-all duration-300 rounded-2xl sm:rounded-[2rem] px-3.5 sm:px-6 h-14 sm:h-16 md:h-20 ${isScrolled
                     ? 'bg-white/80 dark:bg-slate-900/80 backdrop-blur-[20px] shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] border border-white/60 dark:border-slate-800/60'
                     : 'bg-white/90 dark:bg-slate-900/90 backdrop-blur-md md:bg-transparent md:dark:bg-transparent md:backdrop-blur-none border border-slate-200/50 dark:border-slate-800/50 md:border-transparent md:dark:border-transparent shadow-sm md:shadow-none'
                     }`}>
+                    <GlassChromeLayer />
 
                     {/* Logo Area */}
                     <Link href="/" className="flex items-center gap-2 sm:gap-3 relative group shrink-0">
