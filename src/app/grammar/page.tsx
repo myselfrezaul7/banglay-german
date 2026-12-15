@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BookOpen, Sparkles, CheckCircle, Lightbulb, ChevronDown, Check, GraduationCap, Volume2 } from 'lucide-react';
+import { BookOpen, Sparkles, CheckCircle, Lightbulb, ChevronDown, GraduationCap, Volume2 } from 'lucide-react';
 import ScrollReveal from '@/components/animations/ScrollReveal';
+import GlassSegmentedControl from '@/components/ui/GlassSegmentedControl';
 
 interface GrammarGuide {
     id: string;
@@ -237,37 +238,20 @@ export default function GrammarPage() {
             </section>
 
             <section className="sticky top-16 md:top-20 z-40 px-3 sm:px-6 py-2.5 sm:py-4">
-                <div className="max-w-3xl mx-auto bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/50 dark:border-slate-700/50 shadow-2xl shadow-slate-200/20 dark:shadow-none rounded-2xl sm:rounded-[1.5rem] p-2 flex overflow-x-auto justify-start md:justify-center scrollbar-hide snap-x gap-1.5 sm:gap-2 transition-all duration-300">
-                    <button
-                        onClick={() => setSelectedLevel('all')}
-                        className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-[1.25rem] text-xs sm:text-sm font-bold transition-all duration-300 shadow-sm flex-shrink-0 snap-start touch-manipulation min-h-[40px]
-                        ${selectedLevel === 'all'
-                                ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
-                                : 'bg-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                            }`
-                        }
-                    >
-                        All Levels
-                    </button>
-                    {['a1', 'a2', 'b1', 'b2'].map(level => {
-                        const colors = levelColors[level];
-                        const isActive = selectedLevel === level;
-                        return (
-                            <button
-                                key={level}
-                                onClick={() => setSelectedLevel(level)}
-                                className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-[1.25rem] text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 shadow-sm flex items-center gap-1.5 sm:gap-2 flex-shrink-0 snap-start touch-manipulation min-h-[40px]
-                                ${isActive
-                                        ? `bg-gradient-to-r ${colors.from} ${colors.to} text-white shadow-lg`
-                                        : 'bg-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent'
-                                    }`
-                                }
-                            >
-                                {isActive && <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
-                                {level}
-                            </button>
-                        );
-                    })}
+                <div className="max-w-3xl mx-auto bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/50 dark:border-slate-700/50 shadow-2xl shadow-slate-200/20 dark:shadow-none rounded-2xl sm:rounded-[1.5rem] p-2 flex overflow-x-auto justify-start md:justify-center scrollbar-hide transition-all duration-300">
+                    <GlassSegmentedControl
+                        ariaLabel="Filter grammar guides by level"
+                        value={selectedLevel}
+                        onValueChange={setSelectedLevel}
+                        className="shrink-0 [&>button]:px-3"
+                        options={[
+                            { value: 'all', label: 'All', 'aria-label': 'All Levels' },
+                            { value: 'a1', label: 'A1', 'aria-label': 'Level A1' },
+                            { value: 'a2', label: 'A2', 'aria-label': 'Level A2' },
+                            { value: 'b1', label: 'B1', 'aria-label': 'Level B1' },
+                            { value: 'b2', label: 'B2', 'aria-label': 'Level B2' },
+                        ]}
+                    />
                 </div>
             </section>
 

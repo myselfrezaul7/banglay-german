@@ -7,6 +7,7 @@ import { Word, Level } from '@/types';
 import { useAuth } from '@/contexts/AuthContext';
 import PronunciationCoach from '@/components/shared/PronunciationCoach';
 import ScrollReveal from '@/components/animations/ScrollReveal';
+import GlassSegmentedControl from '@/components/ui/GlassSegmentedControl';
 import { Zap, Timer, ArrowRight, RefreshCcw, Medal } from 'lucide-react';
 import JsonLd from '@/components/seo/JsonLd';
 
@@ -282,19 +283,20 @@ export default function PracticePage() {
                                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-sm">1</div>
                                     <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white font-poppins">Select Level</h3>
                                 </div>
-                                <div className="flex overflow-x-auto pb-2 scrollbar-hide gap-2 sm:gap-3">
-                                    {['all', 'a1', 'a2', 'b1', 'b2'].map((level) => (
-                                        <button
-                                            key={level}
-                                            onClick={() => setSelectedLevel(level as Level | 'all')}
-                                            className={`flex-shrink-0 px-4 sm:px-6 py-2.5 sm:py-3 border rounded-xl sm:rounded-2xl font-bold text-xs sm:text-sm transition-all duration-300 hover:-translate-y-1 ${selectedLevel === level
-                                                ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/30'
-                                                : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-400'
-                                                }`}
-                                        >
-                                            {level === 'all' ? 'Mixed Levels' : `Level ${level.toUpperCase()}`}
-                                        </button>
-                                    ))}
+                                <div className="flex overflow-x-auto pb-2 scrollbar-hide">
+                                    <GlassSegmentedControl
+                                        ariaLabel="Select level"
+                                        value={selectedLevel}
+                                        onValueChange={(next) => setSelectedLevel(next as Level | 'all')}
+                                        className="shrink-0 [&>button]:px-3"
+                                        options={[
+                                            { value: 'all', label: 'All', 'aria-label': 'Mixed Levels' },
+                                            { value: 'a1', label: 'A1', 'aria-label': 'Level A1' },
+                                            { value: 'a2', label: 'A2', 'aria-label': 'Level A2' },
+                                            { value: 'b1', label: 'B1', 'aria-label': 'Level B1' },
+                                            { value: 'b2', label: 'B2', 'aria-label': 'Level B2' },
+                                        ]}
+                                    />
                                 </div>
                             </div>
 
