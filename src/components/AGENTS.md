@@ -4,7 +4,7 @@ Deep references: `docs/context/mobile-and-ui.md`, `.agents/skills/ui-mobile-chan
 
 ## Subdirectory Structure
 - `src/components/layout/` — `Header.tsx`, `BottomNav.tsx`, `Footer.tsx`
-- `src/components/ui/` — `WordCard.tsx`, `LevelUpModal.tsx`, `GlassFrame.tsx`
+- `src/components/ui/` — `WordCard.tsx`, `LevelUpModal.tsx`, `GlassFrame.tsx`, `GlassButtonLink.tsx`
 - `src/components/liquid-glass/` — vendored verbatim upstream WebGL2 glass (MIT); never edit, see its `README.md`
 - `src/components/shared/` — `PronunciationCoach.tsx`
 - `src/components/animations/` — `ScrollReveal.tsx`, `PageTransition.tsx`, `TextReveal.tsx`
@@ -14,7 +14,7 @@ Deep references: `docs/context/mobile-and-ui.md`, `.agents/skills/ui-mobile-chan
 - Minimum `44x44px` interactive hitboxes with `touch-manipulation`; pair `:hover` visual feedback with `:active` states.
 - `WordCard.tsx` uses `window.matchMedia('(pointer: coarse)').matches` to bypass 3D Framer Motion tilt transforms on touch screens so cards never stick tilted during scroll.
 - Modals (e.g., `LevelUpModal.tsx`) must constrain height (`max-h-[90dvh] overflow-y-auto`), lock `document.body.style.overflow = 'hidden'`, and clean up scroll locks & animation frames on unmount.
-- WebGL2 Liquid Glass only via `ui/GlassFrame.tsx` on static surfaces (Word of the Day shell, `LevelUpModal` panel); fixed/sticky chrome and list items stay CSS `.glass-*`.
+- WebGL2 Liquid Glass only via `ui/GlassFrame.tsx`/`ui/GlassButtonLink.tsx` on static surfaces (Word of the Day shell, `LevelUpModal` panel, hero CTA); fixed/sticky chrome and list items stay CSS `.glass-*`.
 - `Header.tsx` clamps `Math.max(0, window.scrollY)` for iOS bounce scroll and keeps dark mode state in `localStorage` (`theme` key) toggling `.dark` on `documentElement` (`@variant dark` in `src/app/globals.css`).
 
 ## Web Speech API & SVG Scaling

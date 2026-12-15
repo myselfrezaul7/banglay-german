@@ -12,6 +12,8 @@
     "hooks:install": "git config core.hooksPath .githooks"
   },
   "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.13",
+    "@ui-sdk/react": "0.1.0-beta.13",
     "@vitalets/google-translate-api": "^9.2.1",
     "canvas-confetti": "^1.9.4",
     "firebase": "^12.8.0",

@@ -7,6 +7,7 @@ import { allWords, a1Words, a2Words, b1Words, b2Words } from '@/data/vocabulary'
 import { Word } from '@/types';
 import ScrollReveal from '@/components/animations/ScrollReveal';
 import GlassFrame from '@/components/ui/GlassFrame';
+import GlassButtonLink from '@/components/ui/GlassButtonLink';
 import TextReveal from '@/components/animations/TextReveal';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -68,11 +69,13 @@ export default function HomePage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center max-w-xs sm:max-w-none mx-auto">
-                <Link href="/vocabulary/a1" className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl font-bold text-base sm:text-lg overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-[0_0_40px_-10px_rgba(59,130,246,0.5)]">
-                  <span className="relative z-10">A1 শুরু করুন</span>
-                  <ArrowRight className="w-5 h-5 relative z-10 group-hover:translate-x-1 transition-transform" />
-                  <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-blue-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0 text-white"></div>
-                </Link>
+                <GlassButtonLink
+                  href="/vocabulary/a1"
+                  className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] whitespace-nowrap px-6 sm:px-8 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl transition-colors hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 [&_svg]:size-[18px] [&_svg]:shrink-0"
+                  icon={<ArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden />}
+                >
+                  <span className="font-bengali text-base sm:text-lg font-bold leading-relaxed tracking-normal py-1">A1 শুরু করুন</span>
+                </GlassButtonLink>
                 <Link href="/practice" className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md text-slate-900 dark:text-white border-2 border-slate-200 dark:border-slate-800 rounded-2xl font-bold text-base sm:text-lg hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:border-blue-500/50 transition-all hover:scale-105 active:scale-95">
                   <Zap className="w-5 h-5 text-orange-500" />
                   <span>কুইজ দিন</span>

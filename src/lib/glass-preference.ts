@@ -73,3 +73,42 @@ export function useGlassAllowed(): boolean {
 
     return allowed;
 }
+
+type IdleWindow = Window & {
+    requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+    cancelIdleCallback?: (handle: number) => void;
+};
+
+/** Give up waiting for an idle slot on a busy page. */
+const IDLE_TIMEOUT_MS = 1200;
+/** Browsers without `requestIdleCallback` (Safari < 17). */
+const FALLBACK_DELAY_MS = 300;
+
+/**
+ * `false` until the browser is idle, then `true` — but only when
+ * {@link useGlassAllowed} passes. Lets a surface paint its CSS look first and
+ * swap in the WebGL layer without ever blocking first paint or hydration.
+ */
+export function useDeferredGlassMount(): boolean {
+    const allowed = useGlassAllowed();
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        if (!allowed) {
+            setMounted(false);
+            return;
+        }
+
+        const idle = window as IdleWindow;
+
+        if (typeof idle.requestIdleCallback === 'function') {
+            const handle = idle.requestIdleCallback(() => setMounted(true), { timeout: IDLE_TIMEOUT_MS });
+            return () => idle.cancelIdleCallback?.(handle);
+        }
+
+        const timer = window.setTimeout(() => setMounted(true), FALLBACK_DELAY_MS);
+        return () => window.clearTimeout(timer);
+    }, [allowed]);
+
+    return mounted;
+}

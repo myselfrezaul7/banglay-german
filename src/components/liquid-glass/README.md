@@ -7,18 +7,19 @@ These files are **copied verbatim** from the upstream registry. Do not edit them
 customise through props, `optics`, and `className` only. Never touch shader or engine
 constants — upstream fixes land by re-copying the file.
 
-## Files kept here (Phase 0/1 subset)
+## Files kept here
 
 | File | Size | Why |
 | :--- | :--- | :--- |
 | `engine.ts` | ~177 KB | The single shared WebGL2 engine + shaders |
 | `dom-snapshot.ts` | ~46 KB | Paints the DOM behind the glass into a texture |
 | `glass-layer.tsx` | ~73 KB | The canvas layer, CSS fallback, `GlassStyles` |
-| `glass-card.tsx` | ~6 KB | `GlassCard`, the only surface we mount |
+| `glass-card.tsx` | ~6 KB | `GlassCard` (Phases 0–1) |
+| `glass-button.tsx` | ~5 KB | `GlassButton` (Phase 2); needs the pinned `@ui-sdk/react` + `@ui-sdk/core` beta packages in `package.json` — subpath imports only, never bump without re-checking |
 
-Not vendored on purpose: `glass-button`, `glass-tabs`, `glass-lens`,
-`glass-counter`, and everything requiring a second WebGL context
-(`range-slider`, `switch`, `checkbox`). Add them only when a phase calls for them.
+Not vendored on purpose: `glass-tabs`, `glass-lens`, `glass-counter`, and
+everything requiring a second WebGL context (`range-slider`, `switch`,
+`checkbox`). Add them only when a phase calls for them.
 
 ## How it degrades
 
