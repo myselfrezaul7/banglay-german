@@ -315,11 +315,11 @@ export default function PracticePage() {
                                         { mode: 'de-to-bn', label: 'German → বাংলা', icon: '🇧🇩' },
                                         { mode: 'bn-to-de', label: 'বাংলা → German', icon: '🔄' },
                                         { mode: 'speaking', label: 'Speaking', icon: '🎙️' },
-                                    ].map(({ mode, label, icon }) => (
+                                    ].map(({ mode, label, icon }, i) => (
                                         <button
                                             key={mode}
                                             onClick={() => setQuizMode(mode as QuizMode)}
-                                            className={`p-3.5 sm:p-5 rounded-2xl sm:rounded-[1.5rem] border-2 text-left transition-all duration-300 hover:-translate-y-1 ${quizMode === mode
+                                            className={`${i === 4 ? 'col-span-2 ' : ''}p-3.5 sm:p-5 rounded-2xl sm:rounded-[1.5rem] border-2 text-left transition-all duration-300 hover:-translate-y-1 active:-translate-y-0.5 ${quizMode === mode
                                                 ? 'bg-orange-50 dark:bg-orange-900/20 border-orange-500 text-orange-700 dark:text-orange-300 shadow-lg shadow-orange-500/10'
                                                 : 'bg-white dark:bg-slate-800 border-slate-100 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-orange-300'
                                                 }`}
@@ -342,7 +342,7 @@ export default function PracticePage() {
                                         <button
                                             key={len}
                                             onClick={() => setQuizLength(len)}
-                                            className={`flex-1 py-2.5 sm:py-3 border rounded-xl sm:rounded-2xl font-bold text-sm transition-all duration-300 hover:-translate-y-1 ${quizLength === len
+                                            className={`flex-1 inline-flex items-center justify-center min-h-[44px] py-2.5 sm:py-3 border rounded-xl sm:rounded-2xl font-bold text-sm transition-all duration-300 hover:-translate-y-1 active:-translate-y-0.5 ${quizLength === len
                                                 ? 'bg-emerald-600 border-emerald-600 text-white shadow-lg shadow-emerald-500/30'
                                                 : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-400'
                                                 }`}

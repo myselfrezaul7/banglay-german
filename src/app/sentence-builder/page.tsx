@@ -158,9 +158,9 @@ export default function SentenceBuilderPage() {
                                     setIsCorrect(null);
                                     setShowHint(false);
                                 }}
-                                    className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap ${level === l
-                                        ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20 scale-100'
-                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 scale-95'
+                                    className={`px-3 sm:px-4 py-1.5 sm:py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap touch-manipulation ${level === l
+                                        ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
+                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700'
                                         }`}>
                                     {l === 'all' ? 'Mixed' : l.toUpperCase()}
                                     <span className={`text-[10px] px-1.5 py-0.5 rounded-md ${level === l ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-300'}`}>{count}</span>
@@ -225,7 +225,7 @@ export default function SentenceBuilderPage() {
                             {isCorrect === true && (
                                 <button
                                     onClick={() => speakGerman(current.correctOrder.join(' '))}
-                                    className="p-2 sm:p-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-200 transition-colors shrink-0"
+                                    className="w-11 h-11 grid place-items-center rounded-xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-200 active:scale-95 transition-all shrink-0 touch-manipulation"
                                     title="Listen sentence"
                                     aria-label="Listen German sentence"
                                 >
@@ -280,7 +280,7 @@ export default function SentenceBuilderPage() {
                                     <span className="break-words">{current.correctOrder.join(' ')}</span>
                                     <button
                                         onClick={() => speakGerman(current.correctOrder.join(' '))}
-                                        className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-white/20 hover:bg-white/30 text-white transition-colors shrink-0"
+                                        className="w-11 h-11 grid place-items-center rounded-lg sm:rounded-xl bg-white/20 hover:bg-white/30 active:scale-95 text-white transition-all shrink-0 touch-manipulation"
                                         aria-label="Listen completed sentence"
                                     >
                                         <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -291,7 +291,7 @@ export default function SentenceBuilderPage() {
                                     <motion.button layout layoutId={`token-${token.id}`} key={token.id} onClick={() => handleWordClick(token, true)}
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
-                                        className={`px-3 py-2 sm:px-4 sm:py-2.5 md:px-5 md:py-3 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base md:text-lg shadow-[0_3px_0_0] sm:shadow-[0_4px_0_0] active:shadow-[0_0px_0_0] active:translate-y-0.5 transition-colors origin-center touch-manipulation cursor-pointer ${isCorrect === false ? 'bg-rose-500 text-white shadow-rose-700 hover:bg-rose-400' :
+                                        className={`inline-flex items-center justify-center min-h-[44px] px-3 py-2 sm:px-4 sm:py-2.5 md:px-5 md:py-3 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base md:text-lg shadow-[0_3px_0_0] sm:shadow-[0_4px_0_0] active:shadow-[0_0px_0_0] active:translate-y-0.5 transition-colors origin-center touch-manipulation cursor-pointer ${isCorrect === false ? 'bg-rose-500 text-white shadow-rose-700 hover:bg-rose-400' :
                                             'bg-white dark:bg-slate-800 text-slate-800 dark:text-white border border-slate-200/50 dark:border-slate-700 shadow-slate-200 dark:shadow-slate-950 hover:border-blue-400 dark:hover:border-blue-500'
                                             }`}>
                                         {token.text}
@@ -308,7 +308,7 @@ export default function SentenceBuilderPage() {
                                 <motion.button layout layoutId={`token-${token.id}`} key={token.id} onClick={() => handleWordClick(token, false)}
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
-                                    className="px-3 py-2 sm:px-4 sm:py-2.5 md:px-5 md:py-3 rounded-xl sm:rounded-2xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm sm:text-base md:text-lg border border-slate-200/80 dark:border-slate-700 shadow-[0_3px_0_0] sm:shadow-[0_4px_0_0] shadow-slate-200 dark:shadow-slate-950 active:shadow-[0_0px_0_0] active:translate-y-0.5 transition-colors hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer touch-manipulation">
+                                    className="inline-flex items-center justify-center min-h-[44px] px-3 py-2 sm:px-4 sm:py-2.5 md:px-5 md:py-3 rounded-xl sm:rounded-2xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm sm:text-base md:text-lg border border-slate-200/80 dark:border-slate-700 shadow-[0_3px_0_0] sm:shadow-[0_4px_0_0] shadow-slate-200 dark:shadow-slate-950 active:shadow-[0_0px_0_0] active:translate-y-0.5 transition-colors hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer touch-manipulation">
                                     {token.text}
                                 </motion.button>
                             ))}
