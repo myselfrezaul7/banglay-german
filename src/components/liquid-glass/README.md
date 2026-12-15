@@ -19,6 +19,8 @@ constants — upstream fixes land by re-copying the file.
 | `glass-tabs.tsx` | ~4 KB | `GlassTabs` (Phase 3); same `@ui-sdk` pins via its segmented-control subpath |
 | `glass-lens.tsx` | ~28 KB | The sliding lens `GlassTabs` renders; paints its backdrop snapshot via `dom-snapshot` |
 | `glass-input.tsx` | ~22 KB | `GlassInput` (Phase 5); same `@ui-sdk` pins via its input/field subpaths |
+| `glass-button-group.tsx` | ~14 KB | `GlassButtonGroup` (Phase 10); same pins via toolbar subpath |
+| `glass-popup.tsx` | ~97 KB | Popup machinery `GlassButtonGroup` imports; tree-shaken/lazy — measured 15 KB chunk via `GlassActionHub` |
 
 Not vendored on purpose: `glass-counter` (nothing imports it — the registry
 bundles it without a consumer) and everything requiring a second WebGL context

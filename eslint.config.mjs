@@ -21,6 +21,7 @@ const eslintConfig = defineConfig([
       "prefer-const": "off",
       // Upstream updates refs from the latest render value on purpose.
       "react-hooks/refs": "off",
+      "@typescript-eslint/no-unused-expressions": "off",
     },
   },
   // Override default ignores of eslint-config-next.

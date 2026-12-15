@@ -5,6 +5,9 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import ScrollReveal from '@/components/animations/ScrollReveal';
+import GlassFrame from '@/components/ui/GlassFrame';
+import GlassTextField from '@/components/ui/GlassTextField';
+import GlassButtonAction from '@/components/ui/GlassButtonAction';
 import { motion, AnimatePresence } from 'framer-motion';
 
 function LoginForm() {
@@ -86,7 +89,7 @@ function LoginForm() {
     };
 
     return (
-        <div className="glass-panel p-5 sm:p-8 md:p-10">
+        <GlassFrame className="glass-panel relative p-5 sm:p-8 md:p-10">
             <div className="text-center mb-6 sm:mb-10">
                 <Link href="/" className="inline-flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-6 group">
                     <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform duration-300">বG</div>
@@ -137,26 +140,23 @@ function LoginForm() {
                                 className="overflow-hidden"
                             >
                                 <div className="pb-1">
-                                    <input type="text" placeholder="Full Name" value={name} onChange={e => setName(e.target.value)} required
-                                        className="w-full px-4 py-3.5 sm:py-4 rounded-xl sm:rounded-[1.25rem] bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all text-base placeholder:text-sm text-slate-900 dark:text-white placeholder:text-slate-400" />
+                                    <GlassTextField type="text" placeholder="Full Name" ariaLabel="Full name" autoComplete="name" value={name} onValueChange={setName} required />
                                 </div>
                             </motion.div>
                         )}
                     </AnimatePresence>
 
                     <motion.div layout>
-                        <input type="email" placeholder="Email address" value={email} onChange={e => setEmail(e.target.value)} required
-                            className="w-full px-4 py-3.5 sm:py-4 rounded-xl sm:rounded-[1.25rem] bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all text-base placeholder:text-sm text-slate-900 dark:text-white placeholder:text-slate-400" />
+                        <GlassTextField type="email" placeholder="Email address" ariaLabel="Email address" autoComplete="email" value={email} onValueChange={setEmail} required />
                     </motion.div>
                     <motion.div layout>
-                        <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} required
-                            className="w-full px-4 py-3.5 sm:py-4 rounded-xl sm:rounded-[1.25rem] bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all text-base placeholder:text-sm text-slate-900 dark:text-white placeholder:text-slate-400" />
+                        <GlassTextField type="password" placeholder="Password" ariaLabel="Password" autoComplete={isSignup ? 'new-password' : 'current-password'} value={password} onValueChange={setPassword} required clearable={false} />
                     </motion.div>
 
                     <motion.div layout className="pt-1 sm:pt-2">
-                        <button type="submit" disabled={isSubmitting} className="w-full px-4 py-3.5 sm:py-4 rounded-xl sm:rounded-[1.25rem] bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/25 hover:shadow-blue-600/40 transition-all duration-300 active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed min-h-[48px] touch-manipulation">
-                            {isSubmitting ? 'Processing...' : (isSignup ? 'Create Account' : 'Sign In')}
-                        </button>
+                        <GlassButtonAction type="submit" disabled={isSubmitting} className="w-full min-h-[48px] inline-flex items-center justify-center rounded-xl sm:rounded-[1.25rem] bg-blue-600 hover:bg-blue-500 text-white touch-manipulation">
+                            <span className="text-sm sm:text-base font-bold">{isSubmitting ? 'Processing...' : (isSignup ? 'Create Account' : 'Sign In')}</span>
+                        </GlassButtonAction>
                     </motion.div>
                 </form>
 
@@ -167,7 +167,7 @@ function LoginForm() {
                     </button>
                 </p>
             </ScrollReveal>
-        </div>
+        </GlassFrame>
     );
 }
 

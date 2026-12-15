@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { allWords } from '@/data/vocabulary';
 import { Trophy, Flame, Star, BookOpen, Target, LogOut, Medal, Crown, Zap, ArrowRight } from 'lucide-react';
 import ScrollReveal from '@/components/animations/ScrollReveal';
+import GlassFrame from '@/components/ui/GlassFrame';
 
 const achievementsData = [
     { id: 'first-login', name: 'Welcome!', icon: '🎉', desc: 'Created your account', color: 'bg-emerald-500' },
@@ -40,7 +41,7 @@ export default function ProfilePage() {
                 <div className="absolute bottom-1/4 left-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none"></div>
 
                 <ScrollReveal direction="up" className="relative z-10 max-w-lg w-full flex flex-col items-center">
-                    <div className="glass-panel p-10 md:p-14 rounded-[3rem] w-full">
+                    <GlassFrame className="glass-panel relative p-10 md:p-14 rounded-[3rem] w-full">
                         <div className="w-24 h-24 bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-900/40 dark:to-indigo-900/40 mx-auto rounded-[2rem] flex items-center justify-center mb-8 border-4 border-white dark:border-slate-800 shadow-xl transform rotate-3 hover:rotate-12 transition-transform">
                             <Crown className="w-12 h-12 text-blue-600 dark:text-blue-400" />
                         </div>
@@ -55,7 +56,7 @@ export default function ProfilePage() {
                             Sign up to unlock
                             <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
                         </Link>
-                    </div>
+                    </GlassFrame>
                 </ScrollReveal>
             </div>
         );
@@ -78,7 +79,7 @@ export default function ProfilePage() {
 
                 {/* Hero Profile Card */}
                 <ScrollReveal direction="up">
-                    <div className="glass-panel rounded-2xl sm:rounded-[3rem] p-5 sm:p-8 md:p-12 shadow-indigo-900/5 mb-6 sm:mb-8 relative">
+                    <GlassFrame className="glass-panel rounded-2xl sm:rounded-[3rem] p-5 sm:p-8 md:p-12 shadow-indigo-900/5 mb-6 sm:mb-8 relative">
                         <div className="flex flex-col md:flex-row items-center gap-6 sm:gap-8 md:gap-12">
 
                             {/* Avatar with Circular SVG Progress Ring */}
@@ -153,34 +154,34 @@ export default function ProfilePage() {
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </GlassFrame>
                 </ScrollReveal>
 
                 {/* Key Statistics Grid */}
                 <ScrollReveal direction="up" delay={0.1}>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6 mb-8 sm:mb-12">
-                        <div className="glass-panel p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
+                        <GlassFrame className="glass-panel relative p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
                             <div className="w-9 h-9 sm:w-12 sm:h-12 mx-auto bg-blue-100 dark:bg-blue-900/40 rounded-lg sm:rounded-[1rem] flex items-center justify-center text-blue-600 dark:text-blue-400 mb-2.5 sm:mb-4">
                                 <BookOpen className="w-4 h-4 sm:w-6 sm:h-6" />
                             </div>
                             <div className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-0.5 sm:mb-1">{(user.learnedWords || []).length}</div>
                             <div className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-normal sm:tracking-widest">Words Learned</div>
-                        </div>
-                        <div className="glass-panel p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
+                        </GlassFrame>
+                        <GlassFrame className="glass-panel relative p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
                             <div className="w-9 h-9 sm:w-12 sm:h-12 mx-auto bg-emerald-100 dark:bg-emerald-900/40 rounded-lg sm:rounded-[1rem] flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-2.5 sm:mb-4">
                                 <Medal className="w-4 h-4 sm:w-6 sm:h-6" />
                             </div>
                             <div className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-0.5 sm:mb-1">{(user.achievements || []).length}</div>
                             <div className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-normal sm:tracking-widest">Achievements</div>
-                        </div>
-                        <div className="glass-panel p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
+                        </GlassFrame>
+                        <GlassFrame className="glass-panel relative p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
                             <div className="w-9 h-9 sm:w-12 sm:h-12 mx-auto bg-amber-100 dark:bg-amber-900/40 rounded-lg sm:rounded-[1rem] flex items-center justify-center text-amber-600 dark:text-amber-400 mb-2.5 sm:mb-4">
                                 <Star className="w-4 h-4 sm:w-6 sm:h-6 fill-amber-500" />
                             </div>
                             <div className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-0.5 sm:mb-1">{(user.favorites || []).length}</div>
                             <div className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-normal sm:tracking-widest">Favorites</div>
-                        </div>
-                        <div className="glass-panel p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
+                        </GlassFrame>
+                        <GlassFrame className="glass-panel relative p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
                             <div className="w-9 h-9 sm:w-12 sm:h-12 mx-auto bg-purple-100 dark:bg-purple-900/40 rounded-lg sm:rounded-[1rem] flex items-center justify-center text-purple-600 dark:text-purple-400 mb-2.5 sm:mb-4">
                                 <Target className="w-4 h-4 sm:w-6 sm:h-6" />
                             </div>
@@ -188,7 +189,7 @@ export default function ProfilePage() {
                                 {Math.round((((user.learnedWords || []).length) / allWords.length) * 100)}%
                             </div>
                             <div className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-normal sm:tracking-widest">Mastery</div>
-                        </div>
+                        </GlassFrame>
                     </div>
                 </ScrollReveal>
 

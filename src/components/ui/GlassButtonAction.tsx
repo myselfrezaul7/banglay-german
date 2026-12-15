@@ -19,6 +19,8 @@ import { useDeferredGlassMount } from '@/lib/glass-preference';
 
 interface GlassButtonActionProps {
     onClick?: () => void;
+    /** Native button type. `submit` inside a form works in both states. */
+    type?: 'button' | 'submit';
     /** The button's full look in both states: layout, padding, radius, colours. */
     className?: string;
     /** Decorative icon rendered before or after the label. */
@@ -34,6 +36,7 @@ const CSS_PRESS_FEEDBACK = 'transition-transform duration-150 active:scale-[0.98
 
 export default function GlassButtonAction({
     onClick,
+    type = 'button',
     className = '',
     icon,
     iconPosition = 'end',
@@ -46,7 +49,7 @@ export default function GlassButtonAction({
     if (!mounted) {
         return (
             <button
-                type="button"
+                type={type}
                 onClick={onClick}
                 disabled={disabled}
                 aria-label={ariaLabel}
@@ -61,6 +64,7 @@ export default function GlassButtonAction({
 
     return (
         <GlassButton
+            type={type}
             material="tinted"
             size="lg"
             pull={false}

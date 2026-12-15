@@ -6,6 +6,11 @@ import { CheckCircle2, XCircle, ArrowRight, RefreshCcw, Sparkles, Trophy, HelpCi
 import ScrollReveal from '@/components/animations/ScrollReveal';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
+import dynamic from 'next/dynamic';
+import { useDeferredGlassMount } from '@/lib/glass-preference';
+
+// Lazy: the button-group/popup code only downloads on glass-capable devices after idle.
+const GlassActionHub = dynamic(() => import('@/components/ui/GlassActionHub'), { ssr: false });
 
 interface WordToken {
     id: string;
@@ -15,6 +20,7 @@ interface WordToken {
 export default function SentenceBuilderPage() {
     const { addXP, incrementStreak } = useAuth();
     const [mounted, setMounted] = useState(false);
+    const glassReady = useDeferredGlassMount();
     const [level, setLevel] = useState<'a1' | 'a2' | 'b1' | 'b2' | 'all'>('all');
     const [currentIndex, setCurrentIndex] = useState(0);
     const [selectedTokens, setSelectedTokens] = useState<WordToken[]>([]);
@@ -249,6 +255,16 @@ export default function SentenceBuilderPage() {
                                 </div>
                             )}
                         </div>
+                        {glassReady ? (
+                            <div className="ml-3 shrink-0">
+                                <GlassActionHub
+                                    onReset={resetCurrent}
+                                    onHint={() => setShowHint(true)}
+                                    resetDisabled={selectedTokens.length === 0 || isCorrect !== null}
+                                    hintDisabled={showHint || isCorrect !== null}
+                                />
+                            </div>
+                        ) : (
                         <div className="flex gap-1.5 sm:gap-2 ml-3 shrink-0">
                             <button onClick={resetCurrent} disabled={selectedTokens.length === 0 || isCorrect !== null} className="p-2.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" title="Reset Blocks" aria-label="Reset blocks">
                                 <RefreshCcw className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -257,6 +273,7 @@ export default function SentenceBuilderPage() {
                                 <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5" />
                             </button>
                         </div>
+                        )}
                     </div>
 
                     {/* The Drop Zone (Selected Words) */}

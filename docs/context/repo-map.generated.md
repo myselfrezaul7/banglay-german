@@ -35,7 +35,7 @@ npm run docs:sync
 | `/vocabulary` | `src/app/vocabulary/page.tsx` | Yes (`layout.tsx`) |
 | `/vocabulary/[level]` | `src/app/vocabulary/[level]/page.tsx` | Yes (`layout.tsx`) |
 
-## Components (24 files)
+## Components (28 files)
 - `src/components/animations/PageTransition.tsx`
 - `src/components/animations/ScrollReveal.tsx`
 - `src/components/animations/TextReveal.tsx`
@@ -44,20 +44,24 @@ npm run docs:sync
 - `src/components/layout/Header.tsx`
 - `src/components/liquid-glass/dom-snapshot.ts`
 - `src/components/liquid-glass/engine.ts`
+- `src/components/liquid-glass/glass-button-group.tsx`
 - `src/components/liquid-glass/glass-button.tsx`
 - `src/components/liquid-glass/glass-card.tsx`
 - `src/components/liquid-glass/glass-input.tsx`
 - `src/components/liquid-glass/glass-layer.tsx`
 - `src/components/liquid-glass/glass-lens.tsx`
+- `src/components/liquid-glass/glass-popup.tsx`
 - `src/components/liquid-glass/glass-tabs.tsx`
 - `src/components/seo/JsonLd.tsx`
 - `src/components/shared/PronunciationCoach.tsx`
+- `src/components/ui/GlassActionHub.tsx`
 - `src/components/ui/GlassButtonAction.tsx`
 - `src/components/ui/GlassButtonLink.tsx`
 - `src/components/ui/GlassChromeLayer.tsx`
 - `src/components/ui/GlassFrame.tsx`
 - `src/components/ui/GlassSearchField.tsx`
 - `src/components/ui/GlassSegmentedControl.tsx`
+- `src/components/ui/GlassTextField.tsx`
 - `src/components/ui/LevelUpModal.tsx`
 - `src/components/ui/WordCard.tsx`
 

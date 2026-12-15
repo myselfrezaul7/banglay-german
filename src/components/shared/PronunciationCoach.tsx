@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Volume2 } from 'lucide-react';
+import GlassFrame from '@/components/ui/GlassFrame';
 
 interface PronunciationCoachProps {
     targetText: string;
@@ -145,7 +146,7 @@ export default function PronunciationCoach({ targetText, onSuccess }: Pronunciat
     };
 
     return (
-        <div className="mt-4 sm:mt-6 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-[2rem] bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/40 dark:border-slate-800/60 shadow-xl shadow-slate-200/40 dark:shadow-none transition-all w-full">
+        <GlassFrame className="relative mt-4 sm:mt-6 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-[2rem] bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/40 dark:border-slate-800/60 shadow-xl shadow-slate-200/40 dark:shadow-none transition-all w-full">
             <div className="flex flex-col items-center gap-4 sm:gap-5">
                 <h4 className="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
                     <span className="w-5 sm:w-6 h-[2px] bg-slate-300 dark:bg-slate-700 rounded-full inline-block"></span>
@@ -211,6 +212,6 @@ export default function PronunciationCoach({ targetText, onSuccess }: Pronunciat
                     <span className="relative z-10">{isListening ? 'Listening...' : 'Speak Now'}</span>
                 </button>
             </div>
-        </div>
+        </GlassFrame>
     );
 }
