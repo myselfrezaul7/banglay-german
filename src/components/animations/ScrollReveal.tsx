@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useInView } from 'framer-motion';
-import { useRef, ReactNode } from 'react';
+import { useEffect, useRef, useState, ReactNode } from 'react';
 
 interface ScrollRevealProps {
     children: ReactNode;
@@ -21,11 +21,21 @@ export default function ScrollReveal({
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-50px" });
 
+    // Travel distance scales down on small screens so reveals feel like a
+    // gentle rise on phones and a fuller sweep on desktop.
+    const [travel, setTravel] = useState(24);
+    useEffect(() => {
+        const update = () => setTravel(window.innerWidth >= 1024 ? 48 : window.innerWidth >= 768 ? 36 : 24);
+        update();
+        window.addEventListener('resize', update);
+        return () => window.removeEventListener('resize', update);
+    }, []);
+
     const directions = {
-        up: { y: 50 },
-        down: { y: -50 },
-        left: { x: 50 },
-        right: { x: -50 }
+        up: { y: travel },
+        down: { y: -travel },
+        left: { x: travel },
+        right: { x: -travel }
     };
 
     return (

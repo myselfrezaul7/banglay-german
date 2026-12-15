@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import BottomNav from '@/components/layout/BottomNav';
 import PageTransition from '@/components/animations/PageTransition';
+import { MotionConfig } from 'framer-motion';
 import { AuthProvider } from '@/contexts/AuthContext';
 import JsonLd from '@/components/seo/JsonLd';
 
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="manifest" href="/manifest.json" />
       </head>
       <body className={`${inter.variable} ${poppins.variable} ${notoSansBengali.variable} font-sans antialiased`}>
+        <MotionConfig reducedMotion="user">
         <AuthProvider>
           <JsonLd type="Organization" />
           <JsonLd type="WebSite" />
@@ -102,6 +104,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <BottomNav />
         </AuthProvider>
+        </MotionConfig>
       </body>
     </html>
   );

@@ -9,22 +9,22 @@ interface PageTransitionProps {
 }
 
 const pageVariants: Variants = {
-  initial: { opacity: 0, y: 15, scale: 0.98 },
-  enter: { 
-    opacity: 1, 
-    y: 0, 
+  initial: { opacity: 0, y: 8, scale: 0.99 },
+  enter: {
+    opacity: 1,
+    y: 0,
     scale: 1,
     transition: {
-      duration: 0.4,
+      duration: 0.3,
       ease: 'easeOut'
     }
   },
-  exit: { 
-    opacity: 0, 
-    y: -10, 
-    scale: 0.98,
+  exit: {
+    opacity: 0,
+    y: -6,
+    scale: 0.99,
     transition: {
-      duration: 0.3,
+      duration: 0.15,
       ease: 'easeIn'
     }
   }

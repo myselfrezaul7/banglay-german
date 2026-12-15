@@ -25,7 +25,10 @@ export default function WordCard({ word, onFavorite, onLearn }: WordCardProps) {
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
-            setIsTouchDevice(window.matchMedia('(pointer: coarse)').matches);
+            setIsTouchDevice(
+                window.matchMedia('(pointer: coarse)').matches ||
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            );
         }
     }, []);
 

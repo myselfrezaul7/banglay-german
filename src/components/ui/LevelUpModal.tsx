@@ -24,6 +24,7 @@ export default function LevelUpModal({ isOpen, level, onClose }: LevelUpModalPro
             }
             
             const triggerConfetti = async () => {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                 const confetti = (await import('canvas-confetti')).default;
                 const end = Date.now() + 2000;
                 const colors = ['#fbbf24', '#f59e0b', '#d97706'];

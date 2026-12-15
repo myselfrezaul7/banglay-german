@@ -13,6 +13,7 @@ Deep references: `docs/context/mobile-and-ui.md`, `.agents/skills/ui-mobile-chan
 ## Mobile & Touch Invariants
 - Minimum `44x44px` interactive hitboxes with `touch-manipulation`; pair `:hover` visual feedback with `:active` states.
 - `WordCard.tsx` uses `window.matchMedia('(pointer: coarse)').matches` to bypass 3D Framer Motion tilt transforms on touch screens so cards never stick tilted during scroll.
+- Framer Motion honors `prefers-reduced-motion` globally via `MotionConfig reducedMotion="user"` (`src/app/layout.tsx`); `ScrollReveal` travel scales 24/36/48px by breakpoint.
 - Modals (e.g., `LevelUpModal.tsx`) must constrain height (`max-h-[90dvh] overflow-y-auto`), lock `document.body.style.overflow = 'hidden'`, and clean up scroll locks & animation frames on unmount.
 - WebGL2 Liquid Glass only via `ui/Glass*.tsx` wrappers on sanctioned surfaces (Word of the Day shell, `LevelUpModal` panel, hero CTA, practice/grammar level selectors, Header pill, BottomNav pill, vocabulary search field, practice actions/panel, home Spotlight/level cards); sticky bars and list items stay CSS `.glass-*`.
 - `Header.tsx` clamps `Math.max(0, window.scrollY)` for iOS bounce scroll and keeps dark mode state in `localStorage` (`theme` key) toggling `.dark` on `documentElement` (`@variant dark` in `src/app/globals.css`).
