@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { allWords } from '@/data/vocabulary';
 import { Word, Level } from '@/types';
@@ -94,9 +94,19 @@ export default function PracticePage() {
         addXP(20); // 20 XP for speaking!
     };
 
+    const confettiAnimRef = useRef<number | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (confettiAnimRef.current) {
+                cancelAnimationFrame(confettiAnimRef.current);
+            }
+        };
+    }, []);
+
     const handleNext = () => {
         if (currentQuestion < questions.length - 1) {
-            setCurrentQuestion(c => Math.min(c + 1, questions.length - 1));
+            setCurrentQuestion(prev => prev + 1);
             setSelectedAnswer(null);
             setShowResult(false);
         } else {
@@ -110,27 +120,31 @@ export default function PracticePage() {
                 const triggerConfetti = async () => {
                     try {
                         const confetti = (await import('canvas-confetti')).default;
-                        const duration = 3000;
+                        const duration = 2000;
                         const end = Date.now() + duration;
+                        const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+                        const particleCount = isMobile ? 3 : 5;
 
                         const frame = () => {
                             confetti({
-                                particleCount: 5,
+                                particleCount,
                                 angle: 60,
-                                spread: 55,
-                                origin: { x: 0 },
-                                colors: ['#3b82f6', '#10b981', '#f59e0b']
+                                spread: 50,
+                                origin: { x: 0, y: 0.7 },
+                                colors: ['#3b82f6', '#10b981', '#f59e0b'],
+                                disableForReducedMotion: true,
                             });
                             confetti({
-                                particleCount: 5,
+                                particleCount,
                                 angle: 120,
-                                spread: 55,
-                                origin: { x: 1 },
-                                colors: ['#3b82f6', '#10b981', '#f59e0b']
+                                spread: 50,
+                                origin: { x: 1, y: 0.7 },
+                                colors: ['#3b82f6', '#10b981', '#f59e0b'],
+                                disableForReducedMotion: true,
                             });
 
                             if (Date.now() < end) {
-                                requestAnimationFrame(frame);
+                                confettiAnimRef.current = requestAnimationFrame(frame);
                             }
                         };
                         frame();
@@ -236,7 +250,7 @@ export default function PracticePage() {
         : 'bg-slate-50 dark:bg-slate-950';
 
     return (
-        <div className={`min-h-screen pb-24 transition-colors duration-500 overflow-hidden relative ${bgClass}`}>
+        <div className={`min-h-screen transition-colors duration-500 relative overflow-x-hidden ${bgClass}`}>
             <JsonLd type="Course" data={{ name: 'Speed Quiz - German Practice', description: 'Test your speed, accuracy, and vocabulary recall.' }} />
 
             {/* Ambient Background Glows */}
@@ -244,36 +258,36 @@ export default function PracticePage() {
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[100px] pointer-events-none"></div>
 
             {!quizStarted && !quizComplete && (
-                <section className="relative pt-24 pb-12 text-center max-w-4xl mx-auto px-6 z-10">
-                    <div className="inline-flex items-center gap-2 mb-4 px-4 py-1.5 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-full text-sm font-bold tracking-widest uppercase border border-orange-200 dark:border-orange-800/50 shadow-sm">
+                <section className="relative pt-6 sm:pt-16 pb-8 sm:pb-12 text-center max-w-4xl mx-auto px-4 sm:px-6 z-10">
+                    <div className="inline-flex items-center gap-2 mb-3 sm:mb-4 px-3.5 py-1.5 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase border border-orange-200 dark:border-orange-800/50 shadow-sm">
                         <Zap className="w-4 h-4" /> Speed Quiz
                     </div>
-                    <h1 className="text-4xl md:text-6xl font-extrabold mb-4 text-slate-900 dark:text-white font-poppins tracking-tight drop-shadow-sm">Practice Arena</h1>
-                    <p className="text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
+                    <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-3 sm:mb-4 text-slate-900 dark:text-white font-poppins tracking-tight drop-shadow-sm">Practice Arena</h1>
+                    <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
                         Test your speed, accuracy, and vocabulary recall under pressure. <br />
-                        <span className="font-bengali text-slate-500 font-medium mt-1 inline-block">আপনার জার্মান শব্দ জ্ঞান যাচাই করুন</span>
+                        <span className="font-bengali text-slate-500 font-medium mt-1 inline-block leading-relaxed">আপনার জার্মান শব্দ জ্ঞান যাচাই করুন</span>
                     </p>
                 </section>
             )}
 
-            <section className="max-w-3xl mx-auto px-4 relative z-10 pt-8">
+            <section className="max-w-3xl mx-auto px-3 sm:px-4 relative z-10 pt-4 sm:pt-8">
                 {!quizStarted ? (
                     /* Quiz Setup Dashboard */
                     <ScrollReveal direction="up" delay={0.1}>
-                        <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl rounded-[2.5rem] p-6 md:p-10 border border-slate-200/50 dark:border-slate-700/50 shadow-2xl shadow-slate-200/50 dark:shadow-none">
+                        <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl rounded-3xl sm:rounded-[2.5rem] p-4 sm:p-6 md:p-10 border border-slate-200/50 dark:border-slate-700/50 shadow-2xl shadow-slate-200/50 dark:shadow-none">
 
                             {/* Level Selection */}
-                            <div className="mb-10">
-                                <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold">1</div>
-                                    <h3 className="text-xl font-bold text-slate-900 dark:text-white font-poppins">Select Level</h3>
+                            <div className="mb-6 sm:mb-10">
+                                <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
+                                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-sm">1</div>
+                                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white font-poppins">Select Level</h3>
                                 </div>
-                                <div className="flex overflow-x-auto pb-2 scrollbar-hide gap-3">
+                                <div className="flex overflow-x-auto pb-2 scrollbar-hide gap-2 sm:gap-3">
                                     {['all', 'a1', 'a2', 'b1', 'b2'].map((level) => (
                                         <button
                                             key={level}
                                             onClick={() => setSelectedLevel(level as Level | 'all')}
-                                            className={`flex-shrink-0 px-6 py-3 border rounded-2xl font-bold text-sm transition-all duration-300 hover:-translate-y-1 ${selectedLevel === level
+                                            className={`flex-shrink-0 px-4 sm:px-6 py-2.5 sm:py-3 border rounded-xl sm:rounded-2xl font-bold text-xs sm:text-sm transition-all duration-300 hover:-translate-y-1 ${selectedLevel === level
                                                 ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/30'
                                                 : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-400'
                                                 }`}
@@ -285,12 +299,12 @@ export default function PracticePage() {
                             </div>
 
                             {/* Quiz Mode Selection */}
-                            <div className="mb-10">
-                                <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-8 h-8 rounded-full bg-orange-100 dark:bg-orange-900/50 flex items-center justify-center text-orange-600 dark:text-orange-400 font-bold">2</div>
-                                    <h3 className="text-xl font-bold text-slate-900 dark:text-white font-poppins">Select Challenge</h3>
+                            <div className="mb-6 sm:mb-10">
+                                <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
+                                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-orange-100 dark:bg-orange-900/50 flex items-center justify-center text-orange-600 dark:text-orange-400 font-bold text-sm">2</div>
+                                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white font-poppins">Select Challenge</h3>
                                 </div>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
                                     {[
                                         { mode: 'de-to-en', label: 'German → English', icon: '🇩🇪' },
                                         { mode: 'en-to-de', label: 'English → German', icon: '🇬🇧' },
@@ -301,30 +315,30 @@ export default function PracticePage() {
                                         <button
                                             key={mode}
                                             onClick={() => setQuizMode(mode as QuizMode)}
-                                            className={`p-5 rounded-[1.5rem] border-2 text-left transition-all duration-300 hover:-translate-y-1 ${quizMode === mode
+                                            className={`p-3.5 sm:p-5 rounded-2xl sm:rounded-[1.5rem] border-2 text-left transition-all duration-300 hover:-translate-y-1 ${quizMode === mode
                                                 ? 'bg-orange-50 dark:bg-orange-900/20 border-orange-500 text-orange-700 dark:text-orange-300 shadow-lg shadow-orange-500/10'
                                                 : 'bg-white dark:bg-slate-800 border-slate-100 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-orange-300'
                                                 }`}
                                         >
-                                            <div className="text-2xl mb-2">{icon}</div>
-                                            <div className="font-bold">{label}</div>
+                                            <div className="text-xl sm:text-2xl mb-1.5 sm:mb-2">{icon}</div>
+                                            <div className="font-bold text-xs sm:text-sm md:text-base leading-tight">{label}</div>
                                         </button>
                                     ))}
                                 </div>
                             </div>
 
                             {/* Quiz Length Selection */}
-                            <div className="mb-10">
-                                <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-bold">3</div>
-                                    <h3 className="text-xl font-bold text-slate-900 dark:text-white font-poppins">Questions</h3>
+                            <div className="mb-6 sm:mb-10">
+                                <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
+                                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-emerald-600 dark:emerald-400 font-bold text-sm">3</div>
+                                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white font-poppins">Questions</h3>
                                 </div>
-                                <div className="flex gap-4">
+                                <div className="flex gap-2.5 sm:gap-4">
                                     {[10, 20, 50].map((len) => (
                                         <button
                                             key={len}
                                             onClick={() => setQuizLength(len)}
-                                            className={`flex-1 py-3 border rounded-2xl font-bold transition-all duration-300 hover:-translate-y-1 ${quizLength === len
+                                            className={`flex-1 py-2.5 sm:py-3 border rounded-xl sm:rounded-2xl font-bold text-sm transition-all duration-300 hover:-translate-y-1 ${quizLength === len
                                                 ? 'bg-emerald-600 border-emerald-600 text-white shadow-lg shadow-emerald-500/30'
                                                 : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-400'
                                                 }`}
@@ -335,15 +349,13 @@ export default function PracticePage() {
                                 </div>
                             </div>
 
-                            {/* Start Button */}
+                            {/* Start Quiz Action */}
                             <button
                                 onClick={startQuiz}
-                                className="w-full relative group overflow-hidden rounded-[1.5rem] bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xl py-5 shadow-[0_6px_0_0] shadow-slate-700 dark:shadow-slate-300 active:shadow-[0_0px_0_0] active:translate-y-1.5 transition-all outline-none"
+                                className="w-full flex items-center justify-center gap-2 py-4 sm:py-5 bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-700 hover:to-teal-600 text-white rounded-2xl font-bold text-base sm:text-lg transition-all duration-300 shadow-xl shadow-blue-500/25 active:scale-95 touch-manipulation"
                             >
-                                <span className="relative z-10 flex items-center justify-center gap-2 font-poppins tracking-wide">
-                                    <Zap className="w-6 h-6" /> Start Quiz
-                                </span>
-                                <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-blue-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"></div>
+                                <span>Start Challenge</span>
+                                <ArrowRight className="w-5 h-5" />
                             </button>
                         </div>
                     </ScrollReveal>
@@ -406,28 +418,27 @@ export default function PracticePage() {
                     <div className="animate-slideInRight">
 
                         {/* Floating Status Bar */}
-                        <div className="flex justify-between items-center bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl p-4 rounded-[1.5rem] border border-slate-200/50 dark:border-slate-700/50 shadow-sm mb-6 sticky top-24 z-20">
-                            <div className="flex items-center gap-3">
-                                <div className="hidden sm:flex w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 items-center justify-center text-slate-500"><Timer className="w-5 h-5" /></div>
+                        <div className="flex justify-between items-center bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl px-3 py-2.5 sm:p-4 rounded-2xl border border-slate-200/60 dark:border-slate-700/60 shadow-md mb-4 sm:mb-6 sticky top-3 sm:top-20 z-20 transition-all duration-300">
+                            <div className="flex items-center gap-2 sm:gap-3">
+                                <div className="hidden sm:flex w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 items-center justify-center text-slate-500"><Timer className="w-4 h-4" /></div>
                                 <div>
-                                    <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">Question</div>
-                                    <div className="font-bold text-slate-900 dark:text-white">{currentQuestion + 1} of {questions.length || quizLength}</div>
+                                    <div className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-widest">Question</div>
+                                    <div className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-tight">{currentQuestion + 1}<span className="text-xs text-slate-400">/{questions.length || quizLength}</span></div>
                                 </div>
                             </div>
 
                             {/* Animated Progress Bar */}
-                            <div className="w-px h-8 bg-slate-200 dark:bg-slate-700 mx-2 sm:hidden"></div>
-                            <div className="flex-1 max-w-[200px] mx-2 md:mx-4">
-                                <div className="h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                                    <div className="h-full bg-gradient-to-r from-blue-500 to-teal-400 rounded-full transition-all duration-500 ease-out" style={{ width: `${((currentQuestion + 1) / (questions.length || quizLength)) * 100}%` }}></div>
+                            <div className="flex-1 max-w-[120px] sm:max-w-[200px] mx-2 sm:mx-4">
+                                <div className="h-2 sm:h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div className="h-full bg-gradient-to-r from-blue-500 to-teal-400 rounded-full transition-all duration-300 ease-out" style={{ width: `${((currentQuestion + 1) / (questions.length || quizLength)) * 100}%` }}></div>
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-3">
-                                <div className="text-right">
-                                    <div className="text-xs font-bold text-orange-400 uppercase tracking-widest">XP Combo</div>
-                                    <div className="font-bold text-orange-500 flex items-center justify-end gap-1">
-                                        <Zap className="w-4 h-4 fill-orange-500" /> {streakCount}x
+                            <div className="flex items-center gap-1 sm:gap-2 text-right">
+                                <div>
+                                    <div className="text-[10px] sm:text-xs font-bold text-orange-400 uppercase tracking-widest">Combo</div>
+                                    <div className="text-sm sm:text-base font-bold text-orange-500 flex items-center justify-end gap-0.5">
+                                        <Zap className="w-3.5 h-3.5 fill-orange-500" /> {streakCount}x
                                     </div>
                                 </div>
                             </div>
@@ -442,7 +453,7 @@ export default function PracticePage() {
                                 animate={{ opacity: 1, x: 0, rotate: 0 }}
                                 exit={{ opacity: 0, x: -50, rotate: -2 }}
                                 transition={{ duration: 0.3, type: "spring", stiffness: 200, damping: 20 }}
-                                className={`bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl rounded-[2.5rem] p-6 md:p-10 border shadow-2xl transition-colors duration-500 ${showResult
+                                className={`bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-3xl sm:rounded-[2.5rem] p-4 sm:p-6 md:p-10 border shadow-2xl transition-colors duration-500 ${showResult
                                     ? selectedAnswer === questions[currentQuestion]?.correct
                                         ? 'border-emerald-400 shadow-emerald-500/20'
                                         : 'border-rose-400 shadow-rose-500/20'
@@ -451,16 +462,16 @@ export default function PracticePage() {
                             >
 
                                 {/* The Question prompt */}
-                                <div className="mb-10 text-center md:text-left">
-                                    <div className="inline-flex items-center gap-2 text-sm font-bold text-slate-400 uppercase tracking-widest mb-3">
-                                        <span className="w-8 h-[2px] bg-slate-200 dark:bg-slate-700 rounded-full inline-block"></span>
+                                <div className="mb-6 sm:mb-10 text-center md:text-left">
+                                    <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-widest mb-2 sm:mb-3">
+                                        <span className="w-6 sm:w-8 h-[2px] bg-slate-200 dark:bg-slate-700 rounded-full inline-block"></span>
                                         {quizMode === 'speaking' ? 'Speak Aloud' : 'Translate'}
                                     </div>
-                                    <h3 className={`text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white leading-tight font-poppins mb-2 ${quizMode.startsWith('bn') ? 'font-bengali' : ''}`}>
+                                    <h3 className={`text-2xl sm:text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white leading-tight font-poppins mb-2 break-words hyphens-auto ${quizMode.startsWith('bn') ? 'font-bengali' : ''}`}>
                                         {questions[currentQuestion]?.question}
                                     </h3>
                                     {quizMode === 'speaking' && (
-                                        <p className="text-xl text-slate-500 mt-2 font-bengali font-medium">
+                                        <p className="text-lg sm:text-xl text-slate-500 mt-2 font-bengali font-medium leading-relaxed">
                                             ({questions[currentQuestion]?.word.bangla})
                                         </p>
                                     )}
@@ -491,16 +502,16 @@ export default function PracticePage() {
                                         )}
                                     </div>
                                 ) : (
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6">
                                         {questions[currentQuestion]?.options.map((option, index) => {
                                             const isCorrectAnswer = option === questions[currentQuestion].correct;
                                             const isSelected = option === selectedAnswer;
 
-                                            let btnClass = "w-full text-left px-6 py-5 min-h-[56px] rounded-[1.5rem] font-bold text-base md:text-lg border-2 shadow-[0_4px_0_0] transition-all origin-center ";
+                                            let btnClass = "w-full flex items-center justify-between gap-3 text-left px-4 py-3.5 sm:px-6 sm:py-5 min-h-[52px] sm:min-h-[56px] rounded-2xl sm:rounded-[1.5rem] font-bold text-sm sm:text-base md:text-lg border-2 shadow-[0_4px_0_0] transition-all origin-center touch-manipulation select-none ";
 
                                             if (showResult) {
                                                 if (isCorrectAnswer) {
-                                                    btnClass += "bg-emerald-500 border-emerald-600 text-white shadow-emerald-700 transform scale-[1.02] z-10";
+                                                    btnClass += "bg-emerald-500 border-emerald-600 text-white shadow-emerald-700 transform scale-[1.01] sm:scale-[1.02] z-10";
                                                 } else if (isSelected) {
                                                     btnClass += "bg-rose-500 border-rose-600 text-white shadow-none translate-y-1 opacity-80";
                                                 } else {
@@ -517,9 +528,9 @@ export default function PracticePage() {
                                                     disabled={showResult}
                                                     className={btnClass + (quizMode.endsWith('bn') || quizMode.startsWith('bn') ? ' font-bengali' : '')}
                                                 >
-                                                    {option}
-                                                    {showResult && isCorrectAnswer && <span className="float-right">💪</span>}
-                                                    {showResult && isSelected && !isCorrectAnswer && <span className="float-right">❌</span>}
+                                                    <span className="flex-1 break-words">{option}</span>
+                                                    {showResult && isCorrectAnswer && <span className="text-lg flex-shrink-0">💪</span>}
+                                                    {showResult && isSelected && !isCorrectAnswer && <span className="text-lg flex-shrink-0">❌</span>}
                                                 </button>
                                             );
                                         })}

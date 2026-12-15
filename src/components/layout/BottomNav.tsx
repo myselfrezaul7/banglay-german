@@ -18,9 +18,9 @@ export default function BottomNav() {
     ];
 
     return (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[98vw] max-w-[400px] z-50 md:hidden pointer-events-none will-change-transform px-2">
-            <div className="bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border border-slate-200/50 dark:border-slate-700/50 rounded-full shadow-2xl shadow-blue-900/10 pointer-events-auto px-2 sm:px-4 py-2 w-full">
-                <div className="flex justify-around items-center h-14 gap-1 sm:gap-3">
+        <div className="fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 w-[calc(100vw-1.5rem)] max-w-[390px] z-50 md:hidden pointer-events-none will-change-transform">
+            <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/60 dark:border-slate-700/60 rounded-full shadow-2xl shadow-blue-900/15 pointer-events-auto px-1.5 py-1.5 w-full">
+                <div className="flex justify-between items-center h-13 gap-0.5">
                     {navItems.map((item) => {
                         const active = isActive(item.href);
                         const Icon = item.icon;
@@ -36,18 +36,18 @@ export default function BottomNav() {
                                         window.navigator.vibrate(30);
                                     }
                                 }}
-                                className={`relative flex flex-col items-center justify-center w-14 h-full rounded-full transition-colors duration-300 ${active
-                                    ? 'text-blue-600 dark:text-blue-400'
+                                className={`relative flex-1 min-w-0 max-w-[64px] flex flex-col items-center justify-center h-full rounded-full transition-colors duration-200 py-1 ${active
+                                    ? 'text-blue-600 dark:text-blue-400 font-bold'
                                     : 'text-slate-400 hover:text-slate-600 dark:text-slate-400 dark:hover:text-slate-200'
                                     }`}
                             >
-                                <Icon className={`w-[22px] h-[22px] mb-1 transition-transform duration-300 ${active ? 'scale-110 -translate-y-0.5' : ''}`} strokeWidth={active ? 2.5 : 2} />
-                                <span className={`text-[11px] font-semibold tracking-wide transition-all ${active ? 'opacity-100' : 'opacity-70'}`}>{item.label}</span>
+                                <Icon className={`w-5 h-5 mb-0.5 transition-transform duration-200 ${active ? 'scale-110 -translate-y-0.5' : ''}`} strokeWidth={active ? 2.5 : 2} />
+                                <span className={`text-[10px] font-semibold tracking-tight truncate max-w-full transition-all ${active ? 'opacity-100' : 'opacity-70'}`}>{item.label}</span>
                                 
                                 {active && (
                                     <motion.div
                                         layoutId="activeTabBadge"
-                                        className="absolute -bottom-1 w-1.5 h-1.5 bg-blue-600 dark:bg-blue-400 rounded-full"
+                                        className="absolute -bottom-0.5 w-1 h-1 bg-blue-600 dark:bg-blue-400 rounded-full"
                                         transition={{ type: "spring", stiffness: 400, damping: 30 }}
                                     />
                                 )}

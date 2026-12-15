@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, Sparkles, CheckCircle, Lightbulb, ChevronDown, Check, GraduationCap, Volume2 } from 'lucide-react';
 import ScrollReveal from '@/components/animations/ScrollReveal';
@@ -182,26 +182,22 @@ const grammarGuides: GrammarGuide[] = [
     }
 ];
 
-const levelColors: Record<string, { from: string, to: string, text: string, bg: string, border: string }> = {
-    a1: { from: 'from-emerald-400', to: 'to-teal-500', text: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-900/20', border: 'border-emerald-200 dark:border-emerald-800' },
-    a2: { from: 'from-blue-400', to: 'to-indigo-500', text: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-900/20', border: 'border-blue-200 dark:border-blue-800' },
-    b1: { from: 'from-orange-400', to: 'to-rose-500', text: 'text-orange-500', bg: 'bg-orange-50 dark:bg-orange-900/20', border: 'border-orange-200 dark:border-orange-800' },
-    b2: { from: 'from-purple-400', to: 'to-pink-500', text: 'text-purple-500', bg: 'bg-purple-50 dark:bg-purple-900/20', border: 'border-purple-200 dark:border-purple-800' },
+const levelColors: Record<string, { from: string, to: string, text: string, bg: string, border: string, badge: string, glow: string }> = {
+    a1: { from: 'from-emerald-400', to: 'to-teal-500', text: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-900/20', border: 'border-emerald-200 dark:border-emerald-800', badge: 'bg-emerald-500 text-white', glow: 'shadow-emerald-900/10' },
+    a2: { from: 'from-blue-400', to: 'to-indigo-500', text: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-900/20', border: 'border-blue-200 dark:border-blue-800', badge: 'bg-blue-500 text-white', glow: 'shadow-blue-900/10' },
+    b1: { from: 'from-orange-400', to: 'to-rose-500', text: 'text-orange-500', bg: 'bg-orange-50 dark:bg-orange-900/20', border: 'border-orange-200 dark:border-orange-800', badge: 'bg-orange-500 text-white', glow: 'shadow-orange-900/10' },
+    b2: { from: 'from-purple-400', to: 'to-pink-500', text: 'text-purple-500', bg: 'bg-purple-50 dark:bg-purple-900/20', border: 'border-purple-200 dark:border-purple-800', badge: 'bg-purple-500 text-white', glow: 'shadow-purple-900/10' },
 };
 
 export default function GrammarPage() {
     const [mounted, setMounted] = useState(false);
     const [selectedLevel, setSelectedLevel] = useState<string>('all');
-    const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
-    const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+    const [expandedId, setExpandedId] = useState<string | null>(null);
 
     useEffect(() => { setMounted(true); }, []);
 
     const toggleExpand = (id: string) => {
-        const newSet = new Set(expandedIds);
-        if (newSet.has(id)) newSet.delete(id);
-        else newSet.add(id);
-        setExpandedIds(newSet);
+        setExpandedId(expandedId === id ? null : id);
     };
 
     const speakExample = (text: string, e: React.MouseEvent) => {
@@ -210,10 +206,6 @@ export default function GrammarPage() {
             window.speechSynthesis.cancel();
             const utterance = new SpeechSynthesisUtterance(text);
             utterance.lang = 'de-DE';
-            utterance.rate = 0.85;
-            utteranceRef.current = utterance;
-            utterance.onend = () => { utteranceRef.current = null; };
-            utterance.onerror = () => { utteranceRef.current = null; };
             window.speechSynthesis.speak(utterance);
         }
     };
@@ -223,114 +215,103 @@ export default function GrammarPage() {
     if (!mounted) return null;
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pb-24 transition-opacity duration-500 relative overflow-x-hidden">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-opacity duration-500 relative overflow-x-hidden">
 
-            {/* Ambient Background Glows */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none"></div>
             <div className="absolute top-40 left-0 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[100px] pointer-events-none"></div>
 
-            {/* Header Section */}
-            <section className="relative pt-24 pb-12 md:pt-32 md:pb-16 z-10 px-6 max-w-5xl mx-auto text-center">
-                <div className="inline-flex items-center justify-center gap-2 mb-6 px-4 py-1.5 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-xs font-bold tracking-widest uppercase border border-indigo-200 dark:border-indigo-800/50 shadow-sm">
+            <section className="relative pt-6 sm:pt-16 md:pt-24 pb-6 sm:pb-12 md:pb-16 z-10 px-4 sm:px-6 max-w-5xl mx-auto text-center">
+                <div className="inline-flex items-center justify-center gap-2 mb-3 sm:mb-6 px-3.5 py-1.5 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-xs font-bold tracking-widest uppercase border border-indigo-200 dark:border-indigo-800/50 shadow-sm">
                     <BookOpen className="w-4 h-4" />
                     Interactive Guide
                 </div>
-                <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white font-poppins mb-6">
+                <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white font-poppins mb-3 sm:mb-6">
                     Master German <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">Grammar</span>
                 </h1>
-                <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-2">
+                <p className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-1.5 sm:mb-2 leading-relaxed">
                     Visual guides to simplify the structure of the language.
                 </p>
-                <p className="font-bengali text-slate-500 text-lg">
+                <p className="font-bengali text-slate-500 text-base sm:text-lg leading-relaxed">
                     সহজ এবং বিস্তারিত ব্যাকরণ গাইড
                 </p>
             </section>
 
-            {/* Sticky Filter Bar */}
-            <ScrollReveal direction="down" delay={0.2}>
-                <section className="sticky top-20 z-40 px-6 py-4">
-                    <div className="max-w-3xl mx-auto bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-slate-200/50 dark:border-slate-700/50 shadow-2xl shadow-slate-200/20 dark:shadow-none rounded-[1.5rem] p-2 flex overflow-x-auto justify-start md:justify-center scrollbar-hide snap-x gap-2 transition-all duration-300">
-                        <button
-                            onClick={() => setSelectedLevel('all')}
-                            className={`px-5 py-2.5 md:px-6 md:py-2.5 rounded-[1.25rem] text-sm font-bold transition-all duration-300 shadow-sm flex-shrink-0 snap-start
-                            ${selectedLevel === 'all'
-                                    ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
-                                    : 'bg-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                                }`
-                            }
-                        >
-                            All Levels
-                        </button>
-                        {['a1', 'a2', 'b1', 'b2'].map(level => {
-                            const colors = levelColors[level];
-                            const isActive = selectedLevel === level;
-                            return (
-                                <button
-                                    key={level}
-                                    onClick={() => setSelectedLevel(level)}
-                                    className={`px-5 py-2.5 md:px-6 md:py-2.5 rounded-[1.25rem] text-sm font-bold uppercase tracking-wider transition-all duration-300 shadow-sm flex items-center gap-2 flex-shrink-0 snap-start
-                                    ${isActive
-                                            ? `bg-gradient-to-r ${colors.from} ${colors.to} text-white shadow-lg`
-                                            : 'bg-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent'
-                                        }`
-                                    }
-                                >
-                                    {isActive && <Check className="w-4 h-4" />}
-                                    {level}
-                                </button>
-                            );
-                        })}
-                    </div>
-                </section>
-            </ScrollReveal>
+            <section className="sticky top-16 md:top-20 z-40 px-3 sm:px-6 py-2.5 sm:py-4">
+                <div className="max-w-3xl mx-auto bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/50 dark:border-slate-700/50 shadow-2xl shadow-slate-200/20 dark:shadow-none rounded-2xl sm:rounded-[1.5rem] p-2 flex overflow-x-auto justify-start md:justify-center scrollbar-hide snap-x gap-1.5 sm:gap-2 transition-all duration-300">
+                    <button
+                        onClick={() => setSelectedLevel('all')}
+                        className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-[1.25rem] text-xs sm:text-sm font-bold transition-all duration-300 shadow-sm flex-shrink-0 snap-start touch-manipulation min-h-[40px]
+                        ${selectedLevel === 'all'
+                                ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
+                                : 'bg-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                            }`
+                        }
+                    >
+                        All Levels
+                    </button>
+                    {['a1', 'a2', 'b1', 'b2'].map(level => {
+                        const colors = levelColors[level];
+                        const isActive = selectedLevel === level;
+                        return (
+                            <button
+                                key={level}
+                                onClick={() => setSelectedLevel(level)}
+                                className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-[1.25rem] text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 shadow-sm flex items-center gap-1.5 sm:gap-2 flex-shrink-0 snap-start touch-manipulation min-h-[40px]
+                                ${isActive
+                                        ? `bg-gradient-to-r ${colors.from} ${colors.to} text-white shadow-lg`
+                                        : 'bg-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent'
+                                    }`
+                                }
+                            >
+                                {isActive && <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
+                                {level}
+                            </button>
+                        );
+                    })}
+                </div>
+            </section>
 
-            {/* Content Grid */}
-            <div className="max-w-4xl mx-auto px-6 py-12 space-y-6 relative z-10">
+            <section className="pt-4 sm:pt-8 md:pt-12 px-4 sm:px-6 max-w-4xl mx-auto relative z-10 space-y-4 md:space-y-6">
                 {filtered.map((guide, i) => {
-                    const isExpanded = expandedIds.has(guide.id);
+                    const isExpanded = expandedId === guide.id;
                     const colors = levelColors[guide.level];
 
                     return (
-                        <ScrollReveal key={guide.id} direction="up" delay={Math.min(i * 0.05, 0.5)}>
+                        <ScrollReveal key={guide.id} direction="up" delay={i * 0.05}>
                             <div
-                                className={`overflow-hidden transition-all duration-500 rounded-[2rem] border bg-white/60 dark:bg-slate-900/60 backdrop-blur-md shadow-xl
-                                ${isExpanded
-                                        ? guide.level === 'a1' ? 'border-emerald-400/50 dark:border-emerald-500/50 shadow-emerald-900/10' :
-                                          guide.level === 'a2' ? 'border-blue-400/50 dark:border-blue-500/50 shadow-blue-900/10' :
-                                          guide.level === 'b1' ? 'border-orange-400/50 dark:border-orange-500/50 shadow-orange-900/10' :
-                                          'border-purple-400/50 dark:border-purple-500/50 shadow-purple-900/10'
-                                        : 'border-slate-200/50 dark:border-slate-800/50 shadow-slate-200/20 dark:shadow-none hover:border-slate-300 dark:hover:border-slate-700 hover:bg-white dark:hover:bg-slate-900'
+                                className={`rounded-2xl sm:rounded-[2rem] border transition-all duration-500 overflow-hidden bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl ${isExpanded
+                                        ? `border-slate-300 dark:border-slate-700 shadow-2xl ${colors.glow}`
+                                        : 'border-slate-200/60 dark:border-slate-800 shadow-md hover:border-slate-300 dark:hover:border-slate-700'
                                     }`}
                             >
-                                {/* Summary / Header */}
                                 <button
                                     onClick={() => toggleExpand(guide.id)}
-                                    className="w-full text-left p-6 md:p-8 flex items-center justify-between gap-6 group"
+                                    className="w-full p-4 sm:p-6 md:p-8 flex items-center justify-between gap-3 sm:gap-4 text-left group touch-manipulation min-h-[56px]"
+                                    aria-expanded={isExpanded}
                                 >
-                                    <div className="flex-1">
-                                        <div className="flex items-center gap-3 mb-3">
-                                            <span className={`px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-widest ${colors.bg} ${colors.text} border ${colors.border}`}>
-                                                {guide.level}
+                                    <div className="flex-1 min-w-0 pr-2">
+                                        <div className="flex items-center gap-2 sm:gap-3 mb-2 flex-wrap">
+                                            <span className={`px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider ${colors.badge}`}>
+                                                {guide.level.toUpperCase()}
                                             </span>
                                         </div>
-                                        <h3 className={`text-xl md:text-2xl font-bold font-poppins mb-1 transition-colors ${isExpanded ? colors.text : 'text-slate-900 dark:text-white group-hover:text-blue-500'}`}>
+                                        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 dark:text-white font-poppins group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-tight">
                                             {guide.title}
-                                        </h3>
-                                        <p className="font-bengali text-sm md:text-base text-slate-500 dark:text-slate-400 font-medium">
+                                        </h2>
+                                        <p className="font-bengali text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                                             {guide.titleBn}
                                         </p>
                                     </div>
-                                    <div className={`w-12 h-12 flex-shrink-0 rounded-2xl flex items-center justify-center transition-all duration-500
+                                    <div className={`w-9 h-9 sm:w-12 sm:h-12 flex-shrink-0 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all duration-500
                                     ${isExpanded
                                             ? `bg-gradient-to-br ${colors.from} ${colors.to} text-white shadow-lg rotate-180`
                                             : 'bg-slate-100 dark:bg-slate-800 text-slate-500 group-hover:bg-slate-200 dark:group-hover:bg-slate-700'
                                         }`}
                                     >
-                                        <ChevronDown className="w-6 h-6" />
+                                        <ChevronDown className="w-5 h-5 sm:w-6 sm:h-6" />
                                     </div>
                                 </button>
 
-                                {/* Expanded Content */}
                                 <AnimatePresence initial={false}>
                                     {isExpanded && (
                                         <motion.div
@@ -340,81 +321,77 @@ export default function GrammarPage() {
                                             transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
                                             className="overflow-hidden"
                                         >
-                                            <div className="px-5 pb-6 md:px-8 md:pb-10 pt-2 border-t border-slate-100 dark:border-slate-800/50">
+                                            <div className="px-4 pb-5 sm:px-6 md:px-8 md:pb-10 pt-2 border-t border-slate-100 dark:border-slate-800/50">
 
-                                                <p className="text-base md:text-lg text-slate-700 dark:text-slate-300 leading-relaxed mb-6 md:mb-8">
+                                                <p className="text-sm sm:text-base md:text-lg text-slate-700 dark:text-slate-300 leading-relaxed mb-5 sm:mb-8">
                                                     {guide.description}
                                                 </p>
 
-                                                {/* Structure / Formula */}
                                                 {guide.structure && (
-                                                    <div className="mb-8 relative overflow-hidden rounded-2xl p-6 border border-indigo-100 dark:border-indigo-800/50 bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-900/20 dark:to-blue-900/10">
+                                                    <div className="mb-6 sm:mb-8 relative overflow-hidden rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-indigo-100 dark:border-indigo-800/50 bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-900/20 dark:to-blue-900/10">
                                                         <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
-                                                            <Sparkles className="w-16 h-16 text-indigo-500" />
+                                                            <Sparkles className="w-12 h-12 sm:w-16 sm:h-16 text-indigo-500" />
                                                         </div>
-                                                        <div className="flex items-center gap-2 text-xs uppercase font-bold text-indigo-600 dark:text-indigo-400 tracking-widest mb-3">
-                                                            <GraduationCap className="w-4 h-4" />
+                                                        <div className="flex items-center gap-2 text-[11px] sm:text-xs uppercase font-bold text-indigo-600 dark:text-indigo-400 tracking-widest mb-2 sm:mb-3">
+                                                            <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                                                             Formula
                                                         </div>
-                                                        <div className="overflow-x-auto scrollbar-hide pb-2">
-                                                            <code className="text-lg md:text-2xl font-mono font-bold text-indigo-900 dark:text-indigo-200 whitespace-nowrap">
+                                                        <div className="overflow-x-auto scrollbar-hide pb-1 sm:pb-2">
+                                                            <code className="text-sm sm:text-lg md:text-2xl font-mono font-bold text-indigo-900 dark:text-indigo-200 whitespace-nowrap">
                                                                 {guide.structure}
                                                             </code>
                                                         </div>
                                                     </div>
                                                 )}
 
-                                                <div className="grid md:grid-cols-2 gap-8 mb-8">
-                                                    {/* Key Points */}
-                                                    <div className="space-y-4">
-                                                        <div className="text-xs uppercase font-bold text-slate-400 tracking-widest flex items-center gap-2">
+                                                <div className="grid md:grid-cols-2 gap-5 sm:gap-8 mb-6 sm:mb-8">
+                                                    <div className="space-y-3 sm:space-y-4">
+                                                        <div className="text-[11px] sm:text-xs uppercase font-bold text-slate-400 tracking-widest flex items-center gap-2">
                                                             How it works
                                                         </div>
-                                                        <ul className="space-y-3">
+                                                        <ul className="space-y-2.5 sm:space-y-3">
                                                             {guide.points.map((point, idx) => (
-                                                                <li key={idx} className="flex gap-3 text-slate-700 dark:text-slate-300">
-                                                                    <CheckCircle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${colors.text}`} />
+                                                                <li key={idx} className="flex gap-2.5 sm:gap-3 text-slate-700 dark:text-slate-300 text-xs sm:text-sm md:text-base">
+                                                                    <CheckCircle className={`w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 mt-0.5 ${colors.text}`} />
                                                                     <span className="leading-relaxed">{point}</span>
                                                                 </li>
                                                             ))}
                                                         </ul>
                                                     </div>
 
-                                                    {/* Pro Tip */}
                                                     {guide.tip && (
-                                                        <div className="h-full rounded-2xl p-6 bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-900/20 dark:to-yellow-900/10 border border-amber-200/50 dark:border-amber-800/50">
-                                                            <div className="flex items-center gap-2 text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-widest mb-3">
-                                                                <Lightbulb className="w-4 h-4" />
+                                                        <div className="h-full rounded-xl sm:rounded-2xl p-4 sm:p-6 bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-900/20 dark:to-yellow-900/10 border border-amber-200/50 dark:border-amber-800/50">
+                                                            <div className="flex items-center gap-2 text-[11px] sm:text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-widest mb-2 sm:mb-3">
+                                                                <Lightbulb className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                                                                 Pro Tip
                                                             </div>
-                                                            <p className="text-slate-700 dark:text-slate-300 italic leading-relaxed">
+                                                            <p className="text-slate-700 dark:text-slate-300 italic text-xs sm:text-sm md:text-base leading-relaxed">
                                                                 &ldquo;{guide.tip}&rdquo;
                                                             </p>
                                                         </div>
                                                     )}
                                                 </div>
 
-                                                {/* Examples */}
                                                 <div>
-                                                    <div className="text-xs uppercase font-bold text-slate-400 tracking-widest mb-4">Examples in context</div>
-                                                    <div className="grid sm:grid-cols-2 gap-4">
+                                                    <div className="text-[11px] sm:text-xs uppercase font-bold text-slate-400 tracking-widest mb-3 sm:mb-4">Examples in context</div>
+                                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                                                         {guide.examples.map((ex, i) => (
-                                                            <div key={i} className="group p-4 md:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors shadow-sm relative">
-                                                                <div className="flex items-start justify-between gap-2 mb-2">
-                                                                    <div className="font-bold text-base md:text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                                            <div key={i} className="group p-3.5 sm:p-4 md:p-5 rounded-xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors shadow-sm relative">
+                                                                <div className="flex items-start justify-between gap-2 mb-1.5 sm:mb-2">
+                                                                    <div className="font-bold text-sm sm:text-base md:text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors break-words">
                                                                         &ldquo;{ex.german}&rdquo;
                                                                     </div>
                                                                     <button
                                                                         onClick={(e) => speakExample(ex.german, e)}
-                                                                        className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-900/30 text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0"
+                                                                        className="p-2 rounded-lg sm:rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-900/30 text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0 touch-manipulation min-w-[36px] min-h-[36px] flex items-center justify-center"
                                                                         title="Listen pronunciation"
                                                                         aria-label="Listen German pronunciation"
                                                                     >
                                                                         <Volume2 className="w-4 h-4" />
                                                                     </button>
                                                                 </div>
-                                                                <div className="text-slate-600 dark:text-slate-400 text-sm mb-2">{ex.english}</div>
-                                                                <div className="font-bengali text-sm text-slate-500 dark:text-slate-500 leading-relaxed shadow-sm font-medium">{ex.bangla}</div>
+                                                                <div className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-1.5 leading-relaxed">{ex.english}</div>
+                                                                <div className="font-bengali text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">{ex.bangla}</div>
                                                             </div>
                                                         ))}
                                                     </div>
@@ -428,9 +405,9 @@ export default function GrammarPage() {
                         </ScrollReveal>
                     );
                 })}
-            </div>
+            </section>
 
-            <div className="text-center pb-24 opacity-50 font-bold uppercase tracking-widest text-xs text-slate-500">
+            <div className="text-center pb-8 sm:pb-12 opacity-50 font-bold uppercase tracking-widest text-[10px] sm:text-xs text-slate-500">
                 More guides added continuously
             </div>
         </div>

@@ -75,6 +75,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#020617' },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -88,7 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <JsonLd type="Organization" />
           <JsonLd type="WebSite" />
           <Header />
-          <main className="min-h-screen pt-16 md:pt-20 pb-28 md:pb-0">
+          <main className="min-h-screen pt-20 md:pt-24 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
             <PageTransition>{children}</PageTransition>
           </main>
           <div className="hidden md:block">

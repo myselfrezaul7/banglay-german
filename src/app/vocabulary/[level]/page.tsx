@@ -73,88 +73,86 @@ export default function VocabularyLevelPage() {
     if (!mounted) return null;
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pb-24 transition-opacity duration-500 relative overflow-x-hidden">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-opacity duration-500 relative overflow-x-hidden">
 
             {/* Ambient Level Glows */}
             <div className={`absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br ${info.colorFrom} ${info.colorTo} opacity-10 blur-[150px] pointer-events-none`}></div>
             <div className={`absolute top-40 left-0 w-[400px] h-[400px] bg-gradient-to-bl ${info.colorFrom} ${info.colorTo} opacity-10 blur-[100px] pointer-events-none`}></div>
 
             {/* Header Section */}
-            <section className="relative pt-12 pb-8 md:pt-16 md:pb-12 z-10 px-6 max-w-7xl mx-auto">
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <section className="relative pt-4 sm:pt-12 md:pt-16 pb-4 sm:pb-8 md:pb-12 z-10 px-4 sm:px-6 max-w-7xl mx-auto">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
                     <div>
-                        <div className="flex items-center gap-2 text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">
+                        <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-widest mb-2 sm:mb-4">
                             <Link href="/vocabulary" className="hover:text-slate-600 dark:hover:text-slate-300 transition-colors">Library</Link>
                             <span>/</span>
                             <span className={info.textColor}>Level {level.toUpperCase()}</span>
                         </div>
-                        <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white font-poppins flex items-center gap-4">
+                        <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white font-poppins flex items-center gap-2 sm:gap-4">
                             <span className={`text-transparent bg-clip-text bg-gradient-to-br ${info.colorFrom} ${info.colorTo}`}>
                                 {level.toUpperCase()}
                             </span>
-                            <span className="text-slate-400 dark:text-slate-500 font-light hidden sm:inline">|</span>
-                            <span className="text-slate-700 dark:text-slate-200">{info.title.split('-')[1].trim()}</span>
+                            <span className="text-slate-400 dark:text-slate-500 font-light">|</span>
+                            <span className="text-slate-700 dark:text-slate-200 text-2xl sm:text-4xl md:text-6xl">{info.title.split('-')[1].trim()}</span>
                         </h1>
-                        <p className="text-lg font-bengali text-slate-500 dark:text-slate-400 mt-2 font-medium">{info.titleBn} শব্দভাণ্ডার</p>
+                        <p className="text-sm sm:text-lg font-bengali text-slate-500 dark:text-slate-400 mt-1 sm:mt-2 font-medium leading-relaxed">{info.titleBn} শব্দভাণ্ডার</p>
                     </div>
 
-                    <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-md rounded-2xl p-4 border border-slate-200/50 dark:border-slate-800/50 shadow-lg flex items-center gap-4">
-                        <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${info.colorFrom} ${info.colorTo} opacity-20 flex items-center justify-center`}>
+                    <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 border border-slate-200/50 dark:border-slate-800/50 shadow-lg flex items-center gap-3 sm:gap-4 self-start md:self-auto">
+                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br ${info.colorFrom} ${info.colorTo} opacity-20 flex items-center justify-center shrink-0`}>
                         </div>
-                        <div className="absolute ml-3 text-slate-900 dark:text-white">
-                            <BookOpen className="w-6 h-6" />
+                        <div className="absolute ml-2.5 sm:ml-3 text-slate-900 dark:text-white">
+                            <BookOpen className="w-5 h-5 sm:w-6 sm:h-6" />
                         </div>
                         <div>
-                            <div className="text-3xl font-black text-slate-900 dark:text-white leading-none">{words.length}</div>
-                            <div className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Total Words</div>
+                            <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-none">{words.length}</div>
+                            <div className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Total Words</div>
                         </div>
                     </div>
                 </div>
             </section>
 
             {/* Floating Sticky Search Bar */}
-            <section className="sticky top-20 z-40 px-6 py-4">
-                <ScrollReveal direction="up" delay={0}>
-                    <div className="max-w-4xl mx-auto bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-slate-200/50 dark:border-slate-700/50 shadow-2xl shadow-slate-200/20 dark:shadow-none rounded-[1.5rem] p-3 flex flex-col md:flex-row gap-3 transition-all duration-300">
+            <section className="sticky top-16 md:top-20 z-40 px-3 sm:px-6 py-2.5 sm:py-4">
+                <div className="max-w-4xl mx-auto bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/50 dark:border-slate-700/50 shadow-2xl shadow-slate-200/20 dark:shadow-none rounded-2xl sm:rounded-[1.5rem] p-2.5 sm:p-3 flex flex-col md:flex-row gap-2.5 sm:gap-3 transition-all duration-300">
 
-                        <div className="relative flex-1 group">
-                            <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-500 transition-colors">
-                                <Search className="w-5 h-5" />
-                            </div>
-                            <input
-                                type="text"
-                                placeholder="Search in English, German, or বাংলা..."
-                                value={searchQuery}
-                                onChange={e => setSearchQuery(e.target.value)}
-                                className="w-full bg-slate-100/50 dark:bg-slate-800/50 border-transparent hover:bg-slate-100 dark:hover:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-xl py-3 pl-12 pr-4 text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all"
-                            />
+                    <div className="relative flex-1 group">
+                        <div className="absolute inset-y-0 left-3.5 sm:left-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-500 transition-colors">
+                            <Search className="w-4 h-4 sm:w-5 sm:h-5" />
                         </div>
-
-                        <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-hide md:border-l border-slate-200 dark:border-slate-700 pl-0 md:pl-3">
-                            <div className="hidden md:flex items-center justify-center p-2 text-slate-400">
-                                <Filter className="w-5 h-5" />
-                            </div>
-                            {categories.map(cat => (
-                                <button
-                                    key={cat}
-                                    onClick={() => setSelectedCategory(cat)}
-                                    className={`px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-300 shadow-sm
-                                    ${selectedCategory === cat
-                                            ? `bg-slate-900 dark:bg-white text-white dark:text-slate-900`
-                                            : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
-                                        }`
-                                    }
-                                >
-                                    {cat === 'all' ? 'All Origins' : cat.charAt(0).toUpperCase() + cat.slice(1)}
-                                </button>
-                            ))}
-                        </div>
+                        <input
+                            type="text"
+                            placeholder="Search English, German, বাংলা..."
+                            value={searchQuery}
+                            onChange={e => setSearchQuery(e.target.value)}
+                            className="w-full bg-slate-100/50 dark:bg-slate-800/50 border-transparent hover:bg-slate-100 dark:hover:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-xl py-2.5 sm:py-3 pl-10 sm:pl-12 pr-4 text-base placeholder:text-sm text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all"
+                        />
                     </div>
-                </ScrollReveal>
+
+                    <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-hide md:border-l border-slate-200 dark:border-slate-700 pl-0 md:pl-3 pr-2">
+                        <div className="hidden md:flex items-center justify-center p-2 text-slate-400">
+                            <Filter className="w-5 h-5" />
+                        </div>
+                        {categories.map(cat => (
+                            <button
+                                key={cat}
+                                onClick={() => setSelectedCategory(cat)}
+                                className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 shadow-sm touch-manipulation
+                                ${selectedCategory === cat
+                                        ? `bg-slate-900 dark:bg-white text-white dark:text-slate-900`
+                                        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
+                                    }`
+                                }
+                            >
+                                {cat === 'all' ? 'All Origins' : cat.charAt(0).toUpperCase() + cat.slice(1)}
+                            </button>
+                        ))}
+                    </div>
+                </div>
             </section>
 
             {/* Vocabulary Grid */}
-            <section className="pt-8 md:pt-12 px-6 max-w-7xl mx-auto relative z-10">
+            <section className="pt-6 sm:pt-8 md:pt-12 px-4 sm:px-6 max-w-7xl mx-auto relative z-10">
                 {filteredWords.length === 0 ? (
                     <div className="text-center py-24 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md rounded-[3rem] border border-slate-200/50 dark:border-slate-800/50">
                         <div className="w-24 h-24 mx-auto bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-6">

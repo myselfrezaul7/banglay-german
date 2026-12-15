@@ -68,22 +68,22 @@ export default function ProfilePage() {
     const xpToNext = Math.max(0, nextLevelTarget - user.xp);
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pb-24 transition-opacity duration-500 relative overflow-x-hidden">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-opacity duration-500 relative overflow-x-hidden">
 
             {/* Ambient Background Glows */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none"></div>
             <div className="absolute top-40 left-0 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[100px] pointer-events-none"></div>
 
-            <div className="max-w-5xl mx-auto px-6 pt-24 md:pt-32 relative z-10">
+            <div className="max-w-5xl mx-auto px-3 sm:px-6 pt-4 sm:pt-16 md:pt-28 pb-8 sm:pb-12 relative z-10">
 
                 {/* Hero Profile Card */}
                 <ScrollReveal direction="up">
-                    <div className="glass-panel rounded-[3rem] p-8 md:p-12 shadow-indigo-900/5 mb-8">
-                        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                    <div className="glass-panel rounded-2xl sm:rounded-[3rem] p-5 sm:p-8 md:p-12 shadow-indigo-900/5 mb-6 sm:mb-8 relative">
+                        <div className="flex flex-col md:flex-row items-center gap-6 sm:gap-8 md:gap-12">
 
                             {/* Avatar with Circular SVG Progress Ring */}
-                            <div className="relative">
-                                <svg className="w-40 h-40 transform -rotate-90">
+                            <div className="relative shrink-0">
+                                <svg className="w-28 h-28 sm:w-40 sm:h-40 transform -rotate-90" viewBox="0 0 160 160">
                                     <circle
                                         className="text-slate-100 dark:text-slate-800"
                                         strokeWidth="8"
@@ -106,48 +106,48 @@ export default function ProfilePage() {
                                         cy="80"
                                     />
                                 </svg>
-                                <div className="absolute inset-0 flex items-center justify-center p-4">
-                                    <div className="w-full h-full rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-5xl font-black text-white shadow-inner">
+                                <div className="absolute inset-0 flex items-center justify-center p-3 sm:p-4">
+                                    <div className="w-full h-full rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-3xl sm:text-5xl font-black text-white shadow-inner">
                                         {(user.name || 'User').charAt(0).toUpperCase()}
                                     </div>
                                 </div>
 
                                 {/* Floating Level Badge */}
-                                <div className="absolute -bottom-2 -right-2 bg-gradient-to-r from-amber-400 to-orange-500 text-white rounded-2xl px-4 py-1.5 font-black text-lg shadow-lg border-2 border-white dark:border-slate-900 transform rotate-12 hover:rotate-0 transition-transform">
+                                <div className="absolute -bottom-1 -right-1 sm:-bottom-2 sm:-right-2 bg-gradient-to-r from-amber-400 to-orange-500 text-white rounded-xl sm:rounded-2xl px-2.5 sm:px-4 py-1 sm:py-1.5 font-black text-xs sm:text-lg shadow-lg border-2 border-white dark:border-slate-900 transform rotate-6 hover:rotate-0 transition-transform">
                                     Lvl {user.level || 1}
                                 </div>
                             </div>
 
-                            <div className="text-center md:text-left flex-1">
-                                <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white font-poppins tracking-tight mb-2">
+                            <div className="text-center md:text-left flex-1 min-w-0">
+                                <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white font-poppins tracking-tight mb-1 sm:mb-2 truncate">
                                     {user.name || 'Learner'}
                                 </h1>
-                                <p className="text-lg text-slate-500 dark:text-slate-400 mb-6">{user.email}</p>
+                                <p className="text-sm sm:text-lg text-slate-500 dark:text-slate-400 mb-4 sm:mb-6 truncate">{user.email}</p>
 
-                                <div className="flex flex-wrap justify-center md:justify-start gap-4">
-                                    <div className="inline-flex items-center gap-2 px-4 py-2 bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 font-bold rounded-xl border border-amber-200 dark:border-amber-800/50">
-                                        <Zap className="w-5 h-5 fill-amber-500" />
+                                <div className="flex flex-wrap justify-center md:justify-start gap-2.5 sm:gap-4">
+                                    <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 font-bold text-xs sm:text-sm rounded-xl border border-amber-200 dark:border-amber-800/50">
+                                        <Zap className="w-4 h-4 sm:w-5 sm:h-5 fill-amber-500" />
                                         {user.xp} XP Total
                                     </div>
-                                    <div className="inline-flex items-center gap-2 px-4 py-2 bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 font-bold rounded-xl border border-orange-200 dark:border-orange-800/50">
-                                        <Flame className="w-5 h-5 fill-orange-500" />
+                                    <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 font-bold text-xs sm:text-sm rounded-xl border border-orange-200 dark:border-orange-800/50">
+                                        <Flame className="w-4 h-4 sm:w-5 sm:h-5 fill-orange-500" />
                                         {user.streak} Day Streak
                                     </div>
                                 </div>
                             </div>
 
-                            <button onClick={logout} className="absolute top-8 right-8 md:static p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30 transition-colors shadow-sm focus:outline-none">
-                                <LogOut className="w-6 h-6" />
+                            <button onClick={logout} className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30 transition-colors shadow-sm focus:outline-none touch-manipulation self-center md:self-start shrink-0" title="Log out" aria-label="Log out">
+                                <LogOut className="w-5 h-5 sm:w-6 sm:h-6" />
                             </button>
                         </div>
 
-                        {/* XP Progress Bar for Mobile (Hidden on Desktop where Circle is clear) */}
-                        <div className="mt-8 md:hidden">
-                            <div className="flex justify-between text-sm font-bold text-slate-500 mb-2">
+                        {/* XP Progress Bar for Mobile */}
+                        <div className="mt-5 sm:mt-8 md:hidden">
+                            <div className="flex justify-between text-xs sm:text-sm font-bold text-slate-500 mb-1.5 sm:mb-2">
                                 <span>Level {user.level}</span>
                                 <span>{xpToNext} XP to Level {user.level + 1}</span>
                             </div>
-                            <div className="h-4 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden border border-slate-200 dark:border-slate-700">
+                            <div className="h-3 sm:h-4 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden border border-slate-200 dark:border-slate-700">
                                 <div className="h-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-1000 ease-out relative" style={{ width: `${Math.max(xpProgress, 5)}%` }}>
                                     <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
                                 </div>
@@ -158,49 +158,49 @@ export default function ProfilePage() {
 
                 {/* Key Statistics Grid */}
                 <ScrollReveal direction="up" delay={0.1}>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-12">
-                        <div className="glass-panel p-6 rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
-                            <div className="w-12 h-12 mx-auto bg-blue-100 dark:bg-blue-900/40 rounded-[1rem] flex items-center justify-center text-blue-600 dark:text-blue-400 mb-4">
-                                <BookOpen className="w-6 h-6" />
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6 mb-8 sm:mb-12">
+                        <div className="glass-panel p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
+                            <div className="w-9 h-9 sm:w-12 sm:h-12 mx-auto bg-blue-100 dark:bg-blue-900/40 rounded-lg sm:rounded-[1rem] flex items-center justify-center text-blue-600 dark:text-blue-400 mb-2.5 sm:mb-4">
+                                <BookOpen className="w-4 h-4 sm:w-6 sm:h-6" />
                             </div>
-                            <div className="text-4xl font-black text-slate-900 dark:text-white mb-1">{(user.learnedWords || []).length}</div>
-                            <div className="text-xs font-bold text-slate-500 uppercase tracking-widest">Words Learned</div>
+                            <div className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-0.5 sm:mb-1">{(user.learnedWords || []).length}</div>
+                            <div className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-normal sm:tracking-widest">Words Learned</div>
                         </div>
-                        <div className="glass-panel p-6 rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
-                            <div className="w-12 h-12 mx-auto bg-emerald-100 dark:bg-emerald-900/40 rounded-[1rem] flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-4">
-                                <Medal className="w-6 h-6" />
+                        <div className="glass-panel p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
+                            <div className="w-9 h-9 sm:w-12 sm:h-12 mx-auto bg-emerald-100 dark:bg-emerald-900/40 rounded-lg sm:rounded-[1rem] flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-2.5 sm:mb-4">
+                                <Medal className="w-4 h-4 sm:w-6 sm:h-6" />
                             </div>
-                            <div className="text-4xl font-black text-slate-900 dark:text-white mb-1">{(user.achievements || []).length}</div>
-                            <div className="text-xs font-bold text-slate-500 uppercase tracking-widest">Achievements</div>
+                            <div className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-0.5 sm:mb-1">{(user.achievements || []).length}</div>
+                            <div className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-normal sm:tracking-widest">Achievements</div>
                         </div>
-                        <div className="glass-panel p-6 rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
-                            <div className="w-12 h-12 mx-auto bg-amber-100 dark:bg-amber-900/40 rounded-[1rem] flex items-center justify-center text-amber-600 dark:text-amber-400 mb-4">
-                                <Star className="w-6 h-6 fill-amber-500" />
+                        <div className="glass-panel p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
+                            <div className="w-9 h-9 sm:w-12 sm:h-12 mx-auto bg-amber-100 dark:bg-amber-900/40 rounded-lg sm:rounded-[1rem] flex items-center justify-center text-amber-600 dark:text-amber-400 mb-2.5 sm:mb-4">
+                                <Star className="w-4 h-4 sm:w-6 sm:h-6 fill-amber-500" />
                             </div>
-                            <div className="text-4xl font-black text-slate-900 dark:text-white mb-1">{(user.favorites || []).length}</div>
-                            <div className="text-xs font-bold text-slate-500 uppercase tracking-widest">Favorites</div>
+                            <div className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-0.5 sm:mb-1">{(user.favorites || []).length}</div>
+                            <div className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-normal sm:tracking-widest">Favorites</div>
                         </div>
-                        <div className="glass-panel p-6 rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
-                            <div className="w-12 h-12 mx-auto bg-purple-100 dark:bg-purple-900/40 rounded-[1rem] flex items-center justify-center text-purple-600 dark:text-purple-400 mb-4">
-                                <Target className="w-6 h-6" />
+                        <div className="glass-panel p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
+                            <div className="w-9 h-9 sm:w-12 sm:h-12 mx-auto bg-purple-100 dark:bg-purple-900/40 rounded-lg sm:rounded-[1rem] flex items-center justify-center text-purple-600 dark:text-purple-400 mb-2.5 sm:mb-4">
+                                <Target className="w-4 h-4 sm:w-6 sm:h-6" />
                             </div>
-                            <div className="text-4xl font-black text-slate-900 dark:text-white mb-1">
+                            <div className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-0.5 sm:mb-1">
                                 {Math.round((((user.learnedWords || []).length) / allWords.length) * 100)}%
                             </div>
-                            <div className="text-xs font-bold text-slate-500 uppercase tracking-widest">Mastery</div>
+                            <div className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-normal sm:tracking-widest">Mastery</div>
                         </div>
                     </div>
                 </ScrollReveal>
 
                 {/* Achievements Showcase */}
                 <ScrollReveal direction="up" delay={0.2}>
-                    <div className="mb-12">
-                        <div className="flex items-center gap-3 mb-6">
-                            <Trophy className="w-8 h-8 text-amber-500" />
-                            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white font-poppins tracking-tight">Trophy Room</h2>
+                    <div className="mb-8 sm:mb-12">
+                        <div className="flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-6">
+                            <Trophy className="w-6 h-6 sm:w-8 sm:h-8 text-amber-500" />
+                            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 dark:text-white font-poppins tracking-tight">Trophy Room</h2>
                         </div>
 
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6">
                             {achievementsData.map((a) => {
                                 const unlocked = (user.achievements || []).includes(a.id);
                                 return (

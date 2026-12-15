@@ -16,6 +16,7 @@ export default function LevelUpModal({ isOpen, level, onClose }: LevelUpModalPro
         let isCancelled = false;
 
         if (isOpen) {
+            document.body.style.overflow = 'hidden';
             // Haptic
             if (typeof window !== 'undefined' && window.navigator && window.navigator.vibrate) {
                 window.navigator.vibrate([50, 100, 150]);
@@ -50,9 +51,12 @@ export default function LevelUpModal({ isOpen, level, onClose }: LevelUpModalPro
                 frame();
             };
             triggerConfetti();
+        } else {
+            document.body.style.overflow = '';
         }
 
         return () => {
+            document.body.style.overflow = '';
             isCancelled = true;
             if (animId) cancelAnimationFrame(animId);
         };
@@ -61,20 +65,20 @@ export default function LevelUpModal({ isOpen, level, onClose }: LevelUpModalPro
     return (
         <AnimatePresence>
             {isOpen && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="absolute inset-0 bg-slate-900/60 backdrop-blur-md"
+                        className="fixed inset-0 bg-slate-900/60 backdrop-blur-md"
                         onClick={onClose}
                     />
                     <motion.div
-                        initial={{ scale: 0.8, opacity: 0, y: 50 }}
+                        initial={{ scale: 0.8, opacity: 0, y: 30 }}
                         animate={{ scale: 1, opacity: 1, y: 0 }}
-                        exit={{ scale: 0.8, opacity: 0, y: 50 }}
-                        transition={{ type: "spring", bounce: 0.5, duration: 0.6 }}
-                        className="relative w-full max-w-sm bg-white dark:bg-slate-900 rounded-[2.5rem] p-8 text-center shadow-2xl border border-amber-200 dark:border-amber-900/50 overflow-hidden"
+                        exit={{ scale: 0.8, opacity: 0, y: 30 }}
+                        transition={{ type: "spring", bounce: 0.4, duration: 0.5 }}
+                        className="relative w-full max-w-sm max-h-[90dvh] overflow-y-auto bg-white dark:bg-slate-900 rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-8 text-center shadow-2xl border border-amber-200 dark:border-amber-900/50 my-auto"
                     >
                         <div className="absolute inset-0 bg-gradient-to-b from-amber-400/20 to-transparent pointer-events-none" />
                         
@@ -82,25 +86,25 @@ export default function LevelUpModal({ isOpen, level, onClose }: LevelUpModalPro
                             initial={{ rotate: -180, scale: 0 }}
                             animate={{ rotate: 0, scale: 1 }}
                             transition={{ type: "spring", delay: 0.2, duration: 0.8 }}
-                            className="relative w-32 h-32 mx-auto mb-6"
+                            className="relative w-20 h-20 sm:w-28 sm:h-28 mx-auto mb-4 sm:mb-6"
                         >
-                            <div className="absolute inset-0 bg-amber-400 blur-2xl opacity-40 rounded-full animate-pulse" />
+                            <div className="absolute inset-0 bg-amber-400 blur-xl opacity-40 rounded-full animate-pulse" />
                             <div className="relative w-full h-full bg-gradient-to-br from-amber-300 to-orange-500 rounded-full flex items-center justify-center shadow-lg border-4 border-white dark:border-slate-800">
-                                <Trophy className="w-16 h-16 text-white" />
+                                <Trophy className="w-10 h-10 sm:w-14 sm:h-14 text-white" />
                             </div>
                         </motion.div>
 
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 15 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.4 }}
+                            transition={{ delay: 0.3 }}
                         >
-                            <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-2">Level Up!</h2>
-                            <p className="text-slate-600 dark:text-slate-400 mb-8 font-medium">You reached Level {level}. Keep up the amazing work!</p>
+                            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-1.5 sm:mb-2">Level Up!</h2>
+                            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-6 sm:mb-8 font-medium">You reached Level {level}. Keep up the amazing work!</p>
 
                             <button 
                                 onClick={onClose}
-                                className="w-full flex items-center justify-center gap-2 py-4 bg-amber-500 hover:bg-amber-400 text-white rounded-2xl font-bold text-lg transition-all active:scale-95 shadow-[0_4px_0_0] shadow-amber-700 active:shadow-[0_0px_0_0] active:translate-y-1"
+                                className="w-full min-h-[48px] flex items-center justify-center gap-2 py-3.5 sm:py-4 bg-amber-500 hover:bg-amber-400 text-white rounded-2xl font-bold text-base sm:text-lg transition-all active:scale-95 shadow-[0_4px_0_0] shadow-amber-700 active:shadow-none active:translate-y-1 touch-manipulation"
                             >
                                 Continue <ChevronRight className="w-5 h-5" />
                             </button>

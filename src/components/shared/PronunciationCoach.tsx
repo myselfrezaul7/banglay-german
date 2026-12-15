@@ -135,24 +135,29 @@ export default function PronunciationCoach({ targetText, onSuccess }: Pronunciat
                 setIsListening(false);
             }
         } else {
-            setErrorMessage('Speech recognition is not supported in this browser. Please use Google Chrome or Edge.');
+            const isIOS = typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent);
+            setErrorMessage(
+                isIOS
+                    ? 'Voice recognition on iOS requires Safari 14.5+ with Microphone permissions enabled in Settings > Safari.'
+                    : 'Speech recognition is not supported in this browser. Please use Chrome, Edge, or Safari.'
+            );
         }
     };
 
     return (
-        <div className="mt-6 p-6 md:p-8 rounded-[2rem] bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/40 dark:border-slate-800/60 shadow-xl shadow-slate-200/40 dark:shadow-none transition-all">
-            <div className="flex flex-col items-center gap-5">
-                <h4 className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                    <span className="w-6 h-[2px] bg-slate-300 dark:bg-slate-700 rounded-full inline-block"></span>
+        <div className="mt-4 sm:mt-6 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-[2rem] bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/40 dark:border-slate-800/60 shadow-xl shadow-slate-200/40 dark:shadow-none transition-all w-full">
+            <div className="flex flex-col items-center gap-4 sm:gap-5">
+                <h4 className="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                    <span className="w-5 sm:w-6 h-[2px] bg-slate-300 dark:bg-slate-700 rounded-full inline-block"></span>
                     Pronunciation Coach
-                    <span className="w-6 h-[2px] bg-slate-300 dark:bg-slate-700 rounded-full inline-block"></span>
+                    <span className="w-5 sm:w-6 h-[2px] bg-slate-300 dark:bg-slate-700 rounded-full inline-block"></span>
                 </h4>
 
                 {/* Reference Audio Listen Button */}
                 <button
                     onClick={speakReference}
                     disabled={isPlayingAudio}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50 font-bold text-sm transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50 font-bold text-sm transition-colors min-h-[44px] touch-manipulation active:scale-95"
                     title="Listen to native German pronunciation"
                     aria-label="Listen reference pronunciation"
                 >
@@ -161,28 +166,32 @@ export default function PronunciationCoach({ targetText, onSuccess }: Pronunciat
                 </button>
 
                 {spokenText && (
-                    <div className={`text-lg font-medium px-4 py-2 rounded-lg ${feedback === 'success' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
+                    <div 
+                        role="status"
+                        aria-live="polite"
+                        className={`text-base sm:text-lg font-medium px-4 py-2.5 rounded-xl break-words max-w-full text-center ${feedback === 'success' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
                             feedback === 'error' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
-                                'bg-slate-100 text-slate-700'
-                        }`}>
+                                'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                        }`}
+                    >
                         &ldquo;{spokenText}&rdquo;
                     </div>
                 )}
 
                 {feedback === 'success' && (
-                    <div className="text-green-600 dark:text-green-400 font-bold animate-bounce">
+                    <div role="status" aria-live="polite" className="text-green-600 dark:text-green-400 font-bold text-base sm:text-lg animate-bounce">
                         Perfect! 🎉
                     </div>
                 )}
 
                 {feedback === 'error' && (
-                    <div className="text-red-600 dark:text-red-400 text-sm">
+                    <div role="status" aria-live="polite" className="text-red-600 dark:text-red-400 text-xs sm:text-sm text-center font-medium">
                         Try again! Listen to the reference and speak clearly.
                     </div>
                 )}
 
                 {errorMessage && (
-                    <div className="w-full text-center p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 dark:bg-rose-950/20 dark:border-rose-800/50 dark:text-rose-400 text-sm font-medium">
+                    <div role="alert" className="w-full text-center p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 dark:bg-rose-950/20 dark:border-rose-800/50 dark:text-rose-400 text-xs sm:text-sm font-medium leading-relaxed">
                         {errorMessage}
                     </div>
                 )}
@@ -190,7 +199,7 @@ export default function PronunciationCoach({ targetText, onSuccess }: Pronunciat
                 <button
                     onClick={startListening}
                     disabled={isListening}
-                    className={`relative flex items-center justify-center gap-3 px-8 py-5 rounded-[2rem] font-bold text-lg md:text-xl transition-all shadow-lg active:scale-95 min-w-[200px] overflow-hidden ${isListening
+                    className={`relative flex items-center justify-center gap-3 px-6 sm:px-8 py-4 sm:py-5 rounded-2xl sm:rounded-[2rem] font-bold text-base sm:text-xl transition-all shadow-lg active:scale-95 min-w-[180px] sm:min-w-[200px] min-h-[48px] overflow-hidden touch-manipulation ${isListening
                             ? 'bg-rose-500 text-white shadow-rose-500/30'
                             : 'bg-blue-600 hover:bg-blue-700 text-white shadow-blue-600/30 hover:shadow-blue-600/40'
                         }`}

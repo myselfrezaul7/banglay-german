@@ -76,34 +76,34 @@ export default function ProgressPage() {
                     </div>
 
                     {/* Stats Grid */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                        <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 shadow-lg hover:shadow-xl p-6 rounded-[1.5rem] md:rounded-[2rem] text-center transition-all hover:-translate-y-1">
-                            <div className="text-3xl font-black text-blue-600 dark:text-blue-400 mb-1">{totalWords}</div>
-                            <div className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Total Words</div>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 mb-6 sm:mb-8">
+                        <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 shadow-lg hover:shadow-xl p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center transition-all hover:-translate-y-1">
+                            <div className="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400 mb-0.5 sm:mb-1">{totalWords}</div>
+                            <div className="text-[10px] sm:text-xs font-bold uppercase tracking-normal sm:tracking-widest text-slate-500 dark:text-slate-400">Total Words</div>
                         </div>
-                        <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 shadow-lg hover:shadow-xl p-6 rounded-[1.5rem] md:rounded-[2rem] text-center transition-all hover:-translate-y-1">
-                            <div className="text-3xl font-black text-emerald-600 dark:text-emerald-400 mb-1">{learnedCount}</div>
-                            <div className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Learned</div>
+                        <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 shadow-lg hover:shadow-xl p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center transition-all hover:-translate-y-1">
+                            <div className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 mb-0.5 sm:mb-1">{learnedCount}</div>
+                            <div className="text-[10px] sm:text-xs font-bold uppercase tracking-normal sm:tracking-widest text-slate-500 dark:text-slate-400">Learned</div>
                         </div>
-                        <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 shadow-lg hover:shadow-xl p-6 rounded-[1.5rem] md:rounded-[2rem] text-center transition-all hover:-translate-y-1">
-                            <div className="text-3xl font-black text-amber-500 mb-1">{favoritesCount}</div>
-                            <div className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Favorites</div>
+                        <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 shadow-lg hover:shadow-xl p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center transition-all hover:-translate-y-1">
+                            <div className="text-2xl sm:text-3xl font-black text-amber-500 mb-0.5 sm:mb-1">{favoritesCount}</div>
+                            <div className="text-[10px] sm:text-xs font-bold uppercase tracking-normal sm:tracking-widest text-slate-500 dark:text-slate-400">Favorites</div>
                         </div>
-                        <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 shadow-lg hover:shadow-xl p-6 rounded-[1.5rem] md:rounded-[2rem] text-center transition-all hover:-translate-y-1">
-                            <div className="text-3xl font-black text-cyan-600 dark:text-cyan-400 mb-1">Level {levelCount}</div>
-                            <div className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Current Level</div>
+                        <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 shadow-lg hover:shadow-xl p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center transition-all hover:-translate-y-1">
+                            <div className="text-2xl sm:text-3xl font-black text-cyan-600 dark:text-cyan-400 mb-0.5 sm:mb-1">Level {levelCount}</div>
+                            <div className="text-[10px] sm:text-xs font-bold uppercase tracking-normal sm:tracking-widest text-slate-500 dark:text-slate-400">Current Level</div>
                         </div>
                     </div>
 
                     {/* Level Progress (SVG Rings) */}
-                    <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 shadow-2xl p-6 md:p-8 mb-8 rounded-[1.5rem] md:rounded-[2rem]">
-                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
-                            <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white font-poppins">Level Mastery</h3>
+                    <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 shadow-2xl p-4 sm:p-6 md:p-8 mb-6 sm:mb-8 rounded-2xl sm:rounded-[2rem]">
+                        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
+                            <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white font-poppins">Level Mastery</h3>
                             <div className="px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50 text-xs font-bold rounded-full uppercase tracking-widest">
                                 CEFR Standard
                             </div>
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
                             {[
                                 { level: 'A1', title: 'Beginner', list: a1Words, color: '#10b981', glow: 'shadow-emerald-500/20' },
                                 { level: 'A2', title: 'Elementary', list: a2Words, color: '#3b82f6', glow: 'shadow-blue-500/20' },
@@ -111,33 +111,26 @@ export default function ProgressPage() {
                                 { level: 'B2', title: 'Upper Int.', list: b2Words, color: '#ec4899', glow: 'shadow-pink-500/20' },
                             ].map((item) => {
                                 const progress = calculateLevelProgress(item.list);
-                                const desktopOffset = 251.2 - (251.2 * progress) / 100;
-                                const mobileOffset = 188.5 - (188.5 * progress) / 100;
+                                const circumference = 238.76;
+                                const strokeOffset = circumference - (circumference * progress) / 100;
 
                                 return (
-                                    <div key={item.level} className="flex flex-col items-center p-6 bg-slate-50/50 dark:bg-slate-800/30 rounded-[2rem] border border-slate-100 dark:border-slate-700/50 hover:-translate-y-1 transition-transform duration-300">
-                                        <div className="relative w-24 h-24 md:w-32 md:h-32 mb-4 flex items-center justify-center">
-                                            {/* Background Ring */}
-                                            <svg className="w-full h-full transform -rotate-90 md:block hidden absolute inset-0">
-                                                <circle cx="64" cy="64" r={40} stroke="currentColor" strokeWidth="8" fill="transparent" className="text-slate-200 dark:text-slate-700" />
-                                                {/* Animated Progress Ring */}
-                                                <circle cx="64" cy="64" r={40} stroke={item.color} strokeWidth="8" fill="transparent" strokeDasharray={251.2} strokeDashoffset={desktopOffset} strokeLinecap="round" className="transition-all duration-1000 ease-out" style={{ filter: `drop-shadow(0 0 6px ${item.color}40)` }} />
+                                    <div key={item.level} className="flex flex-col items-center p-3.5 sm:p-6 bg-slate-50/50 dark:bg-slate-800/30 rounded-xl sm:rounded-[2rem] border border-slate-100 dark:border-slate-700/50 hover:-translate-y-1 transition-transform duration-300">
+                                        <div className="relative w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 mb-3 sm:mb-4 flex items-center justify-center">
+                                            {/* Unified Responsive SVG Ring */}
+                                            <svg className="w-full h-full transform -rotate-90 absolute inset-0" viewBox="0 0 96 96">
+                                                <circle cx="48" cy="48" r={38} stroke="currentColor" strokeWidth="7" fill="transparent" className="text-slate-200 dark:text-slate-700" />
+                                                <circle cx="48" cy="48" r={38} stroke={item.color} strokeWidth="7" fill="transparent" strokeDasharray={circumference} strokeDashoffset={strokeOffset} strokeLinecap="round" className="transition-all duration-1000 ease-out" style={{ filter: `drop-shadow(0 0 6px ${item.color}40)` }} />
                                             </svg>
                                             
-                                            {/* Mobile Sized SVG */}
-                                            <svg className="w-full h-full transform -rotate-90 md:hidden block absolute inset-0">
-                                                <circle cx="48" cy="48" r={30} stroke="currentColor" strokeWidth="8" fill="transparent" className="text-slate-200 dark:text-slate-700" />
-                                                <circle cx="48" cy="48" r={30} stroke={item.color} strokeWidth="8" fill="transparent" strokeDasharray={188.5} strokeDashoffset={mobileOffset} strokeLinecap="round" className="transition-all duration-1000 ease-out" />
-                                            </svg>
-                                            
-                                            <span className="text-lg md:text-xl font-extrabold text-slate-900 dark:text-white z-10 font-poppins">
+                                            <span className="text-base sm:text-lg md:text-xl font-extrabold text-slate-900 dark:text-white z-10 font-poppins">
                                                 {progress}%
                                             </span>
                                         </div>
                                         <div className="text-center">
-                                            <div className="font-extrabold text-lg md:text-xl text-slate-900 dark:text-white font-poppins mb-1">{item.level}</div>
-                                            <div className="text-xs md:text-sm font-semibold text-slate-500 dark:text-slate-400 mb-3">{item.title}</div>
-                                            <div className="text-[10px] md:text-xs font-bold text-slate-400 bg-white dark:bg-slate-800 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700 uppercase tracking-widest whitespace-nowrap">
+                                            <div className="font-extrabold text-base sm:text-lg md:text-xl text-slate-900 dark:text-white font-poppins mb-0.5 sm:mb-1">{item.level}</div>
+                                            <div className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 mb-2 sm:mb-3">{item.title}</div>
+                                            <div className="text-[9px] sm:text-[10px] md:text-xs font-bold text-slate-400 bg-white dark:bg-slate-800 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-slate-200 dark:border-slate-700 uppercase tracking-normal sm:tracking-wider whitespace-nowrap">
                                                 {user?.learnedWords ? user.learnedWords.filter(id => item.list.some(w => w.id === id)).length : 0} / {item.list.length} learned
                                             </div>
                                         </div>
@@ -148,24 +141,24 @@ export default function ProgressPage() {
                     </div>
 
                     {/* Getting Started */}
-                    <div className="bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-900/20 dark:to-blue-900/20 border border-indigo-100 dark:border-indigo-800/30 p-8 rounded-[2rem] text-center mb-24 relative overflow-hidden">
+                    <div className="bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-900/20 dark:to-blue-900/20 border border-indigo-100 dark:border-indigo-800/30 p-5 sm:p-8 rounded-2xl sm:rounded-[2rem] text-center mb-8 sm:mb-12 relative overflow-hidden">
                         <div className="absolute inset-0 bg-[url('/noise.png')] opacity-10 mix-blend-overlay pointer-events-none"></div>
-                        <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-2 font-poppins">Ready to Learn?</h3>
-                        <p className="text-slate-600 dark:text-slate-400 mb-8 max-w-sm mx-auto">
+                        <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-2 font-poppins">Ready to Learn?</h3>
+                        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-6 sm:mb-8 max-w-sm mx-auto leading-relaxed">
                             Start with A1 vocabulary and work your way up!
                         </p>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
-                            <Link href="/vocabulary/a1" className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-bold shadow-lg shadow-blue-600/20 active:scale-95 transition-all">
+                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center relative z-10">
+                            <Link href="/vocabulary/a1" className="px-6 sm:px-8 py-3.5 sm:py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base shadow-lg shadow-blue-600/20 active:scale-95 transition-all">
                                 Start with A1
                             </Link>
-                            <Link href="/practice" className="px-8 py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-2xl font-bold hover:bg-slate-50 dark:hover:bg-slate-700 active:scale-95 transition-all">
+                            <Link href="/practice" className="px-6 sm:px-8 py-3.5 sm:py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base hover:bg-slate-50 dark:hover:bg-slate-700 active:scale-95 transition-all">
                                 Take a Quiz
                             </Link>
                         </div>
                     </div>
 
-                    <div className="text-center pb-12 opacity-50 font-bold uppercase tracking-widest text-xs text-slate-500">
-                        📱 Sign in to save your progress across devices - Coming soon!
+                    <div className="text-center pb-8 sm:pb-12 opacity-50 font-bold uppercase tracking-widest text-[10px] sm:text-xs text-slate-500">
+                        📱 Sign in to save your progress across devices
                     </div>
                 </div>
             </section>

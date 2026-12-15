@@ -15,12 +15,19 @@ export default function WordCard({ word, onFavorite, onLearn }: WordCardProps) {
     const [isFavorite, setIsFavorite] = useState(word.isFavorite || false);
     const [isPlaying, setIsPlaying] = useState(false);
     const [isExpanded, setIsExpanded] = useState(false);
+    const [isTouchDevice, setIsTouchDevice] = useState(false);
     const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
     // Sync external favorite changes
     useEffect(() => {
         setIsFavorite(!!word.isFavorite);
     }, [word.isFavorite]);
+
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            setIsTouchDevice(window.matchMedia('(pointer: coarse)').matches);
+        }
+    }, []);
 
     // 3D Parallax setup
     const ref = useRef<HTMLDivElement>(null);
@@ -35,7 +42,7 @@ export default function WordCard({ word, onFavorite, onLearn }: WordCardProps) {
     const brightness = useTransform(mouseYSpring, [-0.5, 0.5], [1.1, 0.9]);
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-        if (!ref.current) return;
+        if (isTouchDevice || !ref.current) return;
         const rect = ref.current.getBoundingClientRect();
         const width = rect.width;
         const height = rect.height;
@@ -90,7 +97,8 @@ export default function WordCard({ word, onFavorite, onLearn }: WordCardProps) {
             ref={ref}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            style={{
+            onTouchEnd={handleMouseLeave}
+            style={isTouchDevice ? undefined : {
                 rotateX,
                 rotateY,
                 filter: `brightness(${brightness})`,
@@ -98,9 +106,9 @@ export default function WordCard({ word, onFavorite, onLearn }: WordCardProps) {
             }}
             layout
             onClick={() => setIsExpanded(!isExpanded)}
-            className="word-card group relative flex flex-col bg-white dark:bg-slate-900 rounded-[1.5rem] md:rounded-[2rem] border border-slate-200 dark:border-slate-800 p-5 md:p-6 shadow-sm hover:shadow-xl transition-shadow cursor-pointer z-10"
+            className="word-card group relative flex flex-col bg-white dark:bg-slate-900 rounded-[1.5rem] md:rounded-[2rem] border border-slate-200 dark:border-slate-800 p-5 md:p-6 shadow-sm hover:shadow-xl transition-shadow cursor-pointer z-10 touch-manipulation"
         >
-            <motion.div style={{ transform: "translateZ(30px)" }}>
+            <motion.div style={isTouchDevice ? undefined : { transform: "translateZ(30px)" }}>
                 {/* Header: Level Badge & Favorite */}
                 <div className="flex justify-between items-start mb-4">
                     <span
@@ -111,7 +119,7 @@ export default function WordCard({ word, onFavorite, onLearn }: WordCardProps) {
 
                     <button
                         onClick={handleFavorite}
-                        className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all opacity-100 group-hover:opacity-100 focus:opacity-100 active:scale-90"
+                        className="p-3 -mr-1 -mt-1 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all opacity-100 min-w-[44px] min-h-[44px] flex items-center justify-center active:scale-90 touch-manipulation"
                         aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
                     >
                         <svg
@@ -147,8 +155,8 @@ export default function WordCard({ word, onFavorite, onLearn }: WordCardProps) {
                                 <span className="text-slate-600 dark:text-slate-400 font-medium">{word.english}</span>
                             </div>
                             <div className="flex items-center gap-2">
-                                <span className="text-xs px-2 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:text-amber-400 font-bold font-bengali border border-amber-200/50 dark:border-amber-800/50">বাং</span>
-                                <span className="text-slate-600 dark:text-slate-400 font-bengali font-medium">{word.bangla}</span>
+                                <span className="text-xs px-2 py-1 leading-normal rounded bg-amber-500/10 text-amber-700 dark:text-amber-400 font-bold font-bengali border border-amber-200/50 dark:border-amber-800/50">বাং</span>
+                                <span className="text-slate-600 dark:text-slate-400 font-bengali font-medium leading-relaxed">{word.bangla}</span>
                             </div>
                         </motion.div>
                     ) : (
@@ -168,7 +176,7 @@ export default function WordCard({ word, onFavorite, onLearn }: WordCardProps) {
                     <button
                         onClick={handleSpeak}
                         disabled={isPlaying}
-                        className={`relative w-full sm:flex-1 flex items-center justify-center gap-1.5 md:gap-2 py-2.5 md:py-3 rounded-xl transition-all duration-300 active:scale-95 border ${isPlaying
+                        className={`relative w-full sm:flex-1 flex items-center justify-center gap-1.5 md:gap-2 py-3 min-h-[44px] rounded-xl transition-all duration-300 active:scale-95 border touch-manipulation ${isPlaying
                             ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/30'
                             : 'bg-slate-50 dark:bg-slate-800 border-slate-200/50 dark:border-slate-700 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:border-blue-200 dark:hover:border-blue-800 hover:text-blue-600 dark:hover:text-blue-400 text-slate-600 dark:text-slate-400'
                             }`}
@@ -183,7 +191,7 @@ export default function WordCard({ word, onFavorite, onLearn }: WordCardProps) {
                     </button>
                     <button
                         onClick={handleLearn}
-                        className="w-full sm:flex-1 flex items-center justify-center gap-1.5 md:gap-2 py-2.5 md:py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 hover:border-emerald-200 dark:hover:border-emerald-800 hover:text-emerald-600 dark:hover:text-emerald-400 text-slate-600 dark:text-slate-400 transition-all active:scale-95"
+                        className="w-full sm:flex-1 flex items-center justify-center gap-1.5 md:gap-2 py-3 min-h-[44px] rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 hover:border-emerald-200 dark:hover:border-emerald-800 hover:text-emerald-600 dark:hover:text-emerald-400 text-slate-600 dark:text-slate-400 transition-all active:scale-95 touch-manipulation"
                     >
                         <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
