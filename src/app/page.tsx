@@ -283,7 +283,8 @@ export default function HomePage() {
                   const realProgress = list.length > 0 ? Math.round((learnedCount / list.length) * 100) : 0;
 
                   return (
-                    <Link key={level.level} href={level.href} className="group relative block overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 p-3.5 sm:p-5 hover:border-transparent transition-all duration-300 hover:-translate-y-1">
+                    <GlassFrame key={level.level} className="relative h-full rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 transition-all duration-300 hover:-translate-y-1 hover:border-transparent">
+                    <Link href={level.href} className="group relative block h-full overflow-hidden rounded-2xl p-3.5 sm:p-5">
                       {/* Hover Gradient Background */}
                       <div className={`absolute inset-0 bg-gradient-to-br ${level.colorFrom} ${level.colorTo} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}></div>
 
@@ -312,6 +313,7 @@ export default function HomePage() {
                         </div>
                       </div>
                     </Link>
+                    </GlassFrame>
                   );
                 })}
               </div>
@@ -348,22 +350,24 @@ function SpotlightCard({ children, href, activeColor }: { children: React.ReactN
   }
 
   return (
-    <Link href={href} onMouseMove={handleMouseMove} className="group relative block overflow-hidden bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 transition-all duration-300 shadow-xl shadow-slate-200/20 dark:shadow-none hover:-translate-y-1 z-10">
-      <motion.div
-        className="pointer-events-none absolute -inset-px rounded-[2rem] opacity-0 transition duration-300 group-hover:opacity-100 z-0"
-        style={{
-          background: useMotionTemplate`
-            radial-gradient(
-              400px circle at ${mouseX}px ${mouseY}px,
-              ${activeColor},
-              transparent 80%
-            )
-          `,
-        }}
-      />
-      <div className="relative h-full p-5 md:p-8 bg-transparent z-10">
-        {children}
-      </div>
-    </Link>
+    <GlassFrame className="relative h-full rounded-[2rem] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/20 dark:shadow-none transition-transform duration-300 hover:-translate-y-1">
+      <Link href={href} onMouseMove={handleMouseMove} className="group relative block h-full overflow-hidden rounded-[2rem] z-10">
+        <motion.div
+          className="pointer-events-none absolute -inset-px rounded-[2rem] opacity-0 transition duration-300 group-hover:opacity-100 z-0"
+          style={{
+            background: useMotionTemplate`
+              radial-gradient(
+                400px circle at ${mouseX}px ${mouseY}px,
+                ${activeColor},
+                transparent 80%
+              )
+            `,
+          }}
+        />
+        <div className="relative h-full p-5 md:p-8 bg-transparent z-10">
+          {children}
+        </div>
+      </Link>
+    </GlassFrame>
   );
 }

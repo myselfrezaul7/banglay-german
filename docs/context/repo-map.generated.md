@@ -35,7 +35,7 @@ npm run docs:sync
 | `/vocabulary` | `src/app/vocabulary/page.tsx` | Yes (`layout.tsx`) |
 | `/vocabulary/[level]` | `src/app/vocabulary/[level]/page.tsx` | Yes (`layout.tsx`) |
 
-## Components (23 files)
+## Components (24 files)
 - `src/components/animations/PageTransition.tsx`
 - `src/components/animations/ScrollReveal.tsx`
 - `src/components/animations/TextReveal.tsx`
@@ -52,6 +52,7 @@ npm run docs:sync
 - `src/components/liquid-glass/glass-tabs.tsx`
 - `src/components/seo/JsonLd.tsx`
 - `src/components/shared/PronunciationCoach.tsx`
+- `src/components/ui/GlassButtonAction.tsx`
 - `src/components/ui/GlassButtonLink.tsx`
 - `src/components/ui/GlassChromeLayer.tsx`
 - `src/components/ui/GlassFrame.tsx`

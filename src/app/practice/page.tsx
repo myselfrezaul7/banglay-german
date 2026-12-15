@@ -8,6 +8,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import PronunciationCoach from '@/components/shared/PronunciationCoach';
 import ScrollReveal from '@/components/animations/ScrollReveal';
 import GlassSegmentedControl from '@/components/ui/GlassSegmentedControl';
+import GlassButtonAction from '@/components/ui/GlassButtonAction';
+import GlassFrame from '@/components/ui/GlassFrame';
 import { Zap, Timer, ArrowRight, RefreshCcw, Medal } from 'lucide-react';
 import JsonLd from '@/components/seo/JsonLd';
 
@@ -352,19 +354,19 @@ export default function PracticePage() {
                             </div>
 
                             {/* Start Quiz Action */}
-                            <button
+                            <GlassButtonAction
                                 onClick={startQuiz}
-                                className="w-full flex items-center justify-center gap-2 py-4 sm:py-5 bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-700 hover:to-teal-600 text-white rounded-2xl font-bold text-base sm:text-lg transition-all duration-300 shadow-xl shadow-blue-500/25 active:scale-95 touch-manipulation"
+                                className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white touch-manipulation [&_svg]:size-5 [&_svg]:shrink-0"
+                                icon={<ArrowRight aria-hidden />}
                             >
-                                <span>Start Challenge</span>
-                                <ArrowRight className="w-5 h-5" />
-                            </button>
+                                <span className="text-base sm:text-lg font-bold">Start Challenge</span>
+                            </GlassButtonAction>
                         </div>
                     </ScrollReveal>
                 ) : quizComplete ? (
                     /* Quiz Complete Dashboard */
                     <ScrollReveal direction="up" delay={0.1}>
-                        <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl rounded-[3rem] p-8 md:p-12 border border-slate-200/50 dark:border-slate-700/50 shadow-2xl text-center">
+                        <GlassFrame className="relative bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl rounded-[3rem] p-8 md:p-12 border border-slate-200/50 dark:border-slate-700/50 shadow-2xl text-center">
                             <div className="relative w-32 h-32 mx-auto mb-6">
                                 <div className="absolute inset-0 bg-yellow-400/20 blur-2xl rounded-full"></div>
                                 <div className="relative w-full h-full bg-gradient-to-br from-yellow-300 to-orange-500 rounded-[2rem] flex items-center justify-center shadow-lg transform rotate-3 hover:rotate-12 transition-transform duration-500">
@@ -406,14 +408,19 @@ export default function PracticePage() {
                             )}
 
                             <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
-                                <button onClick={startQuiz} className="flex-1 flex justify-center items-center gap-2 py-4 rounded-2xl font-bold text-lg shadow-[0_4px_0_0] active:shadow-[0_0px_0_0] active:translate-y-1 transition-all bg-blue-600 text-white shadow-blue-800 hover:bg-blue-500">
-                                    <RefreshCcw className="w-5 h-5" /> Play Again
-                                </button>
+                                <GlassButtonAction
+                                    onClick={startQuiz}
+                                    icon={<RefreshCcw aria-hidden />}
+                                    iconPosition="start"
+                                    className="flex-1 min-h-[52px] inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white touch-manipulation [&_svg]:size-5 [&_svg]:shrink-0"
+                                >
+                                    <span className="text-lg font-bold">Play Again</span>
+                                </GlassButtonAction>
                                 <button onClick={resetQuiz} className="flex-1 py-4 rounded-2xl font-bold text-lg shadow-[0_4px_0_0] active:shadow-[0_0px_0_0] active:translate-y-1 transition-all bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shadow-slate-300 dark:shadow-slate-950 hover:bg-slate-300 dark:hover:bg-slate-700">
                                     Change Settings
                                 </button>
                             </div>
-                        </div>
+                        </GlassFrame>
                     </ScrollReveal>
                 ) : (
                     /* Active Quiz Board */
