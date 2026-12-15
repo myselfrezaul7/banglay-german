@@ -9,6 +9,7 @@ import { getWordsByLevel } from '@/data/vocabulary';
 import { Word, Level } from '@/types';
 import { Search, Filter, ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
+import GlassSearchField from '@/components/ui/GlassSearchField';
 
 const levelInfo: Record<string, { title: string; titleBn: string; colorFrom: string; colorTo: string; textColor: string }> = {
     a1: { title: 'A1 - Beginner', titleBn: 'প্রাথমিক', colorFrom: 'from-emerald-400', colorTo: 'to-teal-500', textColor: 'text-emerald-500' },
@@ -116,20 +117,14 @@ export default function VocabularyLevelPage() {
             <section className="sticky top-16 md:top-20 z-40 px-3 sm:px-6 py-2.5 sm:py-4">
                 <div className="max-w-4xl mx-auto bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/50 dark:border-slate-700/50 shadow-2xl shadow-slate-200/20 dark:shadow-none rounded-2xl sm:rounded-[1.5rem] p-2.5 sm:p-3 flex flex-col md:flex-row gap-2.5 sm:gap-3 transition-all duration-300">
 
-                    <div className="relative flex-1 group">
-                        <div className="absolute inset-y-0 left-3.5 sm:left-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-500 transition-colors">
-                            <Search className="w-4 h-4 sm:w-5 sm:h-5" />
-                        </div>
-                        <input
-                            type="text"
-                            placeholder="Search English, German, বাংলা..."
-                            value={searchQuery}
-                            onChange={e => setSearchQuery(e.target.value)}
-                            className="w-full bg-slate-100/50 dark:bg-slate-800/50 border-transparent hover:bg-slate-100 dark:hover:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-xl py-2.5 sm:py-3 pl-10 sm:pl-12 pr-4 text-base placeholder:text-sm text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all"
-                        />
-                    </div>
+                    <GlassSearchField
+                        value={searchQuery}
+                        onValueChange={setSearchQuery}
+                        placeholder="Search English, German, বাংলা..."
+                        ariaLabel="Search words"
+                    />
 
-                    <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-hide md:border-l border-slate-200 dark:border-slate-700 pl-0 md:pl-3 pr-2">
+                    <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto min-w-0 pb-1 md:pb-0 scrollbar-hide md:border-l border-slate-200 dark:border-slate-700 pl-0 md:pl-3 pr-2">
                         <div className="hidden md:flex items-center justify-center p-2 text-slate-400">
                             <Filter className="w-5 h-5" />
                         </div>
@@ -137,7 +132,7 @@ export default function VocabularyLevelPage() {
                             <button
                                 key={cat}
                                 onClick={() => setSelectedCategory(cat)}
-                                className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 shadow-sm touch-manipulation
+                                className={`inline-flex items-center justify-center min-h-[44px] px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 shadow-sm touch-manipulation
                                 ${selectedCategory === cat
                                         ? `bg-slate-900 dark:bg-white text-white dark:text-slate-900`
                                         : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'

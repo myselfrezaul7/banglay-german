@@ -18,6 +18,7 @@ constants — upstream fixes land by re-copying the file.
 | `glass-button.tsx` | ~5 KB | `GlassButton` (Phase 2); needs the pinned `@ui-sdk/react` + `@ui-sdk/core` beta packages in `package.json` — subpath imports only, never bump without re-checking |
 | `glass-tabs.tsx` | ~4 KB | `GlassTabs` (Phase 3); same `@ui-sdk` pins via its segmented-control subpath |
 | `glass-lens.tsx` | ~28 KB | The sliding lens `GlassTabs` renders; paints its backdrop snapshot via `dom-snapshot` |
+| `glass-input.tsx` | ~22 KB | `GlassInput` (Phase 5); same `@ui-sdk` pins via its input/field subpaths |
 
 Not vendored on purpose: `glass-counter` (nothing imports it — the registry
 bundles it without a consumer) and everything requiring a second WebGL context
