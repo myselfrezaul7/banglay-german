@@ -1,0 +1,33 @@
+<!-- tracked-sources: src/app/globals.css, src/app/layout.tsx, src/components/layout/BottomNav.tsx, src/components/layout/Header.tsx, src/components/ui/WordCard.tsx, src/components/ui/LevelUpModal.tsx, src/components/shared/PronunciationCoach.tsx, src/components/animations/ScrollReveal.tsx -->
+# Mobile & UI Guidelines Reference
+
+**Primary audience is mobile users (`375px`–`428px` viewports).** Build mobile layouts first, then scale up with `sm:`, `md:`, and `lg:` breakpoints.
+
+## Viewport, Safe Areas & Navigation Shell
+- `src/app/globals.css` locks horizontal overflow (`overflow-x: hidden; width: 100%;` on `html` and `body`), suppresses mobile tap flash (`-webkit-tap-highlight-color: transparent`), and defines `@utility scrollbar-hide`, `@utility pb-safe`, `@utility pt-safe`.
+- `src/app/layout.tsx` configures `viewportFit: 'cover'` and reserves header/nav space on `<main>`: `pt-20 md:pt-24 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-0`. Pages must not duplicate bottom nav voids.
+- `src/components/layout/BottomNav.tsx` uses a floating Dynamic Island pill anchored at `bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))]` (`md:hidden`) with 5 flex tabs (`flex-1 min-w-0 max-w-[64px]`) so labels fit cleanly down to 320px/375px.
+- `src/components/layout/Header.tsx` clamps iOS negative bounce scroll (`Math.max(0, window.scrollY)`) before toggling visibility on scroll.
+
+## Sticky Positioning vs. Framer Motion
+- CSS `transform` creates a new containing block that disables `position: sticky` inside descendants.
+- `src/components/animations/ScrollReveal.tsx` transforms elements into view, so **never** wrap sticky filter/search bars (`src/app/vocabulary/[level]/page.tsx`, `src/app/grammar/page.tsx`) or sticky status headers inside `<ScrollReveal>`.
+
+## Touch Ergonomics & Modals
+- Enforce minimum **44×44px** touch hitboxes (`min-w-[44px] min-h-[44px]`) and add `touch-manipulation` to interactive buttons/chips to eliminate tap delay.
+- Pair hover effects with visible `:active` states (e.g., `active:scale-95`). Never gate functionality on hover alone.
+- `src/components/ui/WordCard.tsx` checks `window.matchMedia('(pointer: coarse)').matches` so 3D parallax tilt only runs on fine pointers and never freezes cards at an angle while scrolling on touch devices.
+- Modals (`src/components/ui/LevelUpModal.tsx`) must set `max-h-[90dvh] overflow-y-auto`, lock `document.body.style.overflow = 'hidden'` while open, and clean up `requestAnimationFrame` loops and scroll locks on unmount.
+- Long German compound words (`src/app/page.tsx`, `src/app/practice/page.tsx`) should include `break-words` (and `hyphens-auto` where helpful) to prevent horizontal card overflow.
+
+## iOS Safari Input Auto-Zoom Rule
+- iOS Safari automatically zooms and shifts the viewport when focusing an `<input>` whose font-size is `< 16px`.
+- Always apply `text-base` (`16px`) on inputs (e.g., `src/app/login/page.tsx`, `src/app/vocabulary/[level]/page.tsx`); placeholders may stay `placeholder:text-sm`.
+
+## SVG Progress Rings & Bengali Typography
+- Inline circular SVG rings (`src/app/profile/page.tsx`, `src/app/progress/page.tsx`) must include an explicit `viewBox` (e.g., `viewBox="0 0 160 160"` or `viewBox="0 0 96 96"`) so responsive Tailwind `w-* h-*` classes scale smoothly without clipping.
+- Text using `.font-bengali` (`Noto Sans Bengali`) **must never** use `tracking-widest` or `uppercase` (breaks conjunct ligatures). Always pair `.font-bengali` with `leading-relaxed`, `tracking-normal`, and at least `py-1` inside badges so top/bottom vowel matras are not clipped.
+
+## Web Speech API & Microphones
+- `WordCard.tsx`, `src/app/grammar/page.tsx`, `src/app/sentence-builder/page.tsx`, and `src/components/shared/PronunciationCoach.tsx` use `window.speechSynthesis` with `lang = 'de-DE'`. Call `cancel()` before `speak()` and store the `SpeechSynthesisUtterance` in a `useRef` during playback so Chrome does not GC it mid-utterance.
+- `PronunciationCoach.tsx` uses `SpeechRecognition`/`webkitSpeechRecognition` (`de-DE`), strips German articles (`der/die/das/ein/...`) for root matching, announces feedback with `aria-live="polite"`, and surfaces iOS Safari permission hints.

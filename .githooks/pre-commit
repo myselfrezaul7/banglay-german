@@ -1,0 +1,10 @@
+#!/bin/sh
+changed="$(git diff --cached --name-only)"
+
+if echo "$changed" | grep -qE '^(src/|docs/context/|scripts/|AGENTS\.md|\.agents/|\.cursor/|firestore\.rules|next\.config\.ts|package\.json)'; then
+  echo "[pre-commit] Running Banglay German context freshness check..."
+  npm run docs:check || {
+    echo "[pre-commit] Context docs check failed. Run 'npm run docs:sync' or fix flagged docs."
+    exit 1
+  }
+fi

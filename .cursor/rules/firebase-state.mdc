@@ -1,0 +1,10 @@
+---
+description: Scoped pointer for AuthContext, Firebase initialization, and Firestore security rules
+globs:
+  - "src/contexts/**"
+  - "src/lib/**"
+  - "firestore.rules"
+alwaysApply: false
+---
+
+Follow `src/contexts/AGENTS.md` and consult `docs/context/firebase-and-auth.md` when editing auth, XP/streak state, or Firestore rules.

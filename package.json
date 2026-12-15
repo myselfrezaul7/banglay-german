@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "docs:sync": "node scripts/sync-context-map.mjs",
+    "docs:check": "node scripts/check-context-freshness.mjs",
+    "hooks:install": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "@vitalets/google-translate-api": "^9.2.1",

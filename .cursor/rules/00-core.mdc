@@ -1,0 +1,8 @@
+---
+description: Banglay German Turn-1 project router pointing to canonical AGENTS.md and progressive docs
+alwaysApply: true
+---
+
+Read `AGENTS.md` before planning or editing code.
+Load deeper context on demand via `docs/context/INDEX.md`, `docs/context/repo-map.generated.md`, and `.agents/skills/`.
+Scoped directory rules load automatically from `.cursor/rules/` and live in `src/*/AGENTS.md`.

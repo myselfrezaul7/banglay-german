@@ -1,0 +1,10 @@
+---
+description: Scoped pointer for Next.js App Router pages, layouts, middleware, and config
+globs:
+  - "src/app/**"
+  - "src/middleware.ts"
+  - "next.config.ts"
+alwaysApply: false
+---
+
+Follow `src/app/AGENTS.md` and consult `docs/context/architecture.md` when editing routes, layouts, metadata, or CSP headers.

@@ -1,0 +1,9 @@
+---
+description: Scoped pointer for UI components, global styles, mobile layout, and speech/animations
+globs:
+  - "src/components/**"
+  - "src/app/globals.css"
+alwaysApply: false
+---
+
+Follow `src/components/AGENTS.md` and `.agents/skills/ui-mobile-change/SKILL.md` (deep reference: `docs/context/mobile-and-ui.md`).

@@ -1,0 +1,9 @@
+---
+description: Scoped pointer for curriculum datasets and TypeScript domain schemas
+globs:
+  - "src/data/**"
+  - "src/types/**"
+alwaysApply: false
+---
+
+Follow `src/data/AGENTS.md` and `.agents/skills/add-learning-content/SKILL.md` (deep reference: `docs/context/data-and-content.md`).
