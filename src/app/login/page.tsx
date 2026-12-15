@@ -162,7 +162,7 @@ function LoginForm() {
 
                 <p className="text-center mt-6 sm:mt-8 text-sm sm:text-base font-medium text-slate-500 dark:text-slate-400">
                     {isSignup ? 'Already have an account?' : "Don't have an account?"}{' '}
-                    <button type="button" onClick={() => setIsSignup(!isSignup)} className="inline-block p-2 -m-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-bold hover:underline transition-colors">
+                    <button type="button" onClick={() => setIsSignup(!isSignup)} className="inline-flex items-center min-h-[44px] px-2 -my-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-bold hover:underline transition-colors touch-manipulation">
                         {isSignup ? 'Sign In' : 'Sign Up'}
                     </button>
                 </p>

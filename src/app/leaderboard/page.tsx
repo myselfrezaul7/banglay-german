@@ -6,6 +6,7 @@ import { collection, query, orderBy, limit, getDocs } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
 import ScrollReveal from '@/components/animations/ScrollReveal';
+import GlassFrame from '@/components/ui/GlassFrame';
 import { Trophy, Medal, Star, Crown } from 'lucide-react';
 
 interface LeaderboardUser {
@@ -89,13 +90,13 @@ export default function LeaderboardPage() {
                                 <p className="text-xs text-slate-500 dark:text-slate-400">Sign in to sync your XP points and compete globally.</p>
                             </div>
                         </div>
-                        <Link href="/login" className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-md transition-all shrink-0">
+                        <Link href="/login" className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-md transition-all shrink-0 touch-manipulation">
                             Sign In
                         </Link>
                     </div>
                 )}
 
-                <div className="glass-panel rounded-2xl sm:rounded-[2rem] overflow-hidden border border-white/40 dark:border-slate-800/60 shadow-xl shadow-slate-200/50 dark:shadow-none">
+                <GlassFrame className="glass-panel relative rounded-2xl sm:rounded-[2rem] overflow-hidden border border-white/40 dark:border-slate-800/60 shadow-xl shadow-slate-200/50 dark:shadow-none">
                     {fetchError && (
                         <div className="p-4 sm:p-6 text-center text-rose-600 dark:text-rose-400 text-xs sm:text-sm font-semibold bg-rose-50/50 dark:bg-rose-900/20">
                             Unable to load leaderboard. Please check your network connection.
@@ -153,7 +154,7 @@ export default function LeaderboardPage() {
                             })}
                         </div>
                     )}
-                </div>
+                </GlassFrame>
 
             </div>
         </div>
