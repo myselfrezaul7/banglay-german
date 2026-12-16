@@ -22,6 +22,8 @@ const eslintConfig = defineConfig([
       // Upstream updates refs from the latest render value on purpose.
       "react-hooks/refs": "off",
       "@typescript-eslint/no-unused-expressions": "off",
+      // Upstream's combobox field sets aria-expanded on its textbox input.
+      "jsx-a11y/role-supports-aria-props": "off",
     },
   },
   // Override default ignores of eslint-config-next.
