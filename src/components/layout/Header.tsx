@@ -1,13 +1,15 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
-import { Flame, Zap, User } from 'lucide-react';
+import { Flame, User, Search } from 'lucide-react';
+import { useDeferredGlassMount, useGlassAllowed } from '@/lib/glass-preference';
 import GlassChromeLayer from '@/components/ui/GlassChromeLayer';
 import MagicThemeToggle from '@/components/ui/MagicThemeToggle';
+import GlobalSearchPalette, { prefetchGlassSearch } from '@/components/ui/GlobalSearchPalette';
 
 const navLinks = [
     { href: '/vocabulary', label: 'Vocabulary' },
@@ -21,8 +23,34 @@ const navLinks = [
 export default function Header() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+    const [isSearchOpen, setIsSearchOpen] = useState(false);
+    const [shortcutLabel, setShortcutLabel] = useState('Ctrl K');
     const { user } = useAuth();
     const pathname = usePathname();
+    const glassAllowed = useGlassAllowed();
+    const glassReady = useDeferredGlassMount();
+    const closeSearch = useCallback(() => setIsSearchOpen(false), []);
+
+    useEffect(() => {
+        setShortcutLabel(/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent) ? '⌘K' : 'Ctrl K');
+    }, []);
+
+    // Warm the lazy GlassSearch chunk after idle, glass-capable devices only.
+    useEffect(() => {
+        if (glassReady) prefetchGlassSearch();
+    }, [glassReady]);
+
+    // Ctrl/⌘K summons the global search palette from anywhere.
+    useEffect(() => {
+        const onKeyDown = (event: KeyboardEvent) => {
+            if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                setIsSearchOpen(true);
+            }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, []);
 
     useEffect(() => {
         let lastY = 0;
@@ -69,8 +97,8 @@ export default function Header() {
                                 className="object-cover relative z-10"
                             />
                         </div>
-                        {/* Wordmark hides below sm so the 96px theme switch + actions fit 375px. */}
-                        <span className="hidden sm:flex text-xl lg:text-xl xl:text-2xl font-extrabold text-slate-900 dark:text-white font-poppins tracking-tight items-center">
+                        {/* Wordmark hides below sm (theme switch + actions fit 320px) and at lg (icon-only logo leaves room for the six-link nav + search trigger at 1024px). */}
+                        <span className="hidden sm:flex lg:hidden xl:flex text-xl font-extrabold text-slate-900 dark:text-white font-poppins tracking-tight items-center">
                             Banglay<span className="text-transparent bg-clip-text bg-gradient-to-r from-honey-600 to-copper-500">German</span>
                         </span>
                     </Link>
@@ -83,7 +111,7 @@ export default function Header() {
                                 <Link
                                     key={link.href}
                                     href={link.href}
-                                    className={`relative inline-flex items-center min-h-[44px] px-2 xl:px-4 py-2 rounded-xl text-[13px] xl:text-sm font-semibold transition-all duration-300 font-poppins whitespace-nowrap ${isActive
+                                    className={`relative inline-flex items-center min-h-[44px] px-2 xl:px-3 py-2 rounded-xl text-[13px] xl:text-sm font-semibold transition-all duration-300 font-poppins whitespace-nowrap ${isActive
                                         ? 'text-honey-700 dark:text-honey-300 bg-white dark:bg-slate-700 shadow-sm'
                                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-700/50'
                                         }`}
@@ -95,7 +123,22 @@ export default function Header() {
                     </nav>
 
                     {/* Actions Area */}
-                    <div className="flex items-center gap-2 shrink-0 xl:gap-3">
+                    <div className="flex items-center gap-1.5 sm:gap-2 xl:gap-3 shrink-0">
+                        <button
+                            type="button"
+                            onClick={() => setIsSearchOpen(true)}
+                            aria-label="Search Banglay German"
+                            aria-haspopup="dialog"
+                            aria-keyshortcuts="Control+K Meta+K"
+                            className="glass-control h-11 w-11 px-0 sm:w-auto sm:px-4"
+                        >
+                            <Search aria-hidden />
+                            <span className="hidden sm:inline">Search</span>
+                            <kbd className="ml-0.5 hidden items-center rounded-md border border-black/10 bg-white/60 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-neutral-500 xl:inline-flex dark:border-white/15 dark:bg-white/10 dark:text-neutral-300">
+                                {shortcutLabel}
+                            </kbd>
+                        </button>
+
                         <MagicThemeToggle />
 
                         {/* User / Login */}
@@ -112,34 +155,23 @@ export default function Header() {
                                     </div>
                                 </Link>
 
-                                {/* Desktop account chip — compact below xl, stats + name at xl+ */}
-                                <Link href="/profile" aria-label="Open profile" className="hidden lg:flex items-center gap-3 p-1.5 xl:pl-4 xl:pr-2 xl:py-1.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:border-honey-200 dark:hover:border-honey-800 transition-all group touch-manipulation">
-                                    <div className="hidden xl:flex items-center gap-3 text-sm">
-                                        <div className="flex items-center gap-1 text-orange-500 font-bold bg-orange-50 dark:bg-orange-900/20 px-2 py-1 rounded-lg" title="Day Streak">
-                                            <Flame className="w-4 h-4" />
-                                            <span>{user.streak}</span>
-                                        </div>
-                                        <div className="flex items-center gap-1 text-yellow-500 font-bold bg-yellow-50 dark:bg-yellow-900/20 px-2 py-1 rounded-lg" title="Total XP">
-                                            <Zap className="w-4 h-4 text-yellow-500" />
-                                            <span>{user.xp}</span>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-center gap-2 xl:border-l border-slate-200 dark:border-slate-700 xl:pl-3">
-                                        <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 hidden xl:block max-w-[72px] truncate">{(user?.name || 'User').split(' ')[0]}</span>
-                                        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-honey-500 to-copper-400 flex items-center justify-center text-white shadow-inner group-hover:scale-110 transition-transform">
-                                            <User className="w-5 h-5" />
-                                        </div>
+                                {/* Desktop account chip — compact icon trigger at every desktop width so the labeled search trigger + kbd hint fit alongside the nav inside the 1280px pill. */}
+                                <Link href="/profile" aria-label={`Open profile — ${user.name || 'User'}, ${user.streak} day streak, ${user.xp} XP`} className="hidden lg:flex items-center p-1.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:border-honey-200 dark:hover:border-honey-800 active:scale-95 transition-all group touch-manipulation">
+                                    <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-honey-500 to-copper-400 flex items-center justify-center text-white shadow-inner group-hover:scale-110 transition-transform">
+                                        <User className="w-5 h-5" />
                                     </div>
                                 </Link>
                             </>
                         ) : (
-                            <Link href="/login" className="inline-flex items-center min-h-[44px] px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold active:scale-95 transition-all shadow-md font-poppins touch-manipulation">
+                            <Link href="/login" className="inline-flex items-center min-h-[44px] px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold active:scale-95 transition-all shadow-md font-poppins touch-manipulation">
                                 Log in
                             </Link>
                         )}
                     </div>
                 </div>
             </div>
+
+            {isSearchOpen && <GlobalSearchPalette onClose={closeSearch} glassAllowed={glassAllowed} />}
         </header>
     );
 }

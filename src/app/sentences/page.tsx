@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef } from 'react';
 
 import { sentences } from '@/data/sentences';
+import SearchParamSync from '@/components/shared/SearchParamSync';
 
 export default function SentencesPage() {
     const [mounted, setMounted] = useState(false);
@@ -17,6 +18,16 @@ export default function SentencesPage() {
     const filteredSentences = selectedLevel === 'all'
         ? sentences
         : sentences.filter(s => s.level === selectedLevel);
+
+    // Deep link from global search: /sentences?open=s2 expands the breakdown.
+    const openFromParam = (id: string | null) => {
+        if (!id || !sentences.some(s => s.id === id)) return;
+        setSelectedLevel('all');
+        setExpandedId(id);
+        window.setTimeout(() => {
+            document.getElementById(`sentence-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 220);
+    };
 
     const handleSpeak = (text: string) => {
         if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -35,6 +46,7 @@ export default function SentencesPage() {
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 relative overflow-x-hidden">
+            <SearchParamSync name="open" onValue={openFromParam} />
             {/* Ambient Background Glows */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-honey-500/10 rounded-full blur-[120px] pointer-events-none"></div>
             <div className="absolute top-40 left-0 w-[400px] h-[400px] bg-copper-500/10 rounded-full blur-[100px] pointer-events-none"></div>
@@ -86,6 +98,7 @@ export default function SentencesPage() {
                     {filteredSentences.map((sentence) => (
                         <div
                             key={sentence.id}
+                            id={`sentence-${sentence.id}`}
                             className="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-2xl sm:rounded-[2rem] shadow-lg sm:shadow-xl overflow-hidden hover:border-honey-500/30 transition-all group"
                         >
                             <div className="p-4 sm:p-6 md:p-8">

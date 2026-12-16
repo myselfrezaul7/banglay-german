@@ -10,6 +10,7 @@ import { Word, Level } from '@/types';
 import { Search, Filter, ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import GlassSearchField from '@/components/ui/GlassSearchField';
+import SearchParamSync from '@/components/shared/SearchParamSync';
 
 const levelInfo: Record<string, { title: string; titleBn: string; colorFrom: string; colorTo: string; textColor: string }> = {
     a1: { title: 'A1 - Beginner', titleBn: 'প্রাথমিক', colorFrom: 'from-emerald-400', colorTo: 'to-teal-500', textColor: 'text-emerald-500' },
@@ -40,7 +41,9 @@ export default function VocabularyLevelPage() {
         setMounted(true);
         setIsLoading(true);
         setSelectedCategory('all');
-        setSearchQuery('');
+        // Deep link from global search: /vocabulary/a1?q=Hund prefills the search box.
+        const linkedQuery = new URLSearchParams(window.location.search).get('q') ?? '';
+        setSearchQuery(linkedQuery);
         const levelWords = getWordsByLevel(level);
 
         // Simulate a brief loading state for the skeleton effect
@@ -75,6 +78,7 @@ export default function VocabularyLevelPage() {
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-opacity duration-500 relative overflow-x-hidden">
+            <SearchParamSync name="q" onValue={(q) => setSearchQuery(q ?? '')} />
 
             {/* Ambient Level Glows */}
             <div className={`absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br ${info.colorFrom} ${info.colorTo} opacity-10 blur-[150px] pointer-events-none`}></div>

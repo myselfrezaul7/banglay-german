@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
 import dynamic from 'next/dynamic';
 import { useDeferredGlassMount } from '@/lib/glass-preference';
+import SearchParamSync from '@/components/shared/SearchParamSync';
 
 // Lazy: the button-group/popup code only downloads on glass-capable devices after idle.
 const GlassActionHub = dynamic(() => import('@/components/ui/GlassActionHub'), { ssr: false });
@@ -126,10 +127,27 @@ export default function SentenceBuilderPage() {
         }
     };
 
+    // Deep link from global search: /sentence-builder?challenge=12 jumps to that challenge.
+    const openFromParam = (id: string | null) => {
+        if (!id) return;
+        const targetIndex = challenges.findIndex(c => c.id === id);
+        if (targetIndex < 0) return;
+        if (current?.id === id) {
+            resetCurrent();
+            return;
+        }
+        setLevel('all');
+        setCurrentIndex(targetIndex);
+        setCombo(0);
+        setIsCorrect(null);
+        setShowHint(false);
+    };
+
     if (!mounted) return null;
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-500 overflow-x-hidden relative">
+            <SearchParamSync name="challenge" onValue={openFromParam} />
 
             {/* Ambient Background Glows */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-honey-500/10 rounded-full blur-[120px] pointer-events-none"></div>

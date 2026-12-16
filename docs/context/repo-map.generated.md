@@ -35,7 +35,7 @@ npm run docs:sync
 | `/vocabulary` | `src/app/vocabulary/page.tsx` | Yes (`layout.tsx`) |
 | `/vocabulary/[level]` | `src/app/vocabulary/[level]/page.tsx` | Yes (`layout.tsx`) |
 
-## Components (37 files)
+## Components (41 files)
 - `src/components/animations/PageTransition.tsx`
 - `src/components/animations/ScrollReveal.tsx`
 - `src/components/animations/TextReveal.tsx`
@@ -57,6 +57,7 @@ npm run docs:sync
 - `src/components/liquid-glass/glass-tabs.tsx`
 - `src/components/seo/JsonLd.tsx`
 - `src/components/shared/PronunciationCoach.tsx`
+- `src/components/shared/SearchParamSync.tsx`
 - `src/components/ui/GlassActionHub.tsx`
 - `src/components/ui/GlassButtonAction.tsx`
 - `src/components/ui/GlassButtonLink.tsx`
@@ -70,6 +71,9 @@ npm run docs:sync
 - `src/components/ui/GlassSegmentedControl.tsx`
 - `src/components/ui/GlassSelect.tsx`
 - `src/components/ui/GlassTextField.tsx`
+- `src/components/ui/GlobalSearchFallback.tsx`
+- `src/components/ui/GlobalSearchGlass.tsx`
+- `src/components/ui/GlobalSearchPalette.tsx`
 - `src/components/ui/LevelUpModal.tsx`
 - `src/components/ui/MagicThemeToggle.tsx`
 - `src/components/ui/WordCard.tsx`
@@ -84,7 +88,7 @@ npm run docs:sync
 | **Total Vocabulary** | `src/data/vocabulary/index.ts` | **4069** |
 | Sentences | `src/data/sentences.ts` | 75 |
 | Sentence Builder Challenges | `src/data/sentence-challenges.ts` | 401 |
-| Grammar Guides | `src/app/grammar/page.tsx` | 9 |
+| Grammar Guides | `src/app/grammar/page.tsx` | 2 |
 
 ## Exported Domain Types (`src/types/index.ts`)
 - `Level`
