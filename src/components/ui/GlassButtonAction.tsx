@@ -45,7 +45,7 @@ const CSS_PRESS_FEEDBACK = 'transition-transform duration-150 active:scale-[0.98
 
 /** Mirrors the kit's own clear fallback look so the CSS state and glass state match. */
 const CLEAR_LOOK =
-    'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 font-semibold whitespace-nowrap text-neutral-900 shadow-sm outline-none backdrop-blur-md transition-transform duration-150 active:scale-[0.97] touch-manipulation focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white [&_svg]:shrink-0';
+    'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 font-semibold whitespace-nowrap text-neutral-900 shadow-sm outline-none backdrop-blur-md transition-transform duration-150 active:scale-[0.97] touch-manipulation focus-visible:ring-2 focus-visible:ring-[#c47e2e] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white [&_svg]:shrink-0';
 
 const CLEAR_SIZES: Record<GlassButtonSizeToken, string> = {
     md: 'min-h-[44px] gap-2 px-5 text-sm [&_svg]:size-4',

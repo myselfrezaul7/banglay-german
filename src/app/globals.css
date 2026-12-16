@@ -34,21 +34,67 @@ body {
 
 @variant dark (&:where(.dark, .dark *));
 
-:root {
-  --foreground-rgb: 9, 9, 11;
-  --background-start-rgb: 255, 255, 255;
-  --background-end-rgb: 248, 250, 252;
+/* ============================================
+   WARM PALETTE (Phase 14)
+   Warm ivory / champagne light + espresso / charcoal dark.
+   Overrides Tailwind's slate scale so every existing `slate-*` utility
+   warms automatically; honey (ex-blue) and copper (ex-indigo) are the
+   brand accents. A1–B2 level colours and semantic success/warning/error
+   stay untouched.
+   ============================================ */
+@theme {
+  --color-slate-50: #fbf7f0;
+  --color-slate-100: #f5eee2;
+  --color-slate-200: #e9dfd0;
+  --color-slate-300: #d8c8b2;
+  --color-slate-400: #b3a390;
+  --color-slate-500: #8c7a66;
+  --color-slate-600: #6b5a49;
+  --color-slate-700: #514234;
+  --color-slate-800: #352b22;
+  --color-slate-900: #261f19;
+  --color-slate-950: #191411;
 
-  /* Level Colors */
+  --color-honey-50: #fdf8ee;
+  --color-honey-100: #f9ecd2;
+  --color-honey-200: #f2d7a4;
+  --color-honey-300: #e7ba72;
+  --color-honey-400: #d89b48;
+  --color-honey-500: #c47e2e;
+  --color-honey-600: #9c5e20;
+  --color-honey-700: #7c4a1c;
+  --color-honey-800: #633c1a;
+  --color-honey-900: #503217;
+  --color-honey-950: #2b190b;
+
+  --color-copper-50: #fdf5f0;
+  --color-copper-100: #fbe7da;
+  --color-copper-200: #f5cbb3;
+  --color-copper-300: #eda982;
+  --color-copper-400: #e28155;
+  --color-copper-500: #d05e37;
+  --color-copper-600: #b14629;
+  --color-copper-700: #903521;
+  --color-copper-800: #742c20;
+  --color-copper-900: #5e261d;
+  --color-copper-950: #32110b;
+}
+
+:root {
+  --foreground-rgb: 38, 31, 25;
+  --background-start-rgb: 251, 247, 240;
+  --background-end-rgb: 244, 237, 226;
+
+  /* Level Colors (preserved) */
   --level-a1: #10b981;
   --level-a2: #3b82f6;
   --level-b1: #f97316;
   --level-b2: #ec4899;
 
   /* Theme Colors */
-  --primary: #2563eb;
-  --primary-light: #60a5fa;
-  --primary-dark: #1d4ed8;
+  --primary: #9c5e20;
+  --primary-light: #d89b48;
+  --primary-dark: #7c4a1c;
   --success: #10b981;
   --warning: #f59e0b;
   --error: #ef4444;
@@ -56,36 +102,42 @@ body {
   --accent-gold: #eab308;
 
   /* Background & Text */
-  --bg-secondary: #f8fafc;
-  --bg-tertiary: #f1f5f9;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
-  --border-color: #e2e8f0;
+  --bg-secondary: #fbf7f0;
+  --bg-tertiary: #f5eee2;
+  --text-secondary: #6b5a49;
+  --text-muted: #a3927f;
+  --border-color: #e9dfd0;
 
-  /* Solid primary control tokens (used by .glass-control-primary / .btn-primary) */
-  --glass-primary-bg: #2563eb;
-  --glass-primary-bg-hover: #1d4ed8;
-  --glass-primary-fg: #ffffff;
-  --glass-primary-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+  /* Solid primary control tokens (used by .glass-control-primary / .btn-primary).
+     Light theme: espresso ink pill with ivory label. */
+  --glass-primary-bg: #2b211a;
+  --glass-primary-bg-hover: #3d3026;
+  --glass-primary-fg: #fbf5ea;
+  --glass-primary-shadow: 0 8px 22px rgba(60, 42, 26, 0.22);
 }
 
 .dark {
-  --foreground-rgb: 248, 250, 252;
-  --background-start-rgb: 2, 6, 23;
-  /* #020617 - OLED Rich Black/Blue */
-  --background-end-rgb: 9, 14, 28;
-  /* Subtle gradient bottom */
+  --foreground-rgb: 245, 238, 226;
+  --background-start-rgb: 25, 20, 17;
+  /* #191411 - deep warm espresso */
+  --background-end-rgb: 34, 25, 19;
+  /* Subtle warm charcoal gradient bottom */
 
-  --bg-secondary: #0f172a;
-  --bg-tertiary: #1e293b;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --border-color: #1e293b;
+  --bg-secondary: #221a15;
+  --bg-tertiary: #2e241c;
+  --text-secondary: #d6c9b6;
+  --text-muted: #a3927f;
+  --border-color: #352b22;
 
-  --glass-primary-bg: #3b82f6;
-  --glass-primary-bg-hover: #60a5fa;
-  --glass-primary-fg: #0b1120;
-  --glass-primary-shadow: 0 4px 18px rgba(59, 130, 246, 0.3);
+  /* Dark theme: champagne ivory pill with espresso label. */
+  --glass-primary-bg: #f3e7d3;
+  --glass-primary-bg-hover: #fff8ec;
+  --glass-primary-fg: #241c16;
+  --glass-primary-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+}
+
+::selection {
+  background: rgba(216, 155, 72, 0.35);
 }
 
 body {
@@ -122,7 +174,7 @@ h6 {
 }
 
 .glass-card:hover {
-  @apply shadow-2xl shadow-slate-300/50 dark:shadow-slate-800/50 border-blue-200/50 dark:border-blue-700/30;
+  @apply shadow-2xl shadow-slate-300/50 dark:shadow-slate-800/50 border-honey-200/50 dark:border-honey-700/30;
 }
 
 /* High Quality iOS 17.2 Glass (Softened) */
@@ -148,7 +200,7 @@ h6 {
 
 /* Premium Glass Panel (for Auth & Dashboards) */
 .glass-panel {
-  @apply bg-white/80 dark:bg-[#0B1121]/80 backdrop-blur-2xl border border-white/40 dark:border-white/5 rounded-3xl shadow-2xl;
+  @apply bg-white/80 dark:bg-[#221a15]/80 backdrop-blur-2xl border border-white/40 dark:border-white/5 rounded-3xl shadow-2xl;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
 }
 .dark .glass-panel {
@@ -167,11 +219,11 @@ h6 {
    ============================================ */
 @layer components {
   .glass-control {
-    @apply inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 text-sm font-semibold whitespace-nowrap text-neutral-900 shadow-sm outline-none backdrop-blur-md transition-[transform,background-color,border-color,box-shadow] duration-150 select-none touch-manipulation hover:bg-white/80 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/15 [&_svg]:size-4 [&_svg]:shrink-0;
+    @apply inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 text-sm font-semibold whitespace-nowrap text-neutral-900 shadow-sm outline-none backdrop-blur-md transition-[transform,background-color,border-color,box-shadow] duration-150 select-none touch-manipulation hover:bg-white/80 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[#c47e2e] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/15 [&_svg]:size-4 [&_svg]:shrink-0;
   }
 
   .glass-control-primary {
-    @apply inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-transparent px-5 text-sm font-semibold whitespace-nowrap outline-none transition-[transform,background-color,box-shadow] duration-150 select-none touch-manipulation hover:brightness-110 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 [&_svg]:size-4 [&_svg]:shrink-0;
+    @apply inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-transparent px-5 text-sm font-semibold whitespace-nowrap outline-none transition-[transform,background-color,box-shadow] duration-150 select-none touch-manipulation hover:brightness-110 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[#c47e2e] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 [&_svg]:size-4 [&_svg]:shrink-0;
     color: var(--glass-primary-fg);
     background-color: var(--glass-primary-bg);
     box-shadow: var(--glass-primary-shadow);
@@ -182,7 +234,7 @@ h6 {
   }
 
   .glass-icon-control {
-    @apply inline-flex h-11 w-11 min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/10 bg-white/60 p-0 text-neutral-900 shadow-sm outline-none backdrop-blur-md transition-[transform,background-color,border-color] duration-150 select-none touch-manipulation hover:bg-white/80 active:scale-90 focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/15 [&_svg]:size-[18px] [&_svg]:shrink-0;
+    @apply inline-flex h-11 w-11 min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/10 bg-white/60 p-0 text-neutral-900 shadow-sm outline-none backdrop-blur-md transition-[transform,background-color,border-color] duration-150 select-none touch-manipulation hover:bg-white/80 active:scale-90 focus-visible:ring-2 focus-visible:ring-[#c47e2e] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/15 [&_svg]:size-[18px] [&_svg]:shrink-0;
   }
 
   /* Static compact capsule for tags, tokens, and metadata (non-interactive). */
@@ -197,17 +249,24 @@ h6 {
 }
 
 .clean-card:hover {
-  @apply shadow-md transform -translate-y-1 border-blue-500/20;
+  @apply shadow-md transform -translate-y-1 border-honey-500/20;
 }
 
 /* Gradient Text */
 .gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-honey-600 to-copper-600 dark:from-honey-300 dark:to-copper-300;
 }
 
 /* Buttons */
 .btn-primary {
-  @apply inline-flex items-center justify-center px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-all active:scale-95 shadow-md shadow-blue-600/20;
+  @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-all active:scale-95;
+  background-color: var(--glass-primary-bg);
+  color: var(--glass-primary-fg);
+  box-shadow: var(--glass-primary-shadow);
+}
+
+.btn-primary:hover {
+  background-color: var(--glass-primary-bg-hover);
 }
 
 .btn-secondary {
@@ -409,6 +468,120 @@ h6 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   MAGIC THEME TOGGLE (CSS-ONLY FALLBACK)
+   Warm 96×48 pill with two 44×44 options; the clear-glass knob slides
+   left (sun / light) ↔ right (moon / dark) and is driven purely by the
+   `.dark` class so the saved theme paints correctly before hydration.
+   Once the glass engine is allowed and idle, MagicThemeToggle swaps in
+   the vendored GlassTabs component (same geometry, real liquid lens).
+   ============================================ */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: 96px;
+  height: 48px;
+  padding: 2px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(239, 226, 207, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 6px rgba(120, 90, 60, 0.14),
+    0 6px 18px rgba(90, 65, 40, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.dark .theme-toggle {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.5),
+    0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.theme-toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(253, 248, 240, 0.65);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 6px rgba(140, 110, 80, 0.16),
+    0 4px 10px rgba(80, 55, 35, 0.18);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  transition:
+    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.dark .theme-toggle-knob {
+  transform: translateX(48px);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.4),
+    0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle-knob {
+    transition: none;
+  }
+}
+
+/* ============================================
+   THEME VIEW TRANSITION (warm circular reveal)
+   ThemeContext calls document.startViewTransition when supported;
+   the new theme expands in a circle from the toggle origin.
+   ============================================ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-reveal 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
 }
 

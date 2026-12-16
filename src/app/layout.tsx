@@ -7,7 +7,11 @@ import BottomNav from '@/components/layout/BottomNav';
 import PageTransition from '@/components/animations/PageTransition';
 import { MotionConfig } from 'framer-motion';
 import { AuthProvider } from '@/contexts/AuthContext';
+import { ThemeProvider } from '@/contexts/ThemeContext';
 import JsonLd from '@/components/seo/JsonLd';
+
+/** Applies the saved theme before first paint so dark users never see a light flash. */
+const THEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem('theme')==='dark'){var d=document.documentElement;d.classList.add('dark');d.style.colorScheme='dark';d.dataset.theme='dark';}}catch(e){}})();`;
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const poppins = Poppins({
@@ -84,10 +88,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: 'cover',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#020617' },
-  ],
+  themeColor: '#fbf7f0',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -95,22 +96,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.json" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className={`${inter.variable} ${poppins.variable} ${notoSansBengali.variable} ${bricolage.variable} font-sans antialiased`}>
-        <MotionConfig reducedMotion="user">
-        <AuthProvider>
-          <JsonLd type="Organization" />
-          <JsonLd type="WebSite" />
-          <Header />
-          <main className="min-h-screen pt-20 md:pt-24 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0">
-            <PageTransition>{children}</PageTransition>
-          </main>
-          <div className="hidden lg:block">
-            <Footer />
-          </div>
-          <BottomNav />
-        </AuthProvider>
-        </MotionConfig>
+        <ThemeProvider>
+          <MotionConfig reducedMotion="user">
+            <AuthProvider>
+              <JsonLd type="Organization" />
+              <JsonLd type="WebSite" />
+              <Header />
+              <main className="min-h-screen pt-20 md:pt-24 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0">
+                <PageTransition>{children}</PageTransition>
+              </main>
+              <div className="hidden lg:block">
+                <Footer />
+              </div>
+              <BottomNav />
+            </AuthProvider>
+          </MotionConfig>
+        </ThemeProvider>
       </body>
     </html>
   );

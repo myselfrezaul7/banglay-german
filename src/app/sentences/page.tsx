@@ -36,13 +36,13 @@ export default function SentencesPage() {
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 relative overflow-x-hidden">
             {/* Ambient Background Glows */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-            <div className="absolute top-40 left-0 w-[400px] h-[400px] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-honey-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div className="absolute top-40 left-0 w-[400px] h-[400px] bg-copper-500/10 rounded-full blur-[100px] pointer-events-none"></div>
 
             {/* Header */}
             <section className="relative pt-6 sm:pt-16 md:pt-24 pb-6 sm:pb-12 bg-transparent z-10">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <div className="inline-flex items-center gap-2 mb-3 sm:mb-4 px-3.5 py-1.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase border border-blue-200 dark:border-blue-800/50 shadow-sm">
+                    <div className="inline-flex items-center gap-2 mb-3 sm:mb-4 px-3.5 py-1.5 bg-honey-100 dark:bg-honey-900/30 text-honey-700 dark:text-honey-300 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase border border-honey-200 dark:border-honey-800/50 shadow-sm">
                         <span>💬</span> Daily Phrases
                     </div>
                     <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 sm:mb-4 font-display tracking-tight text-slate-900 dark:text-white drop-shadow-sm">
@@ -69,7 +69,7 @@ export default function SentencesPage() {
                                     setExpandedId(null);
                                 }}
                                 className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 touch-manipulation min-h-[44px] min-w-[44px] flex items-center justify-center shrink-0 ${selectedLevel === level
-                                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25 scale-105'
+                                    ? 'bg-honey-600 text-white shadow-md shadow-honey-500/25 scale-105'
                                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                                     }`}
                             >
@@ -86,7 +86,7 @@ export default function SentencesPage() {
                     {filteredSentences.map((sentence) => (
                         <div
                             key={sentence.id}
-                            className="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-2xl sm:rounded-[2rem] shadow-lg sm:shadow-xl overflow-hidden hover:border-blue-500/30 transition-all group"
+                            className="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-2xl sm:rounded-[2rem] shadow-lg sm:shadow-xl overflow-hidden hover:border-honey-500/30 transition-all group"
                         >
                             <div className="p-4 sm:p-6 md:p-8">
                                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
@@ -106,7 +106,7 @@ export default function SentencesPage() {
                                             )}
                                         </div>
 
-                                        <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-1.5 sm:mb-2 text-slate-900 dark:text-white font-poppins group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors break-words">
+                                        <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-1.5 sm:mb-2 text-slate-900 dark:text-white font-poppins group-hover:text-honey-600 dark:group-hover:text-honey-400 transition-colors break-words">
                                             {sentence.german}
                                         </h3>
                                         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-1 leading-relaxed">
@@ -120,7 +120,7 @@ export default function SentencesPage() {
                                     <div className="flex items-center gap-2 self-end sm:self-start pt-2 sm:pt-0 shrink-0">
                                         <button
                                             onClick={() => handleSpeak(sentence.german)}
-                                            className="p-2.5 sm:p-3 rounded-xl bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-600 dark:text-blue-400 transition-colors touch-manipulation min-w-[44px] min-h-[44px] flex items-center justify-center"
+                                            className="p-2.5 sm:p-3 rounded-xl bg-honey-50 dark:bg-honey-950/50 hover:bg-honey-100 dark:hover:bg-honey-900/50 text-honey-600 dark:text-honey-400 transition-colors touch-manipulation min-w-[44px] min-h-[44px] flex items-center justify-center"
                                             title="শুনুন"
                                             aria-label={`Listen to sentence: ${sentence.german}`}
                                         >
@@ -132,7 +132,7 @@ export default function SentencesPage() {
                                             <button
                                                 onClick={() => setExpandedId(expandedId === sentence.id ? null : sentence.id)}
                                                 className={`p-2.5 sm:p-3 rounded-xl transition-all touch-manipulation min-w-[44px] min-h-[44px] flex items-center justify-center ${expandedId === sentence.id
-                                                    ? 'bg-blue-600 text-white'
+                                                    ? 'bg-honey-600 text-white'
                                                     : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
                                                     }`}
                                                 title="শব্দ বিশ্লেষণ"
@@ -158,7 +158,7 @@ export default function SentencesPage() {
                                                     key={index}
                                                     className="p-3 sm:p-4 rounded-xl sm:rounded-[1.25rem] bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm border border-slate-200/50 dark:border-slate-700/50 hover:shadow-sm transition-shadow shadow-sm"
                                                 >
-                                                    <div className="font-bold text-sm sm:text-base text-blue-600 dark:text-blue-400 mb-0.5">{word.german}</div>
+                                                    <div className="font-bold text-sm sm:text-base text-honey-600 dark:text-honey-400 mb-0.5">{word.german}</div>
                                                     <div className="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">{word.english}</div>
                                                     <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-bengali mt-0.5 leading-relaxed">{word.bangla}</div>
                                                 </div>

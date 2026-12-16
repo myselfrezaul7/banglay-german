@@ -23,19 +23,19 @@ export default function VocabularyPage() {
         <div className={`min-h-screen bg-slate-50 dark:bg-slate-950 transition-opacity duration-500 overflow-x-hidden relative ${mounted ? 'opacity-100' : 'opacity-0'}`}>
 
             {/* Ambient Background Glows */}
-            <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-honey-500/10 rounded-full blur-[120px] pointer-events-none"></div>
             <div className="absolute top-40 right-0 w-[400px] h-[400px] bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none"></div>
 
             {/* Header Section */}
             <section className="relative pt-6 sm:pt-16 md:pt-24 pb-6 sm:pb-12 text-center max-w-5xl mx-auto px-4 sm:px-6 z-10">
                 <ScrollReveal direction="up">
-                    <div className="inline-flex items-center gap-2 mb-3 sm:mb-4 px-3.5 py-1.5 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase border border-blue-200 dark:border-blue-800/50 shadow-sm">
+                    <div className="inline-flex items-center gap-2 mb-3 sm:mb-4 px-3.5 py-1.5 bg-honey-100 dark:bg-honey-900/40 text-honey-700 dark:text-honey-300 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase border border-honey-200 dark:border-honey-800/50 shadow-sm">
                         <BookOpen className="w-4 h-4" /> Word Library
                     </div>
                 </ScrollReveal>
                 <ScrollReveal direction="up" delay={0.1}>
                     <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-3 sm:mb-4 text-slate-900 dark:text-white font-display tracking-tight">
-                        Master Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">Vocabulary.</span>
+                        Master Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-honey-600 to-copper-500">Vocabulary.</span>
                     </h1>
                 </ScrollReveal>
                 <ScrollReveal direction="up" delay={0.2}>
@@ -50,9 +50,9 @@ export default function VocabularyPage() {
             {/* Floating Stats Bar */}
             <ScrollReveal direction="up" delay={0.3}>
                 <section className="max-w-4xl mx-auto px-3 sm:px-6 relative z-20 -mt-2">
-                    <div className="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-2xl sm:rounded-[2rem] p-4 sm:p-6 border border-slate-200/50 dark:border-slate-700/50 shadow-2xl shadow-blue-900/5 flex flex-wrap justify-around sm:justify-between items-center gap-3 sm:gap-4">
+                    <div className="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-2xl sm:rounded-[2rem] p-4 sm:p-6 border border-slate-200/50 dark:border-slate-700/50 shadow-2xl shadow-honey-900/5 flex flex-wrap justify-around sm:justify-between items-center gap-3 sm:gap-4">
                         <div className="flex items-center gap-2.5 sm:gap-4">
-                            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 dark:bg-blue-900/40 rounded-xl sm:rounded-[1rem] flex items-center justify-center text-blue-600 dark:text-blue-400">
+                            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-honey-100 dark:bg-honey-900/40 rounded-xl sm:rounded-[1rem] flex items-center justify-center text-honey-600 dark:text-honey-400">
                                 <Layers className="w-5 h-5 sm:w-6 sm:h-6" />
                             </div>
                             <div>

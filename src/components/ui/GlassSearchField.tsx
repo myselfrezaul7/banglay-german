@@ -26,7 +26,7 @@ interface GlassSearchFieldProps {
 }
 
 const FALLBACK_INPUT =
-    'w-full min-h-[48px] rounded-full border border-black/10 bg-white/70 pl-11 pr-4 text-base text-neutral-900 shadow-sm backdrop-blur-md outline-none transition-colors placeholder:text-sm placeholder:text-slate-400 hover:bg-white/80 focus:bg-white/90 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-white/15 dark:bg-neutral-900/70 dark:text-white dark:placeholder:text-slate-500 dark:hover:bg-neutral-900/80 dark:focus:bg-neutral-900/90';
+    'w-full min-h-[48px] rounded-full border border-black/10 bg-white/70 pl-11 pr-4 text-base text-neutral-900 shadow-sm backdrop-blur-md outline-none transition-colors placeholder:text-sm placeholder:text-slate-400 hover:bg-white/80 focus:bg-white/90 focus:border-honey-500 focus:ring-4 focus:ring-honey-500/10 dark:border-white/15 dark:bg-neutral-900/70 dark:text-white dark:placeholder:text-slate-500 dark:hover:bg-neutral-900/80 dark:focus:bg-neutral-900/90';
 
 export default function GlassSearchField({ value, onValueChange, placeholder, ariaLabel }: GlassSearchFieldProps) {
     const mounted = useDeferredGlassMount();
@@ -35,7 +35,7 @@ export default function GlassSearchField({ value, onValueChange, placeholder, ar
     if (!mounted) {
         return (
             <div className="relative flex-1 min-w-[200px] group">
-                <div className="absolute inset-y-0 left-3.5 sm:left-4 flex items-center pointer-events-none text-slate-400 transition-colors group-focus-within:text-blue-500">
+                <div className="absolute inset-y-0 left-3.5 sm:left-4 flex items-center pointer-events-none text-slate-400 transition-colors group-focus-within:text-honey-500">
                     <Search className="w-[18px] h-[18px]" aria-hidden />
                 </div>
                 <input

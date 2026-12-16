@@ -167,7 +167,7 @@ export default function WordCard({ word, onFavorite, onLearn }: WordCardProps) {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            className="py-2 flex items-center justify-center text-slate-400 dark:text-slate-500 group-hover:text-blue-500 transition-colors"
+                            className="py-2 flex items-center justify-center text-slate-400 dark:text-slate-500 group-hover:text-honey-500 transition-colors"
                         >
                             <ChevronDown className="w-5 h-5 animate-bounce" />
                         </motion.div>
@@ -180,12 +180,12 @@ export default function WordCard({ word, onFavorite, onLearn }: WordCardProps) {
                         onClick={handleSpeak}
                         disabled={isPlaying}
                         className={`relative w-full sm:flex-1 flex items-center justify-center gap-1.5 md:gap-2 py-3 min-h-[44px] rounded-xl transition-all duration-300 active:scale-95 border touch-manipulation ${isPlaying
-                            ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/30'
-                            : 'bg-slate-50 dark:bg-slate-800 border-slate-200/50 dark:border-slate-700 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:border-blue-200 dark:hover:border-blue-800 hover:text-blue-600 dark:hover:text-blue-400 text-slate-600 dark:text-slate-400'
+                            ? 'bg-honey-600 border-honey-600 text-white shadow-lg shadow-honey-500/30'
+                            : 'bg-slate-50 dark:bg-slate-800 border-slate-200/50 dark:border-slate-700 hover:bg-honey-50 dark:hover:bg-honey-900/20 hover:border-honey-200 dark:hover:border-honey-800 hover:text-honey-600 dark:hover:text-honey-400 text-slate-600 dark:text-slate-400'
                             }`}
                     >
                         {isPlaying && (
-                            <span className="absolute inset-0 bg-blue-500 rounded-xl animate-ping opacity-40 -z-10" />
+                            <span className="absolute inset-0 bg-honey-500 rounded-xl animate-ping opacity-40 -z-10" />
                         )}
                         <svg className={`w-4 h-4 md:w-5 md:h-5 ${isPlaying ? 'animate-pulse' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />

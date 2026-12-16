@@ -21,7 +21,7 @@ export type { GlassDropdownMenuProps, GlassMenuItemDef } from './GlassDropdownMe
  */
 
 const TRIGGER_LOOK =
-    'inline-flex h-11 min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 text-sm font-semibold whitespace-nowrap text-neutral-900 shadow-sm outline-none backdrop-blur-md select-none transition-transform duration-150 active:scale-[0.97] touch-manipulation focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white [&_svg]:size-4 [&_svg]:shrink-0';
+    'inline-flex h-11 min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 text-sm font-semibold whitespace-nowrap text-neutral-900 shadow-sm outline-none backdrop-blur-md select-none transition-transform duration-150 active:scale-[0.97] touch-manipulation focus-visible:ring-2 focus-visible:ring-[#c47e2e] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white [&_svg]:size-4 [&_svg]:shrink-0';
 
 const CONTENT_LOOK =
     'z-[90] min-w-52 rounded-3xl border border-black/10 bg-white/85 p-1.5 text-[15px] text-neutral-900 shadow-2xl shadow-black/10 outline-none backdrop-blur-xl backdrop-saturate-150 dark:border-white/15 dark:bg-neutral-900/85 dark:text-white';

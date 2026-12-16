@@ -92,7 +92,7 @@ function LoginForm() {
         <GlassFrame className="glass-panel relative p-5 sm:p-8 md:p-10">
             <div className="text-center mb-6 sm:mb-10">
                 <Link href="/" className="inline-flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-6 group">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform duration-300">বG</div>
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-honey-600 to-copper-600 flex items-center justify-center text-white font-bold shadow-lg shadow-honey-500/25 group-hover:scale-105 transition-transform duration-300">বG</div>
                     <h1 className="text-2xl sm:text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 font-display tracking-tight">Banglay German</h1>
                 </Link>
 
@@ -154,7 +154,7 @@ function LoginForm() {
                     </motion.div>
 
                     <motion.div layout className="pt-1 sm:pt-2">
-                        <GlassButtonAction type="submit" disabled={isSubmitting} className="w-full min-h-[48px] inline-flex items-center justify-center rounded-xl sm:rounded-[1.25rem] bg-blue-600 hover:bg-blue-500 text-white touch-manipulation">
+                        <GlassButtonAction type="submit" disabled={isSubmitting} className="w-full min-h-[48px] inline-flex items-center justify-center rounded-xl sm:rounded-[1.25rem] bg-honey-600 hover:bg-honey-500 text-white touch-manipulation">
                             <span className="text-sm sm:text-base font-bold">{isSubmitting ? 'Processing...' : (isSignup ? 'Create Account' : 'Sign In')}</span>
                         </GlassButtonAction>
                     </motion.div>
@@ -162,7 +162,7 @@ function LoginForm() {
 
                 <p className="text-center mt-6 sm:mt-8 text-sm sm:text-base font-medium text-slate-500 dark:text-slate-400">
                     {isSignup ? 'Already have an account?' : "Don't have an account?"}{' '}
-                    <button type="button" onClick={() => setIsSignup(!isSignup)} className="inline-flex items-center min-h-[44px] px-2 -my-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-bold hover:underline transition-colors touch-manipulation">
+                    <button type="button" onClick={() => setIsSignup(!isSignup)} className="inline-flex items-center min-h-[44px] px-2 -my-2 text-honey-600 dark:text-honey-400 hover:text-honey-700 dark:hover:text-honey-300 font-bold hover:underline transition-colors touch-manipulation">
                         {isSignup ? 'Sign In' : 'Sign Up'}
                     </button>
                 </p>
@@ -175,8 +175,8 @@ export default function LoginPage() {
     return (
         <div className="min-h-screen flex items-center justify-center px-4 py-12 relative overflow-hidden bg-slate-50 dark:bg-slate-950">
             {/* Ambient Background Glows */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/10 dark:bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-indigo-500/10 dark:bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/3"></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-honey-500/10 dark:bg-honey-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-copper-500/10 dark:bg-copper-500/10 rounded-full blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/3"></div>
 
             <ScrollReveal direction="up" duration={0.8} className="w-full max-w-md relative z-10">
                 <Suspense fallback={<div className="glass-panel p-10 text-center text-slate-500">Loading form...</div>}>

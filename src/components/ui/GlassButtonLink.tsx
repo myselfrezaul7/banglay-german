@@ -40,7 +40,7 @@ interface GlassButtonLinkProps {
 const CSS_PRESS_FEEDBACK = 'transition-transform duration-150 hover:scale-105 active:scale-95 touch-manipulation';
 
 const CLEAR_LOOK =
-    'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 font-semibold whitespace-nowrap text-neutral-900 shadow-sm outline-none backdrop-blur-md transition-transform duration-150 hover:scale-[1.03] active:scale-[0.97] touch-manipulation focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 dark:border-white/15 dark:bg-white/10 dark:text-white [&_svg]:shrink-0';
+    'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 font-semibold whitespace-nowrap text-neutral-900 shadow-sm outline-none backdrop-blur-md transition-transform duration-150 hover:scale-[1.03] active:scale-[0.97] touch-manipulation focus-visible:ring-2 focus-visible:ring-[#c47e2e] focus-visible:ring-offset-2 dark:border-white/15 dark:bg-white/10 dark:text-white [&_svg]:shrink-0';
 
 const CLEAR_SIZES: Record<GlassButtonSizeToken, string> = {
     md: 'min-h-[44px] gap-2 px-5 text-sm [&_svg]:size-4',
@@ -88,10 +88,9 @@ export default function GlassButtonLink({
             iconPosition={iconPosition}
             className={`touch-manipulation ${size === 'md' ? 'min-h-11' : ''} ${className}`}
         >
-            <Link href={href} aria-label={ariaLabel} className={className}>
-                {iconPosition === 'start' && icon}
+            {/* The kit injects `icon` via GlassSwap inside the cloned child. */}
+            <Link href={href} aria-label={ariaLabel}>
                 {children}
-                {iconPosition === 'end' && icon}
             </Link>
         </GlassButton>
     );

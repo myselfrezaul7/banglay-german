@@ -132,12 +132,12 @@ export default function SentenceBuilderPage() {
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-500 overflow-x-hidden relative">
 
             {/* Ambient Background Glows */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-honey-500/10 rounded-full blur-[120px] pointer-events-none"></div>
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none"></div>
 
             {/* Header Area */}
             <section className="relative pt-6 sm:pt-16 pb-6 sm:pb-12 text-center max-w-4xl mx-auto px-4 sm:px-6 z-10">
-                <div className="inline-flex items-center gap-2 mb-3 sm:mb-4 px-3.5 py-1.5 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase border border-indigo-200 dark:border-indigo-800/50 shadow-sm">
+                <div className="inline-flex items-center gap-2 mb-3 sm:mb-4 px-3.5 py-1.5 bg-copper-100 dark:bg-copper-900/30 text-copper-700 dark:text-copper-300 rounded-full text-xs sm:text-sm font-bold tracking-widest uppercase border border-copper-200 dark:border-copper-800/50 shadow-sm">
                     <span>🧩</span> Interactive Practice
                 </div>
                 <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-3 sm:mb-4 text-slate-900 dark:text-white font-display tracking-tight drop-shadow-sm">Sentence Builder</h1>
@@ -165,7 +165,7 @@ export default function SentenceBuilderPage() {
                                     setShowHint(false);
                                 }}
                                     className={`px-3 sm:px-4 py-1.5 sm:py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap touch-manipulation ${level === l
-                                        ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
+                                        ? 'bg-honey-600 text-white shadow-md shadow-honey-600/20'
                                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700'
                                         }`}>
                                     {l === 'all' ? 'Mixed' : l.toUpperCase()}
@@ -231,7 +231,7 @@ export default function SentenceBuilderPage() {
                             {isCorrect === true && (
                                 <button
                                     onClick={() => speakGerman(current.correctOrder.join(' '))}
-                                    className="w-11 h-11 grid place-items-center rounded-xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-200 active:scale-95 transition-all shrink-0 touch-manipulation"
+                                    className="w-11 h-11 grid place-items-center rounded-xl bg-honey-100 dark:bg-honey-900/30 text-honey-600 dark:text-honey-400 hover:bg-honey-200 active:scale-95 transition-all shrink-0 touch-manipulation"
                                     title="Listen sentence"
                                     aria-label="Listen German sentence"
                                 >
@@ -246,8 +246,8 @@ export default function SentenceBuilderPage() {
                     <div className="flex justify-between items-end mb-3 sm:mb-4">
                         <div className="flex-1 min-w-0">
                             {showHint && (
-                                <div className="animate-fadeIn p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-blue-50/80 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs sm:text-sm flex items-start sm:items-center gap-2.5 backdrop-blur-sm">
-                                    <div className="p-1 sm:p-1.5 bg-blue-100 dark:bg-blue-800 rounded-lg shrink-0"><HelpCircle className="w-4 h-4 sm:w-5 sm:h-5" /></div>
+                                <div className="animate-fadeIn p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-honey-50/80 dark:bg-honey-900/20 border border-honey-200 dark:border-honey-800 text-honey-700 dark:text-honey-300 text-xs sm:text-sm flex items-start sm:items-center gap-2.5 backdrop-blur-sm">
+                                    <div className="p-1 sm:p-1.5 bg-honey-100 dark:bg-honey-800 rounded-lg shrink-0"><HelpCircle className="w-4 h-4 sm:w-5 sm:h-5" /></div>
                                     <div className="min-w-0 break-words">
                                         <span className="font-bengali font-semibold mr-1.5 opacity-80">সঠিক উত্তর:</span>
                                         <span className="font-medium text-sm sm:text-base">{current.correctOrder.join(' ')}</span>
@@ -269,7 +269,7 @@ export default function SentenceBuilderPage() {
                             <button onClick={resetCurrent} disabled={selectedTokens.length === 0 || isCorrect !== null} className="p-2.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" title="Reset Blocks" aria-label="Reset blocks">
                                 <RefreshCcw className="w-4 h-4 sm:w-5 sm:h-5" />
                             </button>
-                            <button onClick={() => setShowHint(true)} disabled={showHint || isCorrect !== null} className="p-2.5 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" title="Show Hint" aria-label="Show hint">
+                            <button onClick={() => setShowHint(true)} disabled={showHint || isCorrect !== null} className="p-2.5 text-slate-400 hover:text-honey-600 dark:hover:text-honey-400 hover:bg-honey-50 dark:hover:bg-honey-900/30 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" title="Show Hint" aria-label="Show hint">
                                 <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5" />
                             </button>
                         </div>
@@ -309,7 +309,7 @@ export default function SentenceBuilderPage() {
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
                                         className={`inline-flex items-center justify-center min-h-[44px] px-3 py-2 sm:px-4 sm:py-2.5 md:px-5 md:py-3 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base md:text-lg shadow-[0_3px_0_0] sm:shadow-[0_4px_0_0] active:shadow-[0_0px_0_0] active:translate-y-0.5 transition-colors origin-center touch-manipulation cursor-pointer ${isCorrect === false ? 'bg-rose-500 text-white shadow-rose-700 hover:bg-rose-400' :
-                                            'bg-white dark:bg-slate-800 text-slate-800 dark:text-white border border-slate-200/50 dark:border-slate-700 shadow-slate-200 dark:shadow-slate-950 hover:border-blue-400 dark:hover:border-blue-500'
+                                            'bg-white dark:bg-slate-800 text-slate-800 dark:text-white border border-slate-200/50 dark:border-slate-700 shadow-slate-200 dark:shadow-slate-950 hover:border-honey-400 dark:hover:border-honey-500'
                                             }`}>
                                         {token.text}
                                     </motion.button>
@@ -325,7 +325,7 @@ export default function SentenceBuilderPage() {
                                 <motion.button layout layoutId={`token-${token.id}`} key={token.id} onClick={() => handleWordClick(token, false)}
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
-                                    className="inline-flex items-center justify-center min-h-[44px] px-3 py-2 sm:px-4 sm:py-2.5 md:px-5 md:py-3 rounded-xl sm:rounded-2xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm sm:text-base md:text-lg border border-slate-200/80 dark:border-slate-700 shadow-[0_3px_0_0] sm:shadow-[0_4px_0_0] shadow-slate-200 dark:shadow-slate-950 active:shadow-[0_0px_0_0] active:translate-y-0.5 transition-colors hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer touch-manipulation">
+                                    className="inline-flex items-center justify-center min-h-[44px] px-3 py-2 sm:px-4 sm:py-2.5 md:px-5 md:py-3 rounded-xl sm:rounded-2xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm sm:text-base md:text-lg border border-slate-200/80 dark:border-slate-700 shadow-[0_3px_0_0] sm:shadow-[0_4px_0_0] shadow-slate-200 dark:shadow-slate-950 active:shadow-[0_0px_0_0] active:translate-y-0.5 transition-colors hover:border-honey-400 hover:text-honey-600 dark:hover:text-honey-400 cursor-pointer touch-manipulation">
                                     {token.text}
                                 </motion.button>
                             ))}
@@ -336,7 +336,7 @@ export default function SentenceBuilderPage() {
                     <div className="pt-4 sm:pt-6 border-t border-slate-100 dark:border-slate-800/80">
                         {isCorrect === null ? (
                             <button onClick={checkAnswer} disabled={selectedTokens.length === 0}
-                                className="w-full relative group overflow-hidden rounded-xl sm:rounded-2xl bg-blue-600 text-white font-bold text-base sm:text-xl py-4 sm:py-5 shadow-[0_4px_0_0] sm:shadow-[0_6px_0_0] shadow-blue-800 active:shadow-[0_0px_0_0] active:translate-y-1 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none disabled:translate-y-1 touch-manipulation">
+                                className="w-full relative group overflow-hidden rounded-xl sm:rounded-2xl bg-honey-600 text-white font-bold text-base sm:text-xl py-4 sm:py-5 shadow-[0_4px_0_0] sm:shadow-[0_6px_0_0] shadow-honey-800 active:shadow-[0_0px_0_0] active:translate-y-1 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none disabled:translate-y-1 touch-manipulation">
                                 <span className="relative z-10 font-poppins tracking-wide">Check Answer</span>
                                 <div className="absolute inset-0 h-full w-full bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-0"></div>
                             </button>

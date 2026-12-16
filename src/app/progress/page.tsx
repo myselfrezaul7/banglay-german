@@ -78,7 +78,7 @@ export default function ProgressPage() {
                     {/* Stats Grid */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 mb-6 sm:mb-8">
                         <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 shadow-lg hover:shadow-xl p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center transition-all hover:-translate-y-1">
-                            <div className="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400 mb-0.5 sm:mb-1">{totalWords}</div>
+                            <div className="text-2xl sm:text-3xl font-black text-honey-600 dark:text-honey-400 mb-0.5 sm:mb-1">{totalWords}</div>
                             <div className="text-[10px] sm:text-xs font-bold uppercase tracking-normal sm:tracking-widest text-slate-500 dark:text-slate-400">Total Words</div>
                         </div>
                         <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 shadow-lg hover:shadow-xl p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center transition-all hover:-translate-y-1">
@@ -99,7 +99,7 @@ export default function ProgressPage() {
                     <div className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 shadow-2xl p-4 sm:p-6 md:p-8 mb-6 sm:mb-8 rounded-2xl sm:rounded-[2rem]">
                         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
                             <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white font-poppins">Level Mastery</h3>
-                            <div className="px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50 text-xs font-bold rounded-full uppercase tracking-widest">
+                            <div className="px-3 py-1 bg-honey-50 dark:bg-honey-900/30 text-honey-700 dark:text-honey-300 border border-honey-200/50 dark:border-honey-800/50 text-xs font-bold rounded-full uppercase tracking-widest">
                                 CEFR Standard
                             </div>
                         </div>
@@ -141,14 +141,14 @@ export default function ProgressPage() {
                     </div>
 
                     {/* Getting Started */}
-                    <div className="bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-900/20 dark:to-blue-900/20 border border-indigo-100 dark:border-indigo-800/30 p-5 sm:p-8 rounded-2xl sm:rounded-[2rem] text-center mb-8 sm:mb-12 relative overflow-hidden">
+                    <div className="bg-gradient-to-br from-copper-50 to-honey-50 dark:from-copper-900/20 dark:to-honey-900/20 border border-copper-100 dark:border-copper-800/30 p-5 sm:p-8 rounded-2xl sm:rounded-[2rem] text-center mb-8 sm:mb-12 relative overflow-hidden">
                         <div className="absolute inset-0 bg-[url('/noise.png')] opacity-10 mix-blend-overlay pointer-events-none"></div>
                         <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-2 font-poppins">Ready to Learn?</h3>
                         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-6 sm:mb-8 max-w-sm mx-auto leading-relaxed">
                             Start with A1 vocabulary and work your way up!
                         </p>
                         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center relative z-10">
-                            <Link href="/vocabulary/a1" className="px-6 sm:px-8 py-3.5 sm:py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base shadow-lg shadow-blue-600/20 active:scale-95 transition-all">
+                            <Link href="/vocabulary/a1" className="px-6 sm:px-8 py-3.5 sm:py-4 bg-honey-600 hover:bg-honey-700 text-white rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base shadow-lg shadow-honey-600/20 active:scale-95 transition-all">
                                 Start with A1
                             </Link>
                             <Link href="/practice" className="px-6 sm:px-8 py-3.5 sm:py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base hover:bg-slate-50 dark:hover:bg-slate-700 active:scale-95 transition-all">

@@ -32,7 +32,7 @@ interface GlassIconButtonProps {
 const CSS_PRESS = 'transition-transform duration-150 active:scale-90 disabled:opacity-40 disabled:active:scale-100 touch-manipulation';
 
 const CLEAR_LOOK =
-    'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/10 bg-white/60 text-neutral-900 shadow-sm outline-none backdrop-blur-md focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed dark:border-white/15 dark:bg-white/10 dark:text-white';
+    'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/10 bg-white/60 text-neutral-900 shadow-sm outline-none backdrop-blur-md focus-visible:ring-2 focus-visible:ring-[#c47e2e] focus-visible:ring-offset-2 disabled:cursor-not-allowed dark:border-white/15 dark:bg-white/10 dark:text-white';
 
 const SIZES = {
     md: 'h-11 w-11 min-h-11 min-w-11',

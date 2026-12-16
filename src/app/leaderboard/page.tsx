@@ -82,7 +82,7 @@ export default function LeaderboardPage() {
                 </ScrollReveal>
 
                 {!currentUser && (
-                    <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-blue-600/10 to-indigo-600/10 border border-blue-200 dark:border-blue-800/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+                    <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-honey-600/10 to-copper-600/10 border border-honey-200 dark:border-honey-800/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
                         <div className="flex items-center gap-3">
                             <span className="text-2xl">🏆</span>
                             <div>
@@ -90,7 +90,7 @@ export default function LeaderboardPage() {
                                 <p className="text-xs text-slate-500 dark:text-slate-400">Sign in to sync your XP points and compete globally.</p>
                             </div>
                         </div>
-                        <Link href="/login" className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-md transition-all shrink-0 touch-manipulation">
+                        <Link href="/login" className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl bg-honey-600 hover:bg-honey-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-md transition-all shrink-0 touch-manipulation">
                             Sign In
                         </Link>
                     </div>

@@ -47,19 +47,19 @@ export default function HomePage() {
 
       {/* Hero Section: Split Layout with Dynamic Aesthetics */}
       <section className="relative px-4 sm:px-6 pt-6 sm:pt-16 md:pt-28 pb-12 sm:pb-16 md:pb-28 max-w-7xl mx-auto">
-        <div aria-hidden className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.20)_0%,rgba(59,130,246,0)_70%)] pointer-events-none"></div>
+        <div aria-hidden className="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(196,126,46,0.22)_0%,rgba(196,126,46,0)_70%)] pointer-events-none"></div>
         <div aria-hidden className="absolute top-40 left-0 -ml-20 w-72 h-72 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.20)_0%,rgba(16,185,129,0)_70%)] pointer-events-none"></div>
 
         <div className="max-w-4xl mx-auto relative z-10 text-center">
           {/* Central Text Content */}
           <div>
-            <div className="inline-flex items-center gap-2 mb-4 sm:mb-6 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-xs sm:text-sm font-bold tracking-wide border border-blue-200 dark:border-blue-800">
+            <div className="inline-flex items-center gap-2 mb-4 sm:mb-6 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-honey-100 dark:bg-honey-900/40 text-honey-700 dark:text-honey-300 text-xs sm:text-sm font-bold tracking-wide border border-honey-200 dark:border-honey-800">
               <Globe className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span>ফ্রিতে জার্মান শিখুন • Free German Course</span>
             </div>
             <h1 className="text-3xl sm:text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white mb-4 sm:mb-6 leading-[1.15] sm:leading-[1.1] tracking-tight font-display drop-shadow-sm">
               <TextReveal text="Master German" /> <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-honey-600 to-copper-400">
                 <TextReveal text="Effortlessly." delay={0.4} />
               </span>
             </h1>
@@ -71,12 +71,12 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center max-w-xs sm:max-w-none mx-auto">
                 <GlassButtonLink
                   href="/vocabulary/a1"
-                  className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] whitespace-nowrap px-6 sm:px-8 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl transition-colors hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 [&_svg]:size-[18px] [&_svg]:shrink-0"
+                  className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] whitespace-nowrap px-6 sm:px-8 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl transition-colors hover:bg-honey-600 dark:hover:bg-honey-500 dark:hover:text-white touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47e2e] focus-visible:ring-offset-2 [&_svg]:size-[18px] [&_svg]:shrink-0"
                   icon={<ArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden />}
                 >
                   <span className="font-bengali text-base sm:text-lg font-bold leading-relaxed tracking-normal py-1">A1 শুরু করুন</span>
                 </GlassButtonLink>
-                <Link href="/practice" className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md text-slate-900 dark:text-white border-2 border-slate-200 dark:border-slate-800 rounded-2xl font-bold text-base sm:text-lg hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:border-blue-500/50 transition-all hover:scale-105 active:scale-95">
+                <Link href="/practice" className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md text-slate-900 dark:text-white border-2 border-slate-200 dark:border-slate-800 rounded-2xl font-bold text-base sm:text-lg hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:border-honey-500/50 transition-all hover:scale-105 active:scale-95">
                   <Zap className="w-5 h-5 text-orange-500" />
                   <span>কুইজ দিন</span>
                 </Link>
@@ -124,7 +124,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="flex flex-col md:flex-row items-center md:items-start gap-1.5 sm:gap-3 text-center md:text-left w-full md:w-auto justify-center">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-sm border border-blue-200 dark:border-blue-800/50"><Award className="w-4 h-4 sm:w-6 sm:h-6" /></div>
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-honey-100 dark:bg-honey-900/30 flex items-center justify-center text-honey-600 dark:text-honey-400 shadow-sm border border-honey-200 dark:border-honey-800/50"><Award className="w-4 h-4 sm:w-6 sm:h-6" /></div>
                   <div>
                     <div className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white">A1-B2</div>
                     <div className="text-[9px] sm:text-xs md:text-sm text-slate-500 dark:text-slate-400 font-bold tracking-wider sm:tracking-widest uppercase">Levels</div>
@@ -194,7 +194,7 @@ export default function HomePage() {
                           e.stopPropagation();
                           if (wordOfDay) speakWord(wordOfDay.german);
                         }}
-                        className="flex-1 flex items-center justify-center gap-2 py-3 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-xl font-semibold hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors active:scale-[0.98] min-h-[44px] touch-manipulation"
+                        className="flex-1 flex items-center justify-center gap-2 py-3 bg-honey-50 dark:bg-honey-900/20 text-honey-600 dark:text-honey-400 rounded-xl font-semibold hover:bg-honey-100 dark:hover:bg-honey-900/40 transition-colors active:scale-[0.98] min-h-[44px] touch-manipulation"
                       >
                         <Volume2 className="w-5 h-5" /> <span>Listen</span>
                       </button>
@@ -207,7 +207,7 @@ export default function HomePage() {
                         className={`flex items-center justify-center w-12 h-12 rounded-xl transition-colors active:scale-95 touch-manipulation min-w-[44px] min-h-[44px] ${
                           wordOfDay && user?.favorites?.includes(wordOfDay.id)
                             ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-500 border border-amber-300 dark:border-amber-700'
-                            : 'bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-blue-500'
+                            : 'bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-honey-500'
                         }`}
                       >
                         <Bookmark className={`w-5 h-5 ${wordOfDay && user?.favorites?.includes(wordOfDay.id) ? 'fill-amber-500' : ''}`} />
@@ -222,19 +222,19 @@ export default function HomePage() {
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.3 }}
                     onClick={() => setIsWordFlipped(false)}
-                    className="absolute inset-[6px] bg-gradient-to-br from-blue-600 to-teal-500 rounded-[18px] sm:rounded-[34px] p-5 sm:p-8 flex flex-col items-center justify-center text-center text-white cursor-pointer"
+                    className="absolute inset-[6px] bg-gradient-to-br from-honey-600 to-copper-500 rounded-[18px] sm:rounded-[34px] p-5 sm:p-8 flex flex-col items-center justify-center text-center text-white cursor-pointer"
                   >
                     <div className="bg-white/20 p-3 sm:p-4 rounded-full mb-4 sm:mb-6 backdrop-blur-sm">
                       <PlayCircle className="w-10 h-10 sm:w-12 sm:h-12 text-white" />
                     </div>
                     <h3 className="text-2xl sm:text-3xl font-bold mb-2 sm:mb-4 font-poppins">Practice Makes Perfect</h3>
-                    <p className="text-blue-50 mb-6 sm:mb-8 max-w-[250px] text-sm sm:text-base leading-relaxed">Hear the native pronunciation and practice speaking out loud.</p>
+                    <p className="text-honey-50 mb-6 sm:mb-8 max-w-[250px] text-sm sm:text-base leading-relaxed">Hear the native pronunciation and practice speaking out loud.</p>
                     <button 
                         onClick={(e) => {
                           e.stopPropagation();
                           setIsWordFlipped(false);
                         }} 
-                        className="px-6 py-3 bg-white text-blue-600 rounded-xl font-bold hover:bg-blue-50 transition-colors shadow-lg active:scale-95 touch-manipulation"
+                        className="px-6 py-3 bg-white text-honey-600 rounded-xl font-bold hover:bg-honey-50 transition-colors shadow-lg active:scale-95 touch-manipulation"
                     >
                       Back to Word
                     </button>
@@ -249,11 +249,11 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               {/* Sentence Builder */}
-              <SpotlightCard href="/sentence-builder" activeColor="rgba(59, 130, 246, 0.15)">
+              <SpotlightCard href="/sentence-builder" activeColor="rgba(196, 126, 46, 0.16)">
                 <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
-                  <Puzzle className="w-24 h-24 text-blue-500 transform rotate-12 group-hover:rotate-0 transition-transform duration-500" />
+                  <Puzzle className="w-24 h-24 text-honey-500 transform rotate-12 group-hover:rotate-0 transition-transform duration-500" />
                 </div>
-                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-blue-100 dark:bg-blue-900/50 rounded-2xl flex items-center justify-center text-blue-600 dark:text-blue-400 mb-4 sm:mb-6 group-hover:scale-110 transition-transform relative z-10 shadow-sm"><Puzzle className="w-6 h-6 sm:w-7 sm:h-7" /></div>
+                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-honey-100 dark:bg-honey-900/50 rounded-2xl flex items-center justify-center text-honey-600 dark:text-honey-400 mb-4 sm:mb-6 group-hover:scale-110 transition-transform relative z-10 shadow-sm"><Puzzle className="w-6 h-6 sm:w-7 sm:h-7" /></div>
                 <h3 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-2 relative z-10">Sentence Builder</h3>
                 <p className="text-slate-500 dark:text-slate-400 leading-relaxed relative z-10 max-w-[220px] text-sm sm:text-base">Practice grammar interactively by arranging blocks.</p>
               </SpotlightCard>
@@ -273,7 +273,7 @@ export default function HomePage() {
             <div className="bg-white dark:bg-slate-900 rounded-3xl sm:rounded-[2rem] p-5 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/20 dark:shadow-none flex-1">
               <div className="flex items-center justify-between mb-6 sm:mb-8">
                 <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white font-poppins">Language Levels</h3>
-                <span className="text-xs sm:text-sm font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 px-3 py-1 rounded-full">CEFR Standard</span>
+                <span className="text-xs sm:text-sm font-semibold text-honey-600 dark:text-honey-400 bg-honey-50 dark:bg-honey-900/30 px-3 py-1 rounded-full">CEFR Standard</span>
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -328,9 +328,9 @@ export default function HomePage() {
         <div className="max-w-4xl mx-auto px-6 relative z-10">
           <h2 className="text-4xl md:text-5xl font-extrabold mb-8 font-display text-slate-900 dark:text-white drop-shadow-sm">Ready to start your journey?</h2>
           <p className="text-xl text-slate-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">Join thousands of learners mastering German with our simplified, dual-language approach. No hidden fees, ever.</p>
-          <Link href="/login" className="group relative inline-flex items-center justify-center px-10 py-5 bg-blue-600 text-white rounded-2xl font-bold text-xl overflow-hidden shadow-2xl shadow-blue-600/30 hover:scale-105 active:scale-95 transition-all">
+          <Link href="/login" className="group relative inline-flex items-center justify-center px-10 py-5 bg-honey-600 text-white rounded-2xl font-bold text-xl overflow-hidden shadow-2xl shadow-honey-600/30 hover:scale-105 active:scale-95 transition-all">
             <span className="relative z-10">Create Free Account</span>
-            <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-blue-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"></div>
+            <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-honey-600 to-copper-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"></div>
           </Link>
         </div>
       </section>

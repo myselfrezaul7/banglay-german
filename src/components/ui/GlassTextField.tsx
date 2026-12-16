@@ -30,7 +30,7 @@ interface GlassTextFieldProps {
 }
 
 const FALLBACK_INPUT =
-    'w-full min-h-[48px] rounded-full border border-black/10 bg-white/70 px-5 text-base text-neutral-900 shadow-sm backdrop-blur-md outline-none transition-colors placeholder:text-sm placeholder:text-slate-400 hover:bg-white/80 focus:bg-white/90 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-white/15 dark:bg-neutral-900/70 dark:text-white dark:placeholder:text-slate-500 dark:hover:bg-neutral-900/80 dark:focus:bg-neutral-900/90';
+    'w-full min-h-[48px] rounded-full border border-black/10 bg-white/70 px-5 text-base text-neutral-900 shadow-sm backdrop-blur-md outline-none transition-colors placeholder:text-sm placeholder:text-slate-400 hover:bg-white/80 focus:bg-white/90 focus:border-honey-500 focus:ring-2 focus:ring-honey-500/20 dark:border-white/15 dark:bg-neutral-900/70 dark:text-white dark:placeholder:text-slate-500 dark:hover:bg-neutral-900/80 dark:focus:bg-neutral-900/90';
 
 export default function GlassTextField({
     type = 'text',

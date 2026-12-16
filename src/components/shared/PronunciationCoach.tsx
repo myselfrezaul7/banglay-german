@@ -158,7 +158,7 @@ export default function PronunciationCoach({ targetText, onSuccess }: Pronunciat
                 <button
                     onClick={speakReference}
                     disabled={isPlayingAudio}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50 font-bold text-sm transition-colors min-h-[44px] touch-manipulation active:scale-95"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-honey-50 dark:bg-honey-900/30 text-honey-600 dark:text-honey-400 hover:bg-honey-100 dark:hover:bg-honey-900/50 font-bold text-sm transition-colors min-h-[44px] touch-manipulation active:scale-95"
                     title="Listen to native German pronunciation"
                     aria-label="Listen reference pronunciation"
                 >
@@ -202,7 +202,7 @@ export default function PronunciationCoach({ targetText, onSuccess }: Pronunciat
                     disabled={isListening}
                     className={`relative flex items-center justify-center gap-3 px-6 sm:px-8 py-4 sm:py-5 rounded-2xl sm:rounded-[2rem] font-bold text-base sm:text-xl transition-all shadow-lg active:scale-95 min-w-[180px] sm:min-w-[200px] min-h-[48px] overflow-hidden touch-manipulation ${isListening
                             ? 'bg-rose-500 text-white shadow-rose-500/30'
-                            : 'bg-blue-600 hover:bg-blue-700 text-white shadow-blue-600/30 hover:shadow-blue-600/40'
+                            : 'bg-honey-600 hover:bg-honey-700 text-white shadow-honey-600/30 hover:shadow-honey-600/40'
                         }`}
                 >
                     {isListening && (

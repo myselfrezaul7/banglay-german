@@ -10,9 +10,9 @@ import GlassFrame from '@/components/ui/GlassFrame';
 
 const achievementsData = [
     { id: 'first-login', name: 'Welcome!', icon: '🎉', desc: 'Created your account', color: 'bg-emerald-500' },
-    { id: 'first-word', name: 'First Step', icon: '📚', desc: 'Learned your first word', color: 'bg-blue-500' },
+    { id: 'first-word', name: 'First Step', icon: '📚', desc: 'Learned your first word', color: 'bg-honey-500' },
     { id: 'ten-words', name: 'Getting Started', icon: '🌱', desc: 'Learned 10 words', color: 'bg-teal-500' },
-    { id: 'fifty-words', name: 'Vocab Builder', icon: '📖', desc: 'Learned 50 words', color: 'bg-indigo-500' },
+    { id: 'fifty-words', name: 'Vocab Builder', icon: '📖', desc: 'Learned 50 words', color: 'bg-copper-500' },
     { id: 'hundred-words', name: 'Word Master', icon: '🏆', desc: 'Learned 100 words', color: 'bg-purple-500' },
     { id: 'first-quiz', name: 'Quiz Taker', icon: '🎯', desc: 'Completed your first quiz', color: 'bg-orange-500' },
     { id: 'perfect-quiz', name: 'Perfect Score', icon: '⭐', desc: 'Got 100% on a quiz', color: 'bg-yellow-400' },
@@ -37,13 +37,13 @@ export default function ProfilePage() {
         return (
             <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pb-24 transition-colors duration-500 relative flex flex-col items-center justify-center p-6 text-center overflow-x-hidden">
                 {/* Ambient Background Glows */}
-                <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-                <div className="absolute bottom-1/4 left-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+                <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-honey-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+                <div className="absolute bottom-1/4 left-0 w-[500px] h-[500px] bg-copper-500/10 rounded-full blur-[120px] pointer-events-none"></div>
 
                 <ScrollReveal direction="up" className="relative z-10 max-w-lg w-full flex flex-col items-center">
                     <GlassFrame className="glass-panel relative p-10 md:p-14 rounded-[3rem] w-full">
-                        <div className="w-24 h-24 bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-900/40 dark:to-indigo-900/40 mx-auto rounded-[2rem] flex items-center justify-center mb-8 border-4 border-white dark:border-slate-800 shadow-xl transform rotate-3 hover:rotate-12 transition-transform">
-                            <Crown className="w-12 h-12 text-blue-600 dark:text-blue-400" />
+                        <div className="w-24 h-24 bg-gradient-to-br from-honey-100 to-copper-100 dark:from-honey-900/40 dark:to-copper-900/40 mx-auto rounded-[2rem] flex items-center justify-center mb-8 border-4 border-white dark:border-slate-800 shadow-xl transform rotate-3 hover:rotate-12 transition-transform">
+                            <Crown className="w-12 h-12 text-honey-600 dark:text-honey-400" />
                         </div>
                         <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white font-display mb-4 tracking-tight drop-shadow-sm">
                             Your Learning Hub
@@ -72,14 +72,14 @@ export default function ProfilePage() {
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-opacity duration-500 relative overflow-x-hidden">
 
             {/* Ambient Background Glows */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-            <div className="absolute top-40 left-0 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-copper-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div className="absolute top-40 left-0 w-[400px] h-[400px] bg-honey-500/10 rounded-full blur-[100px] pointer-events-none"></div>
 
             <div className="max-w-5xl mx-auto px-3 sm:px-6 pt-4 sm:pt-16 md:pt-28 pb-8 sm:pb-12 relative z-10">
 
                 {/* Hero Profile Card */}
                 <ScrollReveal direction="up">
-                    <GlassFrame className="glass-panel rounded-2xl sm:rounded-[3rem] p-5 sm:p-8 md:p-12 shadow-indigo-900/5 mb-6 sm:mb-8 relative">
+                    <GlassFrame className="glass-panel rounded-2xl sm:rounded-[3rem] p-5 sm:p-8 md:p-12 shadow-copper-900/5 mb-6 sm:mb-8 relative">
                         <div className="flex flex-col md:flex-row items-center gap-6 sm:gap-8 md:gap-12">
 
                             {/* Avatar with Circular SVG Progress Ring */}
@@ -95,7 +95,7 @@ export default function ProfilePage() {
                                         cy="80"
                                     />
                                     <circle
-                                        className="text-blue-500 drop-shadow-[0_0_8px_rgba(59,130,246,0.6)] transition-all duration-1000 ease-out"
+                                        className="text-honey-500 drop-shadow-[0_0_8px_rgba(196,126,46,0.6)] transition-all duration-1000 ease-out"
                                         strokeWidth="8"
                                         strokeDasharray={465}
                                         strokeDashoffset={465 - (465 * xpProgress) / 100}
@@ -108,7 +108,7 @@ export default function ProfilePage() {
                                     />
                                 </svg>
                                 <div className="absolute inset-0 flex items-center justify-center p-3 sm:p-4">
-                                    <div className="w-full h-full rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-3xl sm:text-5xl font-black text-white shadow-inner">
+                                    <div className="w-full h-full rounded-full bg-gradient-to-br from-honey-500 to-copper-600 flex items-center justify-center text-3xl sm:text-5xl font-black text-white shadow-inner">
                                         {(user.name || 'User').charAt(0).toUpperCase()}
                                     </div>
                                 </div>
@@ -149,7 +149,7 @@ export default function ProfilePage() {
                                 <span>{xpToNext} XP to Level {user.level + 1}</span>
                             </div>
                             <div className="h-3 sm:h-4 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden border border-slate-200 dark:border-slate-700">
-                                <div className="h-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-1000 ease-out relative" style={{ width: `${Math.max(xpProgress, 5)}%` }}>
+                                <div className="h-full bg-gradient-to-r from-honey-500 to-copper-500 transition-all duration-1000 ease-out relative" style={{ width: `${Math.max(xpProgress, 5)}%` }}>
                                     <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
                                 </div>
                             </div>
@@ -161,7 +161,7 @@ export default function ProfilePage() {
                 <ScrollReveal direction="up" delay={0.1}>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6 mb-8 sm:mb-12">
                         <GlassFrame className="glass-panel relative p-3.5 sm:p-6 rounded-xl sm:rounded-[2rem] text-center hover:-translate-y-1 transition-transform">
-                            <div className="w-9 h-9 sm:w-12 sm:h-12 mx-auto bg-blue-100 dark:bg-blue-900/40 rounded-lg sm:rounded-[1rem] flex items-center justify-center text-blue-600 dark:text-blue-400 mb-2.5 sm:mb-4">
+                            <div className="w-9 h-9 sm:w-12 sm:h-12 mx-auto bg-honey-100 dark:bg-honey-900/40 rounded-lg sm:rounded-[1rem] flex items-center justify-center text-honey-600 dark:text-honey-400 mb-2.5 sm:mb-4">
                                 <BookOpen className="w-4 h-4 sm:w-6 sm:h-6" />
                             </div>
                             <div className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-0.5 sm:mb-1">{(user.learnedWords || []).length}</div>
@@ -234,7 +234,7 @@ export default function ProfilePage() {
 
                 {/* Quick Actions Panel */}
                 <ScrollReveal direction="up" delay={0.3}>
-                    <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-[3rem] p-8 md:p-12 text-white shadow-2xl shadow-blue-900/20 relative overflow-hidden">
+                    <div className="bg-gradient-to-br from-honey-600 to-copper-700 rounded-[3rem] p-8 md:p-12 text-white shadow-2xl shadow-honey-900/20 relative overflow-hidden">
                         <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 mix-blend-overlay pointer-events-none"></div>
                         <div className="absolute -right-20 -top-20 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -245,7 +245,7 @@ export default function ProfilePage() {
                                 <BookOpen className="w-6 h-6 group-hover:scale-110 transition-transform" />
                                 <span>Library</span>
                             </Link>
-                            <Link href="/practice" className="flex-1 bg-white hover:bg-slate-50 text-indigo-700 rounded-2xl p-6 font-bold text-lg shadow-[0_4px_0_0_rgba(255,255,255,0.3)] active:shadow-[0_0px_0_0_rgba(255,255,255,0.3)] active:translate-y-1 transition-all flex items-center justify-center gap-3">
+                            <Link href="/practice" className="flex-1 bg-white hover:bg-slate-50 text-copper-700 rounded-2xl p-6 font-bold text-lg shadow-[0_4px_0_0_rgba(255,255,255,0.3)] active:shadow-[0_0px_0_0_rgba(255,255,255,0.3)] active:translate-y-1 transition-all flex items-center justify-center gap-3">
                                 <Target className="w-6 h-6" />
                                 <span>Speed Quiz</span>
                             </Link>

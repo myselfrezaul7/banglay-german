@@ -218,16 +218,16 @@ export default function GrammarPage() {
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-opacity duration-500 relative overflow-x-hidden">
 
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-            <div className="absolute top-40 left-0 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-copper-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div className="absolute top-40 left-0 w-[400px] h-[400px] bg-honey-500/10 rounded-full blur-[100px] pointer-events-none"></div>
 
             <section className="relative pt-6 sm:pt-16 md:pt-24 pb-6 sm:pb-12 md:pb-16 z-10 px-4 sm:px-6 max-w-5xl mx-auto text-center">
-                <div className="inline-flex items-center justify-center gap-2 mb-3 sm:mb-6 px-3.5 py-1.5 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-xs font-bold tracking-widest uppercase border border-indigo-200 dark:border-indigo-800/50 shadow-sm">
+                <div className="inline-flex items-center justify-center gap-2 mb-3 sm:mb-6 px-3.5 py-1.5 bg-copper-100 dark:bg-copper-900/30 text-copper-700 dark:text-copper-300 rounded-full text-xs font-bold tracking-widest uppercase border border-copper-200 dark:border-copper-800/50 shadow-sm">
                     <BookOpen className="w-4 h-4" />
                     Interactive Guide
                 </div>
                 <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white font-display mb-3 sm:mb-6">
-                    Master German <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">Grammar</span>
+                    Master German <span className="text-transparent bg-clip-text bg-gradient-to-r from-honey-600 to-copper-500">Grammar</span>
                 </h1>
                 <p className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-1.5 sm:mb-2 leading-relaxed">
                     Visual guides to simplify the structure of the language.
@@ -279,7 +279,7 @@ export default function GrammarPage() {
                                                 {guide.level.toUpperCase()}
                                             </span>
                                         </div>
-                                        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 dark:text-white font-poppins group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-tight">
+                                        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 dark:text-white font-poppins group-hover:text-honey-600 dark:group-hover:text-honey-400 transition-colors leading-tight">
                                             {guide.title}
                                         </h2>
                                         <p className="font-bengali text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
@@ -312,16 +312,16 @@ export default function GrammarPage() {
                                                 </p>
 
                                                 {guide.structure && (
-                                                    <div className="mb-6 sm:mb-8 relative overflow-hidden rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-indigo-100 dark:border-indigo-800/50 bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-900/20 dark:to-blue-900/10">
+                                                    <div className="mb-6 sm:mb-8 relative overflow-hidden rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-copper-100 dark:border-copper-800/50 bg-gradient-to-br from-copper-50 to-honey-50 dark:from-copper-900/20 dark:to-honey-900/10">
                                                         <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
-                                                            <Sparkles className="w-12 h-12 sm:w-16 sm:h-16 text-indigo-500" />
+                                                            <Sparkles className="w-12 h-12 sm:w-16 sm:h-16 text-copper-500" />
                                                         </div>
-                                                        <div className="flex items-center gap-2 text-[11px] sm:text-xs uppercase font-bold text-indigo-600 dark:text-indigo-400 tracking-widest mb-2 sm:mb-3">
+                                                        <div className="flex items-center gap-2 text-[11px] sm:text-xs uppercase font-bold text-copper-600 dark:text-copper-400 tracking-widest mb-2 sm:mb-3">
                                                             <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                                                             Formula
                                                         </div>
                                                         <div className="overflow-x-auto scrollbar-hide pb-1 sm:pb-2">
-                                                            <code className="text-sm sm:text-lg md:text-2xl font-mono font-bold text-indigo-900 dark:text-indigo-200 whitespace-nowrap">
+                                                            <code className="text-sm sm:text-lg md:text-2xl font-mono font-bold text-copper-900 dark:text-copper-200 whitespace-nowrap">
                                                                 {guide.structure}
                                                             </code>
                                                         </div>
@@ -360,14 +360,14 @@ export default function GrammarPage() {
                                                     <div className="text-[11px] sm:text-xs uppercase font-bold text-slate-400 tracking-widest mb-3 sm:mb-4">Examples in context</div>
                                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                                                         {guide.examples.map((ex, i) => (
-                                                            <div key={i} className="group p-3.5 sm:p-4 md:p-5 rounded-xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors shadow-sm relative">
+                                                            <div key={i} className="group p-3.5 sm:p-4 md:p-5 rounded-xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-honey-300 dark:hover:border-honey-700 transition-colors shadow-sm relative">
                                                                 <div className="flex items-start justify-between gap-2 mb-1.5 sm:mb-2">
-                                                                    <div className="font-bold text-sm sm:text-base md:text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors break-words">
+                                                                    <div className="font-bold text-sm sm:text-base md:text-lg text-slate-900 dark:text-white group-hover:text-honey-600 dark:group-hover:text-honey-400 transition-colors break-words">
                                                                         &ldquo;{ex.german}&rdquo;
                                                                     </div>
                                                                     <button
                                                                         onClick={(e) => speakExample(ex.german, e)}
-                                                                        className="p-2 rounded-lg sm:rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-900/30 text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0 touch-manipulation min-w-[36px] min-h-[36px] flex items-center justify-center"
+                                                                        className="p-2 rounded-lg sm:rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-honey-50 dark:hover:bg-honey-900/30 text-slate-500 hover:text-honey-600 dark:hover:text-honey-400 transition-colors shrink-0 touch-manipulation min-w-[36px] min-h-[36px] flex items-center justify-center"
                                                                         title="Listen pronunciation"
                                                                         aria-label="Listen German pronunciation"
                                                                     >

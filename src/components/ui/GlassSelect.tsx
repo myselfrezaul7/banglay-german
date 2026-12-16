@@ -37,7 +37,7 @@ export interface GlassSelectProps {
 }
 
 const SELECT_LOOK =
-    'h-12 w-full cursor-pointer appearance-none rounded-full border border-black/10 bg-white/60 pr-10 pl-5 text-base font-medium text-neutral-900 shadow-sm outline-none backdrop-blur-md transition-colors select-none touch-manipulation hover:bg-white/80 focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/15';
+    'h-12 w-full cursor-pointer appearance-none rounded-full border border-black/10 bg-white/60 pr-10 pl-5 text-base font-medium text-neutral-900 shadow-sm outline-none backdrop-blur-md transition-colors select-none touch-manipulation hover:bg-white/80 focus-visible:ring-2 focus-visible:ring-[#c47e2e] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/15';
 
 function FallbackSelect({
     label,

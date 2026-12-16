@@ -40,7 +40,7 @@ const TRACK =
     'relative isolate inline-flex items-center gap-1 rounded-full bg-black/[0.05] p-1 dark:bg-white/[0.08]';
 
 const ITEM =
-    'relative inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none touch-manipulation focus-visible:ring-2 focus-visible:ring-[#3291FF] [&_svg]:size-4 [&_svg]:shrink-0';
+    'relative inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-200 outline-none select-none touch-manipulation focus-visible:ring-2 focus-visible:ring-[#c47e2e] [&_svg]:size-4 [&_svg]:shrink-0';
 
 export default function GlassSegmentedControl<T extends string>({
     options,

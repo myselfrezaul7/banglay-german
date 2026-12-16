@@ -29,7 +29,7 @@ export default function Error({
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <button
                             onClick={() => reset()}
-                            className="px-6 py-3 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors hover-lift"
+                            className="px-6 py-3 rounded-xl bg-honey-600 text-white font-bold hover:bg-honey-700 transition-colors hover-lift"
                         >
                             আবার চেষ্টা করুন
                         </button>

@@ -4,8 +4,8 @@
     "description": "Learn German vocabulary and grammar with Bangla translations.",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#f8fafc",
-    "theme_color": "#2563eb",
+    "background_color": "#fbf7f0",
+    "theme_color": "#fbf7f0",
     "icons": [
         {
             "src": "/logo.png",

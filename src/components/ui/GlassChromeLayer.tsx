@@ -37,7 +37,7 @@ const CHROME_OPTICS: GlassOptics = {
     light: 0,
     cursorLight: false,
     dark: {
-        tintColor: '#282828',
+        tintColor: '#2a211b',
         tint: 0.62,
         borderColor: '#ffffff',
         borderAlpha: 0.45,

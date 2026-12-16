@@ -134,7 +134,7 @@ export default function PracticePage() {
                                 angle: 60,
                                 spread: 50,
                                 origin: { x: 0, y: 0.7 },
-                                colors: ['#3b82f6', '#10b981', '#f59e0b'],
+                                colors: ['#d89b48', '#10b981', '#f59e0b'],
                                 disableForReducedMotion: true,
                             });
                             confetti({
@@ -142,7 +142,7 @@ export default function PracticePage() {
                                 angle: 120,
                                 spread: 50,
                                 origin: { x: 1, y: 0.7 },
-                                colors: ['#3b82f6', '#10b981', '#f59e0b'],
+                                colors: ['#d89b48', '#10b981', '#f59e0b'],
                                 disableForReducedMotion: true,
                             });
 
@@ -258,7 +258,7 @@ export default function PracticePage() {
 
             {/* Ambient Background Glows */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-honey-500/10 rounded-full blur-[100px] pointer-events-none"></div>
 
             {!quizStarted && !quizComplete && (
                 <section className="relative pt-6 sm:pt-16 pb-8 sm:pb-12 text-center max-w-4xl mx-auto px-4 sm:px-6 z-10">
@@ -282,7 +282,7 @@ export default function PracticePage() {
                             {/* Level Selection */}
                             <div className="mb-6 sm:mb-10">
                                 <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
-                                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-sm">1</div>
+                                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-honey-100 dark:bg-honey-900/50 flex items-center justify-center text-honey-600 dark:text-honey-400 font-bold text-sm">1</div>
                                     <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white font-poppins">Select Level</h3>
                                 </div>
                                 <div className="flex overflow-x-auto pb-2 scrollbar-hide">
@@ -356,7 +356,7 @@ export default function PracticePage() {
                             {/* Start Quiz Action */}
                             <GlassButtonAction
                                 onClick={startQuiz}
-                                className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white touch-manipulation [&_svg]:size-5 [&_svg]:shrink-0"
+                                className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-2xl bg-honey-600 hover:bg-honey-500 text-white touch-manipulation [&_svg]:size-5 [&_svg]:shrink-0"
                                 icon={<ArrowRight aria-hidden />}
                             >
                                 <span className="text-base sm:text-lg font-bold">Start Challenge</span>
@@ -412,7 +412,7 @@ export default function PracticePage() {
                                     onClick={startQuiz}
                                     icon={<RefreshCcw aria-hidden />}
                                     iconPosition="start"
-                                    className="flex-1 min-h-[52px] inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white touch-manipulation [&_svg]:size-5 [&_svg]:shrink-0"
+                                    className="flex-1 min-h-[52px] inline-flex items-center justify-center gap-2 rounded-2xl bg-honey-600 hover:bg-honey-500 text-white touch-manipulation [&_svg]:size-5 [&_svg]:shrink-0"
                                 >
                                     <span className="text-lg font-bold">Play Again</span>
                                 </GlassButtonAction>
@@ -439,7 +439,7 @@ export default function PracticePage() {
                             {/* Animated Progress Bar */}
                             <div className="flex-1 max-w-[120px] sm:max-w-[200px] mx-2 sm:mx-4">
                                 <div className="h-2 sm:h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                                    <div className="h-full bg-gradient-to-r from-blue-500 to-teal-400 rounded-full transition-all duration-300 ease-out" style={{ width: `${((currentQuestion + 1) / (questions.length || quizLength)) * 100}%` }}></div>
+                                    <div className="h-full bg-gradient-to-r from-honey-500 to-copper-400 rounded-full transition-all duration-300 ease-out" style={{ width: `${((currentQuestion + 1) / (questions.length || quizLength)) * 100}%` }}></div>
                                 </div>
                             </div>
 
@@ -527,7 +527,7 @@ export default function PracticePage() {
                                                     btnClass += "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-600 shadow-none opacity-50";
                                                 }
                                             } else {
-                                                btnClass += "bg-white dark:bg-slate-800 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-slate-200 dark:shadow-slate-950 active:shadow-[0_0px_0_0] active:translate-y-1 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400";
+                                                btnClass += "bg-white dark:bg-slate-800 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-slate-200 dark:shadow-slate-950 active:shadow-[0_0px_0_0] active:translate-y-1 hover:border-honey-400 hover:text-honey-600 dark:hover:text-honey-400";
                                             }
 
                                             return (
