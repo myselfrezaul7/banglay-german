@@ -24,14 +24,14 @@ Live file listing and build metrics are in `docs/context/repo-map.generated.md`:
 Special Next.js files: `src/app/error.tsx`, `src/app/loading.tsx`, `src/app/not-found.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`, `public/manifest.json`.
 
 ## Root Layout Shell & Fonts (`src/app/layout.tsx`)
-- Loads Google Fonts with CSS variables: `Inter` (`--font-inter`), `Poppins` (`--font-poppins`), and `Noto_Sans_Bengali` (`--font-bengali`).
-- Wraps `{children}` in `<AuthProvider>` (`JsonLd` Organization & WebSite, `Header`, `<main>`, `<Footer />` visible at `md:block`, and mobile `BottomNav`).
-- `<main>` provides `pt-20 md:pt-24 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-0` so pages do not collide with `Header` or `BottomNav`.
+- Loads Google Fonts with CSS variables: `Inter` (`--font-inter`), `Poppins` (`--font-poppins`), `Noto_Sans_Bengali` (`--font-bengali`), and `Bricolage_Grotesque` (`--font-display` for big headlines).
+- Inline `<head>` script applies the saved `theme` before paint; `ThemeProvider` wraps `<MotionConfig reducedMotion="user">` → `<AuthProvider>` → `JsonLd` Organization & WebSite, `Header`, `<main>`, `<Footer />` (`hidden lg:block`), and mobile `BottomNav`.
+- `<main>` provides `min-h-screen pt-20 md:pt-24 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0` so pages do not collide with `Header` or `BottomNav`.
 
 ## Styling System (`src/app/globals.css`)
-- **Tailwind CSS v4 (`@import "tailwindcss";`)**: CSS-first configuration; dark mode uses `@variant dark (&:where(.dark, .dark *));` toggled via `.dark` class on `<html>`.
+- **Tailwind CSS v4 (`@import "tailwindcss";`)**: CSS-first configuration; dark mode uses `@variant dark (&:where(.dark, .dark *));` toggled via `.dark` class on `<html>` by `ThemeProvider`/`MagicThemeToggle`. Warm `@theme` overrides remap `slate-*` to ivory/espresso tones and replace blue/indigo with `honey-*`/`copper-*`; primary CTA tokens are `--glass-primary-bg/-hover/-fg/-shadow`; focus rings are `#c47e2e`.
 - **Custom `@utility` helpers:** `scrollbar-hide`, `pb-safe`, `pt-safe`.
-- **Glass & surface classes:** `.glass-card`, `.glass-ios-premium`, `.glass-panel`, `.clean-card`, `.btn-primary`, `.btn-secondary`.
+- **Glass & surface classes:** `.glass-card`, `.glass-ios-premium`, `.glass-panel`, `.glass-control`, `.glass-control-primary`, `.glass-icon-control`, `.glass-chip`, `.clean-card`, `.btn-primary`, `.btn-secondary`; portaled `GlassSelect` options get a 44px touch floor via the unlayered `[data-glass-popup] [role="option"]` rule.
 - **Motion safety:** Animation classes sit inside `@media (prefers-reduced-motion: no-preference)`, paired with a `prefers-reduced-motion: reduce` fallback.
 
 ## SEO & Security Headers

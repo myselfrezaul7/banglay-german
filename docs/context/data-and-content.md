@@ -1,4 +1,4 @@
-<!-- tracked-sources: src/types/index.ts, src/data/vocabulary/index.ts, src/data/sentences.ts, src/data/sentence-challenges.ts, src/app/grammar/page.tsx, src/app/practice/page.tsx, src/app/sentence-builder/page.tsx, src/app/profile/page.tsx -->
+<!-- tracked-sources: src/types/index.ts, src/data/vocabulary/index.ts, src/data/sentences.ts, src/data/sentence-challenges.ts, src/lib/search-index.ts, src/components/shared/SearchParamSync.tsx, src/app/grammar/page.tsx, src/app/practice/page.tsx, src/app/sentence-builder/page.tsx, src/app/profile/page.tsx -->
 # Data, Curriculum & Gamification Reference
 
 Exact live counts of vocabulary entries, sentences, challenges, and grammar guides live in `docs/context/repo-map.generated.md` (updated via `npm run docs:sync`).
@@ -13,10 +13,14 @@ Exact live counts of vocabulary entries, sentences, challenges, and grammar guid
 
 ## Datasets & Consumption
 - `src/data/vocabulary/a1.ts`, `a2.ts`, `b1.ts`, `b2.ts` are aggregated in `src/data/vocabulary/index.ts` (`allWords`, `getWordsByLevel`, `getWordsByCategory`, `searchWords`, `getAllCategories`).
-- `src/app/vocabulary/[level]/page.tsx` filters words locally by `selectedCategory` and substring match against `german`, `english`, and `bangla`.
+- `src/app/vocabulary/[level]/page.tsx` filters words locally by the category `GlassSelect` (`all` ↔ `null`) and substring match against `german`, `english`, and `bangla`.
 - `src/app/practice/page.tsx` builds randomized quizzes (`de-to-en`, `en-to-de`, `de-to-bn`, `bn-to-de`, and `speaking` via `PronunciationCoach`) directly from `filteredWords` (`allWords` fallback for distractors).
 - `src/app/sentences/page.tsx` renders `sentences` with expandable word breakdowns.
 - `src/app/sentence-builder/page.tsx` compares `selectedTokens.map(t => t.text).join(' ')` against `current.correctOrder.join(' ')`.
+
+## Global Search & Deep Links
+- `src/lib/search-index.ts` lazily imports vocabulary, sentences, grammar guides, and sentence challenges only when the global search palette first opens (module-level cache thereafter), building five layers: `vocabulary`, `sentences`, `grammar`, `builder`, and static `pages` quick links. Both `GlobalSearchGlass` and `GlobalSearchFallback` use the same index and `href`s so deep links behave identically.
+- Deep-link query params are consumed by `SearchParamSync` (`src/components/shared/SearchParamSync.tsx`): vocabulary `/vocabulary/{level}?q={german}` prefills the local search box; sentences `/sentences?open={id}` expands the word breakdown; grammar `/grammar?guide={id}` expands and scrolls to the guide; builder `/sentence-builder?challenge={id}` jumps to that challenge. Same-route palette navigations still update because `SearchParamSync` reacts to the param value.
 
 ## Gamification & Achievements
 - **XP & Levels (`src/contexts/AuthContext.tsx`):** `level = Math.floor(xp / 100) + 1`.

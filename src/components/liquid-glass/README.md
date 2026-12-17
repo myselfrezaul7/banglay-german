@@ -8,9 +8,16 @@ customise through props, `optics`, and `className` only. Never touch shader or e
 constants — upstream fixes land by re-copying the file.
 
 **Snapshot:** re-copied verbatim from the registry endpoints on 2026-12-16 for the
-controls/search/theme phase. `glass-popup.tsx` and `dom-snapshot.ts` were refreshed
+controls/search/theme rollout. `glass-popup.tsx` and `dom-snapshot.ts` were refreshed
 from current upstream alongside the new popup-based components; every file in the
 table is from that same upstream snapshot.
+
+Re-sync by replacing upstream files verbatim, keeping `@ui-sdk/react` + `@ui-sdk/core`
+pinned at `0.1.0-beta.13` (subpath imports only), and re-running `npx tsc --noEmit`,
+`npm run lint`, and `npm run build`. Never edit engine/shader/kit code in place; app-side
+touch bumps and theming live in `src/components/ui/` wrappers and `src/app/globals.css`
+(e.g. the unlayered `[data-glass-popup] [role="option"]` 44px rule for portaled options).
+No `three` runtime or CSP changes are introduced.
 
 ## Files kept here
 
@@ -42,9 +49,12 @@ context (`range-slider`, `switch`, `checkbox`). Add them only when a phase calls
    its plain CSS look (`data-glass-ready` is never set).
 2. A lost context marks the engine dead and every surface falls back to CSS.
 3. We gate mounting ourselves in `src/lib/glass-preference.ts` so reduced-motion
-   users and very low-end devices never pay for a context at all. Popup-only modules
-   (`glass-dropdown-menu`, `glass-select`, `glass-search`) are code-split and only
-   fetched after that gate passes, so gated devices stay on the CSS wrappers.
+   users, low-end / Save-Data devices, and clients without WebGL2 never pay for a
+   context at all. Popup-only modules (`glass-dropdown-menu`, `glass-select`,
+   `glass-search`) are code-split and only fetched after that gate passes, so gated
+   devices stay on the CSS wrappers (`GlobalSearchFallback`, fallback menu/select,
+   CSS radiogroups). `glass-dialog` stays unvendored: the search palette summons
+   `GlassSearch` directly over a dimmed `role="dialog"` overlay.
 
 The upstream contract worth remembering: the host needs `data-glass-host`, and
 `<GlassLayer>` must be its **first** child. `GlassCard` already handles both.
