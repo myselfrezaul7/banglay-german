@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Tandem voices logo concept">
+  <defs>
+    <linearGradient id="c3-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8efe1"/>
+      <stop offset="1" stop-color="#f0e2ce"/>
+    </linearGradient>
+    <linearGradient id="c3-honey" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#d79546"/>
+      <stop offset="1" stop-color="#bd792c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#c3-bg)"/>
+  <rect x="1.5" y="1.5" width="509" height="509" rx="114.5" fill="none" stroke="#e6d7c1" stroke-width="3"/>
+
+  <!-- Back bubble (honey) -->
+  <path d="M166 132 H282 A54 54 0 0 1 336 186 V232 A54 54 0 0 1 282 286 H200 C176 286 158 296 140 322 C136 300 112 292 112 262 V186 A54 54 0 0 1 166 132 Z" fill="url(#c3-honey)"/>
+  <circle cx="168" cy="204" r="14" fill="#2b211a"/>
+
+  <!-- Front bubble (espresso) with soft separation ring -->
+  <path d="M244 214 H352 A48 48 0 0 1 400 262 V298 A48 48 0 0 1 352 346 H332 C330 362 334 372 348 380 C318 378 302 364 292 346 H244 A48 48 0 0 1 196 298 V262 A48 48 0 0 1 244 214 Z" fill="#2b211a" stroke="#f4e8d7" stroke-width="18" stroke-linejoin="round" paint-order="stroke"/>
+  <circle cx="298" cy="280" r="14" fill="#fbf7f0"/>
+</svg>

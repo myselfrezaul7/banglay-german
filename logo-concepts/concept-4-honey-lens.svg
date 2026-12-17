@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Honey lens logo concept">
+  <defs>
+    <linearGradient id="c4-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#382b21"/>
+      <stop offset="0.5" stop-color="#2b211a"/>
+      <stop offset="1" stop-color="#1d1611"/>
+    </linearGradient>
+    <radialGradient id="c4-ambient" cx="50%" cy="50%" r="52%">
+      <stop offset="0" stop-color="#eab764" stop-opacity="0.26"/>
+      <stop offset="0.62" stop-color="#c47e2e" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#c47e2e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c4-lens" cx="36%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#f8e3b6" stop-opacity="0.94"/>
+      <stop offset="0.36" stop-color="#e4af5f" stop-opacity="0.86"/>
+      <stop offset="0.76" stop-color="#bb762b" stop-opacity="0.84"/>
+      <stop offset="1" stop-color="#8c5720" stop-opacity="0.82"/>
+    </radialGradient>
+    <linearGradient id="c4-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8ea" stop-opacity="0.92"/>
+      <stop offset="0.45" stop-color="#ffe1ac" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#5a3816" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="c4-dot" cx="35%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#f2c987"/>
+      <stop offset="1" stop-color="#c47e2e"/>
+    </radialGradient>
+    <filter id="c4-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="c4-blur-sm" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <clipPath id="c4-clip">
+      <circle cx="256" cy="256" r="134"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#c4-bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#c4-ambient)"/>
+  <rect x="1.5" y="1.5" width="509" height="509" rx="114.5" fill="none" stroke="#fbf7f0" stroke-opacity="0.07" stroke-width="3"/>
+
+  <!-- soft shadow/glow under lens -->
+  <circle cx="256" cy="264" r="136" fill="#0f0b08" opacity="0.45" filter="url(#c4-blur)"/>
+
+  <!-- lens body -->
+  <circle cx="256" cy="256" r="134" fill="url(#c4-lens)"/>
+
+  <g clip-path="url(#c4-clip)">
+    <!-- top-left refraction highlight -->
+    <ellipse cx="204" cy="184" rx="92" ry="44" transform="rotate(-28 204 184)" fill="#fff9ee" opacity="0.38" filter="url(#c4-blur)"/>
+    <!-- bottom edge warm caustic -->
+    <path d="M140 330 C 196 392, 316 392, 372 330" fill="none" stroke="#ffe6b8" stroke-width="12" stroke-linecap="round" opacity="0.34" filter="url(#c4-blur-sm)"/>
+    <!-- espresso monogram inside lens -->
+    <g transform="translate(256 256) scale(0.62) translate(-257 -258)" fill="none" stroke="#2b211a" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M186 150 V366"/>
+      <path d="M186 150 H256 A48 48 0 0 1 256 246 H186"/>
+      <path d="M186 254 H272 A56 56 0 0 1 272 366 H186"/>
+    </g>
+  </g>
+
+  <!-- lens rim -->
+  <circle cx="256" cy="256" r="134" fill="none" stroke="url(#c4-rim)" stroke-width="5"/>
+  <!-- crisp specular dot -->
+  <circle cx="188" cy="170" r="11" fill="#fffaf0" opacity="0.82"/>
+
+  <!-- subtle magic sparkle -->
+  <path d="M392 118 C 395 132, 399 136, 412 139 C 399 142, 395 146, 392 160 C 389 146, 385 142, 372 139 C 385 136, 389 132, 392 118 Z" fill="#f1cd8f" opacity="0.85"/>
+</svg>
