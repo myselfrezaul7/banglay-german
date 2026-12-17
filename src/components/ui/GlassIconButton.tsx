@@ -29,7 +29,8 @@ interface GlassIconButtonProps {
     className?: string;
 }
 
-const CSS_PRESS = 'transition-transform duration-150 active:scale-90 disabled:opacity-40 disabled:active:scale-100 touch-manipulation';
+const CSS_PRESS =
+    'outline-none transition-transform duration-150 active:scale-90 focus-visible:ring-2 focus-visible:ring-[#c47e2e] focus-visible:ring-offset-2 disabled:opacity-40 disabled:active:scale-100 touch-manipulation';
 
 const CLEAR_LOOK =
     'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/10 bg-white/60 text-neutral-900 shadow-sm outline-none backdrop-blur-md focus-visible:ring-2 focus-visible:ring-[#c47e2e] focus-visible:ring-offset-2 disabled:cursor-not-allowed dark:border-white/15 dark:bg-white/10 dark:text-white';
@@ -81,7 +82,7 @@ export default function GlassIconButton({
             disabled={disabled}
             aria-label={ariaLabel}
             title={title}
-            className={`px-0! ${bump} touch-manipulation ${className}`}
+            className={`px-0! ${bump} touch-manipulation focus-visible:ring-[#c47e2e]! ${className}`}
         >
             {null}
         </GlassButton>

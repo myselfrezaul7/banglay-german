@@ -3,13 +3,14 @@
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
-import { Flame, User, Search } from 'lucide-react';
+import { Flame, User, Search, LogOut, TrendingUp } from 'lucide-react';
 import { useDeferredGlassMount, useGlassAllowed } from '@/lib/glass-preference';
 import GlassChromeLayer from '@/components/ui/GlassChromeLayer';
 import MagicThemeToggle from '@/components/ui/MagicThemeToggle';
 import GlobalSearchPalette, { prefetchGlassSearch } from '@/components/ui/GlobalSearchPalette';
+import GlassDropdownMenu, { type GlassMenuItemDef } from '@/components/ui/GlassDropdownMenu';
 
 const navLinks = [
     { href: '/vocabulary', label: 'Vocabulary' },
@@ -25,11 +26,59 @@ export default function Header() {
     const [isHeaderVisible, setIsHeaderVisible] = useState(true);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [shortcutLabel, setShortcutLabel] = useState('Ctrl K');
-    const { user } = useAuth();
+    const { user, logout } = useAuth();
     const pathname = usePathname();
+    const router = useRouter();
     const glassAllowed = useGlassAllowed();
     const glassReady = useDeferredGlassMount();
     const closeSearch = useCallback(() => setIsSearchOpen(false), []);
+
+    const accountMenuItems: GlassMenuItemDef[] = user
+        ? [
+              {
+                  id: 'profile',
+                  label: 'Profile',
+                  description: 'Your learning hub',
+                  icon: <User aria-hidden />,
+                  onSelect: () => router.push('/profile'),
+              },
+              {
+                  id: 'progress',
+                  label: 'Progress',
+                  description: 'Streaks and level mastery',
+                  icon: <TrendingUp aria-hidden />,
+                  onSelect: () => router.push('/progress'),
+              },
+              {
+                  id: 'signout',
+                  label: 'Sign out',
+                  icon: <LogOut aria-hidden />,
+                  destructive: true,
+                  separatorBefore: true,
+                  onSelect: () => {
+                      void logout();
+                  },
+              },
+          ]
+        : [];
+
+    const accountHeader = user ? (
+        <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-honey-500 to-copper-400 text-sm font-bold text-white shadow-inner">
+                {(user.name || 'U').charAt(0).toUpperCase()}
+            </span>
+            <span className="min-w-0">
+                <span className="block truncate font-semibold text-neutral-900 dark:text-white">{user.name || 'Learner'}</span>
+                <span className="block truncate text-xs font-normal opacity-60">{user.email || 'Banglay German'}</span>
+            </span>
+        </div>
+    ) : null;
+
+    const accountFooter = user ? (
+        <span className="font-medium opacity-70">
+            {user.streak} day streak · {user.xp} XP
+        </span>
+    ) : null;
 
     useEffect(() => {
         setShortcutLabel(/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent) ? '⌘K' : 'Ctrl K');
@@ -144,26 +193,44 @@ export default function Header() {
                         {/* User / Login */}
                         {user ? (
                             <>
-                                {/* Mobile / tablet compact streak chip */}
-                                <Link href="/profile" aria-label={`${user.name || 'User'} profile, ${user.streak} day streak`} className="flex lg:hidden items-center min-h-[44px] gap-1.5 pl-2.5 pr-1.5 py-1 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 shadow-sm active:scale-95 transition-all touch-manipulation">
-                                    <div className="flex items-center gap-1 text-xs font-bold text-orange-500">
-                                        <Flame className="w-3.5 h-3.5" />
-                                        <span>{user.streak}</span>
-                                    </div>
-                                    <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-honey-500 to-copper-400 flex items-center justify-center text-white text-[11px] font-bold shadow-inner">
-                                        {(user?.name || 'U').charAt(0).toUpperCase()}
-                                    </div>
-                                </Link>
+                                {/* Mobile / tablet compact streak chip -> account menu */}
+                                <GlassDropdownMenu
+                                    ariaLabel={`${user.name || 'User'} account menu, ${user.streak} day streak`}
+                                    trigger={
+                                        <>
+                                            <span className="flex items-center gap-1 text-xs font-bold text-orange-500">
+                                                <Flame aria-hidden />
+                                                <span>{user.streak}</span>
+                                            </span>
+                                            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-honey-500 to-copper-400 text-[11px] font-bold text-white shadow-inner">
+                                                {(user.name || 'U').charAt(0).toUpperCase()}
+                                            </span>
+                                        </>
+                                    }
+                                    triggerClassName="lg:hidden! gap-1.5! px-2.5! py-0!"
+                                    items={accountMenuItems}
+                                    header={accountHeader}
+                                    footer={accountFooter}
+                                    align="end"
+                                />
 
-                                {/* Desktop account chip — compact icon trigger at every desktop width so the labeled search trigger + kbd hint fit alongside the nav inside the 1280px pill. */}
-                                <Link href="/profile" aria-label={`Open profile — ${user.name || 'User'}, ${user.streak} day streak, ${user.xp} XP`} className="hidden lg:flex items-center p-1.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:border-honey-200 dark:hover:border-honey-800 active:scale-95 transition-all group touch-manipulation">
-                                    <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-honey-500 to-copper-400 flex items-center justify-center text-white shadow-inner group-hover:scale-110 transition-transform">
-                                        <User className="w-5 h-5" />
-                                    </div>
-                                </Link>
+                                {/* Desktop account chip — compact 44px icon trigger at every desktop width so the labeled search trigger + kbd hint fit alongside the nav inside the 1280px pill. */}
+                                <GlassDropdownMenu
+                                    ariaLabel={`Open account menu — ${user.name || 'User'}, ${user.streak} day streak, ${user.xp} XP`}
+                                    trigger={
+                                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-honey-500 to-copper-400 text-white shadow-inner">
+                                            <User className="size-5!" aria-hidden />
+                                        </span>
+                                    }
+                                    triggerClassName="max-lg:hidden! w-11! p-0! gap-0!"
+                                    items={accountMenuItems}
+                                    header={accountHeader}
+                                    footer={accountFooter}
+                                    align="end"
+                                />
                             </>
                         ) : (
-                            <Link href="/login" className="inline-flex items-center min-h-[44px] px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold active:scale-95 transition-all shadow-md font-poppins touch-manipulation">
+                            <Link href="/login" className="glass-control-primary px-3.5 sm:px-5 text-xs sm:text-sm font-bold font-poppins">
                                 Log in
                             </Link>
                         )}

@@ -41,7 +41,8 @@ interface GlassButtonActionProps {
 }
 
 /** CSS-only press feedback, removed once the glass engine drives the swell. */
-const CSS_PRESS_FEEDBACK = 'transition-transform duration-150 active:scale-[0.98] disabled:opacity-50 touch-manipulation';
+const CSS_PRESS_FEEDBACK =
+    'outline-none transition-transform duration-150 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#c47e2e] focus-visible:ring-offset-2 disabled:opacity-50 touch-manipulation';
 
 /** Mirrors the kit's own clear fallback look so the CSS state and glass state match. */
 const CLEAR_LOOK =
@@ -108,7 +109,7 @@ export default function GlassButtonAction({
             onClick={onClick}
             disabled={disabled}
             aria-label={ariaLabel}
-            className={`touch-manipulation ${size === 'md' ? 'min-h-11' : ''} ${className}`}
+            className={`touch-manipulation focus-visible:ring-[#c47e2e]! ${size === 'md' ? 'min-h-11' : ''} ${className}`}
         >
             {children}
         </GlassButton>

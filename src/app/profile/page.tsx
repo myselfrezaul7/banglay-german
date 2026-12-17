@@ -7,6 +7,8 @@ import { allWords } from '@/data/vocabulary';
 import { Trophy, Flame, Star, BookOpen, Target, LogOut, Medal, Crown, Zap, ArrowRight } from 'lucide-react';
 import ScrollReveal from '@/components/animations/ScrollReveal';
 import GlassFrame from '@/components/ui/GlassFrame';
+import GlassButtonLink from '@/components/ui/GlassButtonLink';
+import GlassIconButton from '@/components/ui/GlassIconButton';
 
 const achievementsData = [
     { id: 'first-login', name: 'Welcome!', icon: '🎉', desc: 'Created your account', color: 'bg-emerald-500' },
@@ -52,10 +54,13 @@ export default function ProfilePage() {
                             Track your progress, earn exclusive badges, build streaks, and unlock a personalized German learning experience.
                         </p>
 
-                        <Link href="/login" className="flex items-center justify-center gap-3 w-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xl py-5 rounded-[1.5rem] shadow-[0_6px_0_0] shadow-slate-700 dark:shadow-slate-300 active:shadow-[0_0px_0_0] active:translate-y-1.5 transition-all group outline-none">
-                            Sign up to unlock
-                            <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
-                        </Link>
+                        <GlassButtonLink
+                            href="/login"
+                            icon={<ArrowRight aria-hidden className="transition-transform group-hover:translate-x-1" />}
+                            className="group glass-control-primary w-full min-h-[56px] px-6"
+                        >
+                            <span className="text-lg sm:text-xl font-bold">Sign up to unlock</span>
+                        </GlassButtonLink>
                     </GlassFrame>
                 </ScrollReveal>
             </div>
@@ -137,9 +142,16 @@ export default function ProfilePage() {
                                 </div>
                             </div>
 
-                            <button onClick={logout} className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30 transition-colors shadow-sm focus:outline-none touch-manipulation self-center md:self-start shrink-0" title="Log out" aria-label="Log out">
-                                <LogOut className="w-5 h-5 sm:w-6 sm:h-6" />
-                            </button>
+                            <GlassIconButton
+                                onClick={() => { void logout(); }}
+                                ariaLabel="Log out"
+                                title="Log out"
+                                material="clear"
+                                size="lg"
+                                className="self-center md:self-start hover:text-rose-500 dark:hover:text-rose-400"
+                            >
+                                <LogOut className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden />
+                            </GlassIconButton>
                         </div>
 
                         {/* XP Progress Bar for Mobile */}
@@ -241,16 +253,16 @@ export default function ProfilePage() {
                         <h2 className="text-3xl font-extrabold mb-8 font-poppins relative z-10">Continue Your Journey</h2>
 
                         <div className="flex flex-col sm:flex-row gap-4 relative z-10">
-                            <Link href="/vocabulary" className="flex-1 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-2xl p-6 font-bold text-lg border border-white/20 hover:border-white/40 shadow-lg transition-all flex items-center justify-center gap-3 group">
-                                <BookOpen className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                            <Link href="/vocabulary" className="glass-control group flex-1 min-h-[64px] px-6 text-lg font-bold">
+                                <BookOpen className="h-6 w-6 transition-transform group-hover:scale-110" aria-hidden />
                                 <span>Library</span>
                             </Link>
-                            <Link href="/practice" className="flex-1 bg-white hover:bg-slate-50 text-copper-700 rounded-2xl p-6 font-bold text-lg shadow-[0_4px_0_0_rgba(255,255,255,0.3)] active:shadow-[0_0px_0_0_rgba(255,255,255,0.3)] active:translate-y-1 transition-all flex items-center justify-center gap-3">
-                                <Target className="w-6 h-6" />
+                            <Link href="/practice" className="glass-control flex-1 min-h-[64px] px-6 text-lg font-bold bg-white text-copper-700 hover:bg-white dark:bg-white dark:text-copper-700 dark:hover:bg-white">
+                                <Target className="h-6 w-6" aria-hidden />
                                 <span>Speed Quiz</span>
                             </Link>
-                            <Link href="/sentence-builder" className="flex-1 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-2xl p-6 font-bold text-lg border border-white/20 hover:border-white/40 shadow-lg transition-all flex items-center justify-center gap-3 group">
-                                <Crown className="w-6 h-6 group-hover:scale-110 object-transform" />
+                            <Link href="/sentence-builder" className="glass-control group flex-1 min-h-[64px] px-6 text-lg font-bold">
+                                <Crown className="h-6 w-6 transition-transform group-hover:scale-110" aria-hidden />
                                 <span>Builder</span>
                             </Link>
                         </div>

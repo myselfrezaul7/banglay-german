@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect } from 'react';
-import Link from 'next/link';
 import ScrollReveal from '@/components/animations/ScrollReveal';
+import GlassButtonAction from '@/components/ui/GlassButtonAction';
+import GlassButtonLink from '@/components/ui/GlassButtonLink';
 
 export default function Error({
     error,
@@ -26,19 +27,16 @@ export default function Error({
                     <p className="text-sm text-slate-400 dark:text-slate-500 mb-8 max-w-md mx-auto">
                         আমরা এই বিষয়ে অবগত এবং সমাধান করার চেষ্টা করছি।
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <button
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <GlassButtonAction
                             onClick={() => reset()}
-                            className="px-6 py-3 rounded-xl bg-honey-600 text-white font-bold hover:bg-honey-700 transition-colors hover-lift"
+                            className="glass-control-primary min-h-[48px] px-6"
                         >
-                            আবার চেষ্টা করুন
-                        </button>
-                        <Link
-                            href="/"
-                            className="px-6 py-3 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-all"
-                        >
-                            হোম পেজে যান
-                        </Link>
+                            <span className="font-bengali text-base font-bold leading-relaxed tracking-normal py-1">আবার চেষ্টা করুন</span>
+                        </GlassButtonAction>
+                        <GlassButtonLink href="/" material="clear" className="min-h-[48px]">
+                            <span className="font-bengali text-base font-semibold leading-relaxed tracking-normal py-1">হোম পেজে যান</span>
+                        </GlassButtonLink>
                     </div>
                 </div>
             </ScrollReveal>

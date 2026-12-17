@@ -204,11 +204,11 @@ export default function GrammarPage() {
                                                                     </div>
                                                                     <button
                                                                         onClick={(e) => speakExample(ex.german, e)}
-                                                                        className="p-2 rounded-lg sm:rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-honey-50 dark:hover:bg-honey-900/30 text-slate-500 hover:text-honey-600 dark:hover:text-honey-400 transition-colors shrink-0 touch-manipulation min-w-[36px] min-h-[36px] flex items-center justify-center"
+                                                                        className="glass-icon-control text-slate-500 hover:text-honey-600 dark:hover:text-honey-400"
                                                                         title="Listen pronunciation"
                                                                         aria-label="Listen German pronunciation"
                                                                     >
-                                                                        <Volume2 className="w-4 h-4" />
+                                                                        <Volume2 aria-hidden />
                                                                     </button>
                                                                 </div>
                                                                 <div className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mb-1.5 leading-relaxed">{ex.english}</div>

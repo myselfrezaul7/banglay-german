@@ -7,9 +7,11 @@ import WordCard from '@/components/ui/WordCard';
 import ScrollReveal from '@/components/animations/ScrollReveal';
 import { getWordsByLevel } from '@/data/vocabulary';
 import { Word, Level } from '@/types';
-import { Search, Filter, ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
+import { Search, ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import GlassSearchField from '@/components/ui/GlassSearchField';
+import GlassSelect from '@/components/ui/GlassSelect';
+import GlassButtonAction from '@/components/ui/GlassButtonAction';
 import SearchParamSync from '@/components/shared/SearchParamSync';
 
 const levelInfo: Record<string, { title: string; titleBn: string; colorFrom: string; colorTo: string; textColor: string }> = {
@@ -55,9 +57,12 @@ export default function VocabularyLevelPage() {
         return () => clearTimeout(timer);
     }, [level]);
 
-    const categories = useMemo(() => {
+    const categoryOptions = useMemo(() => {
         const cats = new Set(words.map(w => w.category));
-        return ['all', ...Array.from(cats)];
+        return ['all', ...Array.from(cats)].map(cat => ({
+            value: cat,
+            label: cat === 'all' ? 'All Origins' : cat.charAt(0).toUpperCase() + cat.slice(1),
+        }));
     }, [words]);
 
     const filteredWords = useMemo(() => {
@@ -128,24 +133,15 @@ export default function VocabularyLevelPage() {
                         ariaLabel="Search words"
                     />
 
-                    <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto min-w-0 pb-1 md:pb-0 scrollbar-hide md:border-l border-slate-200 dark:border-slate-700 pl-0 md:pl-3 pr-2">
-                        <div className="hidden md:flex items-center justify-center p-2 text-slate-400">
-                            <Filter className="w-5 h-5" />
-                        </div>
-                        {categories.map(cat => (
-                            <button
-                                key={cat}
-                                onClick={() => setSelectedCategory(cat)}
-                                className={`inline-flex items-center justify-center min-h-[44px] px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 shadow-sm touch-manipulation
-                                ${selectedCategory === cat
-                                        ? `bg-slate-900 dark:bg-white text-white dark:text-slate-900`
-                                        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
-                                    }`
-                                }
-                            >
-                                {cat === 'all' ? 'All Origins' : cat.charAt(0).toUpperCase() + cat.slice(1)}
-                            </button>
-                        ))}
+                    <div className="md:border-l border-slate-200 dark:border-slate-700 md:pl-3">
+                        <GlassSelect
+                            label="Filter words by origin"
+                            hideLabel
+                            options={categoryOptions}
+                            value={selectedCategory}
+                            onValueChange={(next) => setSelectedCategory(next ?? 'all')}
+                            className="w-full md:w-56"
+                        />
                     </div>
                 </div>
             </section>
@@ -159,9 +155,12 @@ export default function VocabularyLevelPage() {
                         </div>
                         <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 font-poppins">No words found</h3>
                         <p className="text-slate-500 dark:text-slate-400 text-lg">We couldn&apos;t find anything matching your search criteria.</p>
-                        <button onClick={() => { setSearchQuery(''); setSelectedCategory('all'); }} className="mt-8 px-8 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl font-bold hover:scale-105 transition-transform shadow-lg">
+                        <GlassButtonAction
+                            onClick={() => { setSearchQuery(''); setSelectedCategory('all'); }}
+                            className="glass-control-primary mt-8 px-8 font-bold"
+                        >
                             Clear Filters
-                        </button>
+                        </GlassButtonAction>
                     </div>
                 ) : (
                     <>
@@ -225,7 +224,7 @@ export default function VocabularyLevelPage() {
                     )}
 
                     {nextLevel ? (
-                        <Link href={`/vocabulary/${nextLevel}`} className="group flex items-center gap-4 px-6 py-4 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-slate-900/20 dark:shadow-white/10 w-full sm:w-auto ml-auto text-right">
+                        <Link href={`/vocabulary/${nextLevel}`} className="glass-control-primary group flex items-center gap-4 px-6 py-4 rounded-2xl w-full sm:w-auto ml-auto text-right">
                             <div>
                                 <div className="text-xs font-bold opacity-70 uppercase tracking-widest mb-1">Next Up</div>
                                 <div className="font-bold font-poppins text-lg">Level {nextLevel.toUpperCase()}</div>

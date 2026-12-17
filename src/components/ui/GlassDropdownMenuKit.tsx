@@ -15,7 +15,7 @@ import type { GlassDropdownMenuProps } from './GlassDropdownMenu.types';
  * only after `useDeferredGlassMount` passes (see `GlassDropdownMenu.tsx`).
  */
 
-const TRIGGER_BUMP = 'h-11! min-h-11 touch-manipulation [&_svg]:size-4 [&_svg]:shrink-0';
+const TRIGGER_BUMP = 'h-11! min-h-11 touch-manipulation focus-visible:ring-[#c47e2e]! [&_svg]:size-4 [&_svg]:shrink-0';
 const ITEM_BUMP = 'h-11! min-h-11 touch-manipulation';
 const HEADER_CLASS = 'px-3.5 pt-2 pb-2.5 text-sm font-normal text-neutral-900 dark:text-white';
 const FOOTER_CLASS = 'mt-1 border-t border-black/10 px-3.5 pt-2.5 pb-1.5 text-xs dark:border-white/15';

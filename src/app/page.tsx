@@ -71,14 +71,17 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center max-w-xs sm:max-w-none mx-auto">
                 <GlassButtonLink
                   href="/vocabulary/a1"
-                  className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] whitespace-nowrap px-6 sm:px-8 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl transition-colors hover:bg-honey-600 dark:hover:bg-honey-500 dark:hover:text-white touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c47e2e] focus-visible:ring-offset-2 [&_svg]:size-[18px] [&_svg]:shrink-0"
+                  className="group glass-control-primary w-full sm:w-auto min-h-[48px] px-6 sm:px-8! [&_svg]:size-[18px]"
                   icon={<ArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden />}
                 >
                   <span className="font-bengali text-base sm:text-lg font-bold leading-relaxed tracking-normal py-1">A1 শুরু করুন</span>
                 </GlassButtonLink>
-                <Link href="/practice" className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md text-slate-900 dark:text-white border-2 border-slate-200 dark:border-slate-800 rounded-2xl font-bold text-base sm:text-lg hover:bg-slate-50 dark:hover:bg-slate-800/80 hover:border-honey-500/50 transition-all hover:scale-105 active:scale-95">
-                  <Zap className="w-5 h-5 text-orange-500" />
-                  <span>কুইজ দিন</span>
+                <Link
+                  href="/practice"
+                  className="glass-control group w-full sm:w-auto min-h-[48px] px-6 sm:px-8 [&_svg]:size-5"
+                >
+                  <Zap className="text-orange-500" aria-hidden />
+                  <span className="font-bengali text-base sm:text-lg font-bold leading-relaxed tracking-normal py-1">কুইজ দিন</span>
                 </Link>
               </div>
             </ScrollReveal>
@@ -328,9 +331,8 @@ export default function HomePage() {
         <div className="max-w-4xl mx-auto px-6 relative z-10">
           <h2 className="text-4xl md:text-5xl font-extrabold mb-8 font-display text-slate-900 dark:text-white drop-shadow-sm">Ready to start your journey?</h2>
           <p className="text-xl text-slate-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">Join thousands of learners mastering German with our simplified, dual-language approach. No hidden fees, ever.</p>
-          <Link href="/login" className="group relative inline-flex items-center justify-center px-10 py-5 bg-honey-600 text-white rounded-2xl font-bold text-xl overflow-hidden shadow-2xl shadow-honey-600/30 hover:scale-105 active:scale-95 transition-all">
-            <span className="relative z-10">Create Free Account</span>
-            <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-honey-600 to-copper-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"></div>
+          <Link href="/login" className="glass-control-primary min-h-[56px] px-10 text-lg sm:text-xl font-bold">
+            Create Free Account
           </Link>
         </div>
       </section>

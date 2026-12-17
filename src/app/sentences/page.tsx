@@ -4,11 +4,23 @@ import { useEffect, useState, useRef } from 'react';
 
 import { sentences } from '@/data/sentences';
 import SearchParamSync from '@/components/shared/SearchParamSync';
+import GlassSegmentedControl, { type GlassSegmentedOption } from '@/components/ui/GlassSegmentedControl';
+import { Volume2, ChevronDown } from 'lucide-react';
+
+type SentenceLevel = 'all' | 'a1' | 'a2' | 'b1' | 'b2';
+
+const levelOptions: readonly GlassSegmentedOption<SentenceLevel>[] = [
+    { value: 'all', label: 'All', 'aria-label': 'All Levels' },
+    { value: 'a1', label: 'A1', 'aria-label': 'Level A1' },
+    { value: 'a2', label: 'A2', 'aria-label': 'Level A2' },
+    { value: 'b1', label: 'B1', 'aria-label': 'Level B1' },
+    { value: 'b2', label: 'B2', 'aria-label': 'Level B2' },
+];
 
 export default function SentencesPage() {
     const [mounted, setMounted] = useState(false);
     const [expandedId, setExpandedId] = useState<string | null>(null);
-    const [selectedLevel, setSelectedLevel] = useState<string>('all');
+    const [selectedLevel, setSelectedLevel] = useState<SentenceLevel>('all');
     const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
     useEffect(() => {
@@ -69,25 +81,21 @@ export default function SentencesPage() {
                 </div>
             </section>
 
-            {/* Filter */}
+            {/* Filter (sticky bar stays CSS glass; the selector mounts its own glass lens) */}
             <section className="py-2.5 sm:py-4 border-b border-slate-200/50 dark:border-slate-800/50 sticky top-16 md:top-20 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md z-40 shadow-sm">
-                <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8">
-                    <div className="flex gap-1.5 sm:gap-2 justify-start md:justify-center overflow-x-auto scrollbar-hide pb-1 sm:pb-0">
-                        {['all', 'a1', 'a2', 'b1', 'b2'].map((level) => (
-                            <button
-                                key={level}
-                                onClick={() => {
-                                    setSelectedLevel(level);
-                                    setExpandedId(null);
-                                }}
-                                className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 touch-manipulation min-h-[44px] min-w-[44px] flex items-center justify-center shrink-0 ${selectedLevel === level
-                                    ? 'bg-honey-600 text-white shadow-md shadow-honey-500/25 scale-105'
-                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                                    }`}
-                            >
-                                {level === 'all' ? 'All Levels' : level}
-                            </button>
-                        ))}
+                <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 flex md:justify-center">
+                    <div className="max-w-full overflow-x-auto scrollbar-hide">
+                        <GlassSegmentedControl
+                            ariaLabel="Filter sentences by level"
+                            value={selectedLevel}
+                            onValueChange={(level) => {
+                                setSelectedLevel(level);
+                                setExpandedId(null);
+                            }}
+                            className="shrink-0 [&>button]:px-3 sm:[&>button]:px-5"
+                            highlightClassName="bg-honey-100 dark:bg-honey-800"
+                            options={levelOptions}
+                        />
                     </div>
                 </div>
             </section>
@@ -133,27 +141,24 @@ export default function SentencesPage() {
                                     <div className="flex items-center gap-2 self-end sm:self-start pt-2 sm:pt-0 shrink-0">
                                         <button
                                             onClick={() => handleSpeak(sentence.german)}
-                                            className="p-2.5 sm:p-3 rounded-xl bg-honey-50 dark:bg-honey-950/50 hover:bg-honey-100 dark:hover:bg-honey-900/50 text-honey-600 dark:text-honey-400 transition-colors touch-manipulation min-w-[44px] min-h-[44px] flex items-center justify-center"
+                                            className="glass-icon-control text-honey-600 dark:text-honey-400"
                                             title="শুনুন"
                                             aria-label={`Listen to sentence: ${sentence.german}`}
                                         >
-                                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                                            </svg>
+                                            <Volume2 aria-hidden />
                                         </button>
                                         {sentence.wordBreakdown && sentence.wordBreakdown.length > 0 && (
                                             <button
                                                 onClick={() => setExpandedId(expandedId === sentence.id ? null : sentence.id)}
-                                                className={`p-2.5 sm:p-3 rounded-xl transition-all touch-manipulation min-w-[44px] min-h-[44px] flex items-center justify-center ${expandedId === sentence.id
-                                                    ? 'bg-honey-600 text-white'
-                                                    : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
+                                                aria-expanded={expandedId === sentence.id}
+                                                className={`glass-icon-control ${expandedId === sentence.id
+                                                    ? 'bg-honey-600 text-white hover:bg-honey-700 dark:bg-honey-600 dark:text-white dark:hover:bg-honey-700'
+                                                    : ''
                                                     }`}
                                                 title="শব্দ বিশ্লেষণ"
                                                 aria-label="Expand word breakdown"
                                             >
-                                                <svg className={`w-5 h-5 transition-transform ${expandedId === sentence.id ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                                </svg>
+                                                <ChevronDown aria-hidden className={`transition-transform ${expandedId === sentence.id ? 'rotate-180' : ''}`} />
                                             </button>
                                         )}
                                     </div>

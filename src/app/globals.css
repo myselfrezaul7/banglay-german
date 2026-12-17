@@ -243,6 +243,15 @@ h6 {
   }
 }
 
+/* Vendored GlassSelect renders its option list in a body portal (outside any
+   wrapper), with 40px items. Raise every glass select option to the app's 44px
+   touch floor. Unlayered on purpose so it wins over the kit's `h-10` utility. */
+[data-glass-popup] [role="option"] {
+  height: 2.75rem;
+  min-height: 2.75rem;
+  touch-action: manipulation;
+}
+
 /* Clean Card (Solid) */
 .clean-card {
   @apply bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl shadow-sm transition-all duration-300;
@@ -484,7 +493,7 @@ h6 {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  width: 96px;
+  width: 98px;
   height: 48px;
   padding: 2px;
   flex-shrink: 0;

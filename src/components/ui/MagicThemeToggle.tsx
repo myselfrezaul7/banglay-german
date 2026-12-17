@@ -17,7 +17,7 @@ import type { GlassTabsProps } from '@/components/liquid-glass/glass-tabs';
 /**
  * The warm liquid-glass theme switch (Phase 14).
  *
- * Two 44×44 icon options in a 96×48 pill:
+ * Two 44×44 icon options in a 98×48 pill:
  *  - light: dark-ink sun under a clear frosted lens on the left, outline moon dim on the right;
  *  - dark: dim outline sun on the left, white crescent moon under a smoked clear lens on the right.
  *
@@ -30,7 +30,7 @@ import type { GlassTabsProps } from '@/components/liquid-glass/glass-tabs';
  */
 
 const KIT_TRACK =
-    'h-12! w-24! shrink-0 gap-1! rounded-full! border border-white/70 bg-[#efe2cf]/70! p-0.5! shadow-[inset_0_1px_0_rgba(255,255,255,0.85),inset_0_-2px_6px_rgba(120,90,60,0.14),0_6px_18px_rgba(90,65,40,0.16)]! backdrop-blur-xl dark:border-white/15 dark:bg-black/40! dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16),inset_0_-2px_8px_rgba(0,0,0,0.5),0_10px_24px_rgba(0,0,0,0.4)]! [&>button]:h-11! [&>button]:w-11! [&>button]:min-h-11 [&>button]:min-w-11 [&>button]:px-0! [&>button]:touch-manipulation [&_svg]:size-[18px]';
+    'h-12! w-[98px]! shrink-0 gap-1! rounded-full! border border-white/70 bg-[#efe2cf]/70! p-0.5! shadow-[inset_0_1px_0_rgba(255,255,255,0.85),inset_0_-2px_6px_rgba(120,90,60,0.14),0_6px_18px_rgba(90,65,40,0.16)]! backdrop-blur-xl dark:border-white/15 dark:bg-black/40! dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16),inset_0_-2px_8px_rgba(0,0,0,0.5),0_10px_24px_rgba(0,0,0,0.4)]! [&>button]:h-11! [&>button]:w-11! [&>button]:min-h-11 [&>button]:min-w-11 [&>button]:px-0! [&>button]:touch-manipulation [&_svg]:size-[18px]';
 
 const KIT_HIGHLIGHT =
     'border border-white/70 bg-[#fdf8f0]/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-3px_6px_rgba(140,110,80,0.16),0_4px_10px_rgba(80,55,35,0.18)] dark:border-white/25 dark:bg-white/15 dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),inset_0_-4px_10px_rgba(0,0,0,0.4),0_6px_14px_rgba(0,0,0,0.45)]';

@@ -9,9 +9,21 @@ import { useAuth } from '@/contexts/AuthContext';
 import dynamic from 'next/dynamic';
 import { useDeferredGlassMount } from '@/lib/glass-preference';
 import SearchParamSync from '@/components/shared/SearchParamSync';
+import GlassSegmentedControl, { type GlassSegmentedOption } from '@/components/ui/GlassSegmentedControl';
+import GlassButtonAction from '@/components/ui/GlassButtonAction';
 
 // Lazy: the button-group/popup code only downloads on glass-capable devices after idle.
 const GlassActionHub = dynamic(() => import('@/components/ui/GlassActionHub'), { ssr: false });
+
+type BuilderLevel = 'all' | 'a1' | 'a2' | 'b1' | 'b2';
+
+const builderLevelOptions: readonly GlassSegmentedOption<BuilderLevel>[] = [
+    { value: 'all', label: 'Mixed', 'aria-label': 'Mixed levels' },
+    { value: 'a1', label: 'A1', 'aria-label': 'Level A1' },
+    { value: 'a2', label: 'A2', 'aria-label': 'Level A2' },
+    { value: 'b1', label: 'B1', 'aria-label': 'Level B1' },
+    { value: 'b2', label: 'B2', 'aria-label': 'Level B2' },
+];
 
 interface WordToken {
     id: string;
@@ -22,7 +34,7 @@ export default function SentenceBuilderPage() {
     const { addXP, incrementStreak } = useAuth();
     const [mounted, setMounted] = useState(false);
     const glassReady = useDeferredGlassMount();
-    const [level, setLevel] = useState<'a1' | 'a2' | 'b1' | 'b2' | 'all'>('all');
+    const [level, setLevel] = useState<BuilderLevel>('all');
     const [currentIndex, setCurrentIndex] = useState(0);
     const [selectedTokens, setSelectedTokens] = useState<WordToken[]>([]);
     const [availableTokens, setAvailableTokens] = useState<WordToken[]>([]);
@@ -170,27 +182,27 @@ export default function SentenceBuilderPage() {
 
                 {/* Score & Level Control Header */}
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
-                    {/* Level Selector Pills */}
-                    <div className="flex bg-white/60 dark:bg-slate-900/60 backdrop-blur-md p-1.5 rounded-2xl border border-slate-200/50 dark:border-slate-800/50 shadow-sm overflow-x-auto scrollbar-hide w-full sm:w-auto justify-start">
-                        {['all', 'a1', 'a2', 'b1', 'b2'].map(l => {
-                            const count = l === 'all' ? challenges.length : challenges.filter(c => c.level === l).length;
-                            return (
-                                <button key={l} onClick={() => { 
-                                    setLevel(l as typeof level); 
+                    {/* Level Selector */}
+                    <div className="flex w-full flex-col items-center sm:w-auto sm:items-start">
+                        <div className="max-w-full overflow-x-auto scrollbar-hide">
+                            <GlassSegmentedControl
+                                ariaLabel="Filter challenges by level"
+                                value={level}
+                                onValueChange={(next) => {
+                                    setLevel(next);
                                     setCurrentIndex(0);
                                     setCombo(0);
                                     setIsCorrect(null);
                                     setShowHint(false);
                                 }}
-                                    className={`px-3 sm:px-4 py-1.5 sm:py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap touch-manipulation ${level === l
-                                        ? 'bg-honey-600 text-white shadow-md shadow-honey-600/20'
-                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700'
-                                        }`}>
-                                    {l === 'all' ? 'Mixed' : l.toUpperCase()}
-                                    <span className={`text-[10px] px-1.5 py-0.5 rounded-md ${level === l ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-300'}`}>{count}</span>
-                                </button>
-                            );
-                        })}
+                                className="shrink-0 [&>button]:px-3"
+                                highlightClassName="bg-honey-100 dark:bg-honey-800"
+                                options={builderLevelOptions}
+                            />
+                        </div>
+                        <p className="mt-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                            {filteredChallenges.length} {filteredChallenges.length === 1 ? 'challenge' : 'challenges'}
+                        </p>
                     </div>
 
                     {/* Floating Score & Combo Tracker */}
@@ -249,11 +261,11 @@ export default function SentenceBuilderPage() {
                             {isCorrect === true && (
                                 <button
                                     onClick={() => speakGerman(current.correctOrder.join(' '))}
-                                    className="w-11 h-11 grid place-items-center rounded-xl bg-honey-100 dark:bg-honey-900/30 text-honey-600 dark:text-honey-400 hover:bg-honey-200 active:scale-95 transition-all shrink-0 touch-manipulation"
+                                    className="glass-icon-control text-honey-600 dark:text-honey-400"
                                     title="Listen sentence"
                                     aria-label="Listen German sentence"
                                 >
-                                    <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />
+                                    <Volume2 aria-hidden />
                                 </button>
                             )}
                         </div>
@@ -284,11 +296,11 @@ export default function SentenceBuilderPage() {
                             </div>
                         ) : (
                         <div className="flex gap-1.5 sm:gap-2 ml-3 shrink-0">
-                            <button onClick={resetCurrent} disabled={selectedTokens.length === 0 || isCorrect !== null} className="p-2.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" title="Reset Blocks" aria-label="Reset blocks">
-                                <RefreshCcw className="w-4 h-4 sm:w-5 sm:h-5" />
+                            <button onClick={resetCurrent} disabled={selectedTokens.length === 0 || isCorrect !== null} className="glass-icon-control text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 disabled:opacity-30" title="Reset Blocks" aria-label="Reset blocks">
+                                <RefreshCcw aria-hidden />
                             </button>
-                            <button onClick={() => setShowHint(true)} disabled={showHint || isCorrect !== null} className="p-2.5 text-slate-400 hover:text-honey-600 dark:hover:text-honey-400 hover:bg-honey-50 dark:hover:bg-honey-900/30 rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" title="Show Hint" aria-label="Show hint">
-                                <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5" />
+                            <button onClick={() => setShowHint(true)} disabled={showHint || isCorrect !== null} className="glass-icon-control text-slate-400 hover:text-honey-600 dark:hover:text-honey-400 disabled:opacity-30" title="Show Hint" aria-label="Show hint">
+                                <HelpCircle aria-hidden />
                             </button>
                         </div>
                         )}
@@ -353,11 +365,13 @@ export default function SentenceBuilderPage() {
                     {/* Primary Action Button (Check / Next) */}
                     <div className="pt-4 sm:pt-6 border-t border-slate-100 dark:border-slate-800/80">
                         {isCorrect === null ? (
-                            <button onClick={checkAnswer} disabled={selectedTokens.length === 0}
-                                className="w-full relative group overflow-hidden rounded-xl sm:rounded-2xl bg-honey-600 text-white font-bold text-base sm:text-xl py-4 sm:py-5 shadow-[0_4px_0_0] sm:shadow-[0_6px_0_0] shadow-honey-800 active:shadow-[0_0px_0_0] active:translate-y-1 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none disabled:translate-y-1 touch-manipulation">
-                                <span className="relative z-10 font-poppins tracking-wide">Check Answer</span>
-                                <div className="absolute inset-0 h-full w-full bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-0"></div>
-                            </button>
+                            <GlassButtonAction
+                                onClick={checkAnswer}
+                                disabled={selectedTokens.length === 0}
+                                className="w-full min-h-[56px] sm:min-h-[64px] inline-flex items-center justify-center gap-2 rounded-full bg-honey-600 hover:bg-honey-500 px-6 text-white disabled:cursor-not-allowed"
+                            >
+                                <span className="relative z-10 font-poppins text-base sm:text-xl font-bold tracking-wide">Check Answer</span>
+                            </GlassButtonAction>
                         ) : (
                             <ScrollReveal direction="up" delay={0.1}>
                                 <div>
@@ -377,15 +391,17 @@ export default function SentenceBuilderPage() {
                                         </div>
                                     )}
 
-                                    <button onClick={isCorrect ? nextChallenge : resetCurrent}
-                                        className={`w-full flex items-center justify-center gap-2 rounded-xl sm:rounded-2xl font-bold text-base sm:text-xl py-4 sm:py-5 shadow-[0_4px_0_0] sm:shadow-[0_6px_0_0] active:shadow-[0_0px_0_0] active:translate-y-1 transition-all touch-manipulation
-                                        ${isCorrect
-                                                ? 'bg-emerald-600 text-white shadow-emerald-800 hover:bg-emerald-500'
-                                                : 'bg-rose-600 text-white shadow-rose-800 hover:bg-rose-500'
-                                            }`}>
-                                        <span>{isCorrect ? 'Next Sentence' : 'Try Again'}</span>
-                                        <ArrowRight className="w-5 h-5" />
-                                    </button>
+                                    <GlassButtonAction
+                                        onClick={isCorrect ? nextChallenge : resetCurrent}
+                                        icon={<ArrowRight aria-hidden />}
+                                        iconPosition="end"
+                                        className={`w-full min-h-[56px] sm:min-h-[64px] inline-flex items-center justify-center gap-2 rounded-full px-6 text-white ${isCorrect
+                                                ? 'bg-emerald-600 hover:bg-emerald-500'
+                                                : 'bg-rose-600 hover:bg-rose-500'
+                                            }`}
+                                    >
+                                        <span className="text-base sm:text-xl font-bold">{isCorrect ? 'Next Sentence' : 'Try Again'}</span>
+                                    </GlassButtonAction>
                                 </div>
                             </ScrollReveal>
                         )}

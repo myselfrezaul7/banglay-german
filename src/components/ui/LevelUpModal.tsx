@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import GlassFrame from '@/components/ui/GlassFrame';
+import GlassButtonAction from '@/components/ui/GlassButtonAction';
 import { Trophy, ChevronRight } from 'lucide-react';
 import { useEffect } from 'react';
 
@@ -105,12 +106,14 @@ export default function LevelUpModal({ isOpen, level, onClose }: LevelUpModalPro
                             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-1.5 sm:mb-2">Level Up!</h2>
                             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-6 sm:mb-8 font-medium">You reached Level {level}. Keep up the amazing work!</p>
 
-                            <button 
+                            <GlassButtonAction
                                 onClick={onClose}
-                                className="w-full min-h-[48px] flex items-center justify-center gap-2 py-3.5 sm:py-4 bg-amber-500 hover:bg-amber-400 text-white rounded-2xl font-bold text-base sm:text-lg transition-all active:scale-95 shadow-[0_4px_0_0] shadow-amber-700 active:shadow-none active:translate-y-1 touch-manipulation"
+                                icon={<ChevronRight aria-hidden />}
+                                iconPosition="end"
+                                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 px-6 text-white"
                             >
-                                Continue <ChevronRight className="w-5 h-5" />
-                            </button>
+                                <span className="text-base sm:text-lg font-bold">Continue</span>
+                            </GlassButtonAction>
                         </motion.div>
                       </GlassFrame>
                     </motion.div>

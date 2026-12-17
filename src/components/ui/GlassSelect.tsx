@@ -121,8 +121,9 @@ export default function GlassSelect(props: GlassSelectProps) {
         onValueChange,
         ...(value !== undefined ? { value } : {}),
         ...(defaultValue !== undefined ? { defaultValue } : {}),
-        // Kit items are `h-10`; bump every option to the 44px touch floor.
-        className: 'w-full! [&_[role=option]]:h-11! [&_[role=option]]:min-h-11!',
+        // Trigger focus ring. The portaled option list sits outside this root,
+        // so its 40px → 44px touch bump lives in globals.css (`[data-glass-popup] [role="option"]`).
+        className: 'w-full! [&_button]:focus-visible:ring-[#c47e2e]!',
     };
 
     return (

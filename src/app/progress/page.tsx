@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { a1Words, a2Words, b1Words, b2Words } from '@/data/vocabulary';
 import { useAuth } from '@/contexts/AuthContext';
+import GlassButtonLink from '@/components/ui/GlassButtonLink';
 
 export default function ProgressPage() {
     const { user } = useAuth();
@@ -67,12 +68,14 @@ export default function ProgressPage() {
                         <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-md mx-auto">
                             Practice daily to build your learning streak and unlock special rewards.
                         </p>
-                        <Link href="/practice" className="group inline-flex items-center justify-center gap-2 px-6 py-4 md:px-8 bg-gradient-to-r from-orange-500 to-rose-500 text-white rounded-[1.5rem] md:rounded-2xl font-bold text-lg hover:scale-105 transition-all shadow-xl shadow-orange-500/30 active:scale-95 w-full sm:w-auto">
-                            <span>Start Learning Today</span>
-                            <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                            </svg>
-                        </Link>
+                        <GlassButtonLink
+                            href="/practice"
+                            icon={<ArrowRight aria-hidden className="transition-transform group-hover:translate-x-1" />}
+                            iconPosition="end"
+                            className="group glass-control-primary w-full sm:w-auto min-h-[52px] px-8!"
+                        >
+                            <span className="text-lg font-bold">Start Learning Today</span>
+                        </GlassButtonLink>
                     </div>
 
                     {/* Stats Grid */}
@@ -147,13 +150,13 @@ export default function ProgressPage() {
                         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-6 sm:mb-8 max-w-sm mx-auto leading-relaxed">
                             Start with A1 vocabulary and work your way up!
                         </p>
-                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center relative z-10">
-                            <Link href="/vocabulary/a1" className="px-6 sm:px-8 py-3.5 sm:py-4 bg-honey-600 hover:bg-honey-700 text-white rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base shadow-lg shadow-honey-600/20 active:scale-95 transition-all">
-                                Start with A1
-                            </Link>
-                            <Link href="/practice" className="px-6 sm:px-8 py-3.5 sm:py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base hover:bg-slate-50 dark:hover:bg-slate-700 active:scale-95 transition-all">
-                                Take a Quiz
-                            </Link>
+                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center relative z-10">
+                            <GlassButtonLink href="/vocabulary/a1" className="glass-control-primary w-full sm:w-auto px-7!">
+                                <span className="text-sm sm:text-base font-bold">Start with A1</span>
+                            </GlassButtonLink>
+                            <GlassButtonLink href="/practice" material="clear" className="w-full sm:w-auto">
+                                <span className="text-sm sm:text-base font-bold">Take a Quiz</span>
+                            </GlassButtonLink>
                         </div>
                     </div>
 

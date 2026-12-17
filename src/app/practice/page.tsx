@@ -356,7 +356,7 @@ export default function PracticePage() {
                             {/* Start Quiz Action */}
                             <GlassButtonAction
                                 onClick={startQuiz}
-                                className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-2xl bg-honey-600 hover:bg-honey-500 text-white touch-manipulation [&_svg]:size-5 [&_svg]:shrink-0"
+                                className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-honey-600 hover:bg-honey-500 px-6 text-white touch-manipulation [&_svg]:size-5 [&_svg]:shrink-0"
                                 icon={<ArrowRight aria-hidden />}
                             >
                                 <span className="text-base sm:text-lg font-bold">Start Challenge</span>
@@ -412,13 +412,18 @@ export default function PracticePage() {
                                     onClick={startQuiz}
                                     icon={<RefreshCcw aria-hidden />}
                                     iconPosition="start"
-                                    className="flex-1 min-h-[52px] inline-flex items-center justify-center gap-2 rounded-2xl bg-honey-600 hover:bg-honey-500 text-white touch-manipulation [&_svg]:size-5 [&_svg]:shrink-0"
+                                    className="flex-1 min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-honey-600 hover:bg-honey-500 px-6 text-white touch-manipulation [&_svg]:size-5 [&_svg]:shrink-0"
                                 >
                                     <span className="text-lg font-bold">Play Again</span>
                                 </GlassButtonAction>
-                                <button onClick={resetQuiz} className="flex-1 py-4 rounded-2xl font-bold text-lg shadow-[0_4px_0_0] active:shadow-[0_0px_0_0] active:translate-y-1 transition-all bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shadow-slate-300 dark:shadow-slate-950 hover:bg-slate-300 dark:hover:bg-slate-700">
-                                    Change Settings
-                                </button>
+                                <GlassButtonAction
+                                    onClick={resetQuiz}
+                                    material="clear"
+                                    size="lg"
+                                    className="flex-1 min-h-[52px]"
+                                >
+                                    <span className="text-base sm:text-lg font-bold">Change Settings</span>
+                                </GlassButtonAction>
                             </div>
                         </GlassFrame>
                     </ScrollReveal>
@@ -504,7 +509,7 @@ export default function PracticePage() {
                                                     }]);
                                                     setShowResult(true);
                                                 }}
-                                                className="mt-4 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 underline text-sm"
+                                                className="mt-4 inline-flex min-h-11 items-center justify-center px-4 text-sm text-slate-500 underline transition-colors hover:text-slate-700 active:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 dark:active:text-slate-100 touch-manipulation"
                                             >
                                                 Skip Question
                                             </button>
@@ -550,18 +555,20 @@ export default function PracticePage() {
                                 {showResult && (
                                     <ScrollReveal direction="up" delay={0}>
                                         <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
-                                            <button
+                                            <GlassButtonAction
                                                 onClick={handleNext}
-                                                className={`w-full flex items-center justify-center gap-2 rounded-2xl font-bold text-xl py-5 shadow-[0_6px_0_0] active:shadow-[0_0px_0_0] active:translate-y-1.5 transition-all text-white
-                                            ${selectedAnswer === questions[currentQuestion]?.correct
-                                                        ? 'bg-emerald-600 shadow-emerald-800 hover:bg-emerald-500'
-                                                        : 'bg-rose-600 shadow-rose-800 hover:bg-rose-500'
-                                                    }
-                                        `}
+                                                icon={<ArrowRight aria-hidden />}
+                                                iconPosition="end"
+                                                className={`w-full min-h-[56px] inline-flex items-center justify-center gap-2 rounded-full px-6 text-white ${
+                                                    selectedAnswer === questions[currentQuestion]?.correct
+                                                        ? 'bg-emerald-600 hover:bg-emerald-500'
+                                                        : 'bg-rose-600 hover:bg-rose-500'
+                                                }`}
                                             >
-                                                {currentQuestion < questions.length - 1 ? 'Next Question' : 'View Results'}
-                                                <ArrowRight className="w-6 h-6" />
-                                            </button>
+                                                <span className="text-lg sm:text-xl font-bold">
+                                                    {currentQuestion < questions.length - 1 ? 'Next Question' : 'View Results'}
+                                                </span>
+                                            </GlassButtonAction>
                                         </div>
                                     </ScrollReveal>
                                 )}
